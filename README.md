@@ -133,8 +133,40 @@ V3 冻结链路，这 10 个文件的哈希写在 `mr_diag3_freeze.json` 中，�
 - 早期 5/16 与当前 10/16 来自不同响应批次、提示合同和评分实现，不能作纵向提升比较。
 - 本工作不与七条件作统一排名；`V3_BASE / V3_MT` 的比较是内部对照，不证明整体外部优势或单项机制收益。
 
-## 7. 历史过程稿说明
+## 7. 目录结构与历史过程稿
 
-目录中另有大量 `gate_v*.py`、`run_gate*.py`、`baseline_*.py`、`ablate_*.py`、`mr_diag2_*.json` 等文件，属于早期机制拆分、消融和诊断 v2 的历史实验记录。它们**不在 V3 冻结链路中**，保留作追溯，不作为交付结论依据。交付时以第 4 节的 10 个核心文件为准。
+根目录只保留**可运行的 V3 冻结链路**：
 
-旧版 README（v1/v2 RAG 原型说明）已备份为 `README_legacy_v1v2_旧版_1210.md`。
+```
+mr-attribution/
+├── README.md                      # 本文件
+├── .env.example / .gitignore      # 配置模板与忽略规则
+├── mr_diag2_cases.py              # ┐
+├── mr_diag2_core.py               # │
+├── run_mr_diag2.py                # │
+├── score_mr_diag2.py              # │ V3 冻结的 10 个 py 文件
+├── run_mr_diag2_regression.py     # │（哈希写入 mr_diag3_freeze.json）
+├── score_mr_diag2_regression.py   # │
+├── run_mr_diag3.py                # │
+├── score_mr_diag3.py              # │
+├── freeze_mr_diag3.py             # │
+├── llm_client.py                  # ┘
+├── mr_diag3_freeze.json           # ┐
+├── mr_diag3_test_rows.json        # │ V3 数据（脚本按根目录相对路径读写）
+├── mr_diag3_scored.json           # │
+└── mr_diag3_negative_controls.json# ┘
+
+archive/
+├── 01_早期原型_RAG/       # v1/v2 原型、RAG、候选构造等早期尝试
+├── 02_Gate实验/           # gate_v1–gate23、消融、baseline 等机制拆分实验（76 文件）
+├── 03_诊断V2批次/         # 诊断 v2 的开发/综合/回归批次与审计记录
+├── 04_语料与候选配置/     # 需求语料、候选集与阈值配置
+└── README_legacy_v1v2_旧版_1210.md   # 旧版 README（v1/v2 RAG 原型说明）
+```
+
+`archive/` 下的文件属于早期机制拆分、消融和诊断 v2 的历史记录，**不在 V3 冻结链路中**，保留作追溯，不作为交付结论依据。使用它们需注意两点：
+
+- 这些脚本多 import 根目录的核心模块，运行时需从仓库根目录执行（或把根目录加入 `PYTHONPATH`）；
+- 移动文件后，v1/v2 各自的冻结校验（如 `mr_diag2_freeze.json`）因相对路径变化不再直接适用，如需复现请以对应 `archive/` 子目录为工作目录重建。
+
+交付与复现一律以第 4 节的 10 个核心文件和第 3 节的命令为准。
