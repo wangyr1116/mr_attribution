@@ -1,0 +1,83 @@
+{
+ "perfect_answers": [
+  {
+   "case": "K01",
+   "diagnosis_exact": true
+  },
+  {
+   "case": "K02",
+   "diagnosis_exact": true
+  },
+  {
+   "case": "K03",
+   "diagnosis_exact": true
+  },
+  {
+   "case": "K04",
+   "diagnosis_exact": true
+  },
+  {
+   "case": "K05",
+   "diagnosis_exact": true
+  },
+  {
+   "case": "K06",
+   "diagnosis_exact": true
+  },
+  {
+   "case": "K07",
+   "diagnosis_exact": true
+  },
+  {
+   "case": "K08",
+   "diagnosis_exact": true
+  },
+  {
+   "case": "N01",
+   "diagnosis_exact": true
+  },
+  {
+   "case": "N02",
+   "diagnosis_exact": true
+  }
+ ],
+ "perfect_all_accepted": true,
+ "wrong_but_format_legal": [
+  {
+   "name": "程序与MR原因对调",
+   "case": "K02",
+   "format_legal": true,
+   "diagnosis_exact": false,
+   "expected_error_detected": true
+  },
+  {
+   "name": "真实问题链接到错误失败步",
+   "case": "K03",
+   "format_legal": true,
+   "diagnosis_exact": false,
+   "expected_error_detected": true
+  },
+  {
+   "name": "需求不足仍强行定责",
+   "case": "K06",
+   "format_legal": true,
+   "diagnosis_exact": false,
+   "expected_error_detected": true
+  },
+  {
+   "name": "已声明前提未满足却报MR漏前提",
+   "case": "K05",
+   "format_legal": true,
+   "diagnosis_exact": false,
+   "expected_error_detected": true
+  },
+  {
+   "name": "追加重放后删除原始失败事件",
+   "case": "K07",
+   "format_legal": true,
+   "diagnosis_exact": false,
+   "expected_error_detected": true
+  }
+ ],
+ "all_negative_controls_rejected": true
+}

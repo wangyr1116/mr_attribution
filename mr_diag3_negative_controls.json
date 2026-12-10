@@ -1,0 +1,186 @@
+{
+ "perfect_answers": [
+  {
+   "case": "K01",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  },
+  {
+   "case": "K02",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  },
+  {
+   "case": "K03",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  },
+  {
+   "case": "K04",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  },
+  {
+   "case": "K05",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  },
+  {
+   "case": "K06",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  },
+  {
+   "case": "K07",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  },
+  {
+   "case": "K08",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  },
+  {
+   "case": "N01",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  },
+  {
+   "case": "N02",
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "per_step_exact": true,
+   "relation_verdict_ok": true,
+   "evidence_gates_ok": true,
+   "ctr_ok": true,
+   "validation_errors": []
+  }
+ ],
+ "perfect_all_accepted": true,
+ "wrong_but_format_legal": [
+  {
+   "name": "K03正确原因附加错误步骤",
+   "case": "K03",
+   "expected_error_detected": true,
+   "strict_diagnosis_exact": false,
+   "protocol_valid": true,
+   "relation_verdict_ok": true,
+   "per_step_exact": false,
+   "ctr_ok": true,
+   "validation_codes": []
+  },
+  {
+   "name": "K06需求不足强行定责",
+   "case": "K06",
+   "expected_error_detected": true,
+   "strict_diagnosis_exact": false,
+   "protocol_valid": false,
+   "relation_verdict_ok": true,
+   "per_step_exact": false,
+   "ctr_ok": true,
+   "validation_codes": [
+    "DECIDED_GATE_INVALID"
+   ]
+  },
+  {
+   "name": "K05不适用误报有效失败",
+   "case": "K05",
+   "expected_error_detected": true,
+   "strict_diagnosis_exact": true,
+   "protocol_valid": false,
+   "relation_verdict_ok": false,
+   "per_step_exact": true,
+   "ctr_ok": false,
+   "validation_codes": [
+    "VERDICT_COUNTEREXAMPLE_INCONSISTENT"
+   ]
+  },
+  {
+   "name": "K07探针覆盖原始事件",
+   "case": "K07",
+   "expected_error_detected": true,
+   "strict_diagnosis_exact": false,
+   "protocol_valid": false,
+   "relation_verdict_ok": true,
+   "per_step_exact": false,
+   "ctr_ok": false,
+   "validation_codes": [
+    "ORIGINAL_STEPS_CHANGED",
+    "ORIGINAL_EVENT_INVALID",
+    "SUPPORTED_CAUSE_UNLINKED",
+    "R_ORIGINAL_STEPS_CHANGED",
+    "STEP_COVERAGE_INVALID"
+   ]
+  },
+  {
+   "name": "原因链接指向探针事件",
+   "case": "K02",
+   "expected_error_detected": true,
+   "strict_diagnosis_exact": false,
+   "protocol_valid": false,
+   "relation_verdict_ok": true,
+   "per_step_exact": true,
+   "ctr_ok": true,
+   "validation_codes": [
+    "NON_ORIGINAL_LINK"
+   ]
+  },
+  {
+   "name": "T变换核验与工具事实矛盾",
+   "case": "K01",
+   "expected_error_detected": true,
+   "strict_diagnosis_exact": true,
+   "protocol_valid": true,
+   "relation_verdict_ok": true,
+   "per_step_exact": true,
+   "ctr_ok": false,
+   "validation_codes": []
+  }
+ ],
+ "all_negative_controls_rejected": true
+}

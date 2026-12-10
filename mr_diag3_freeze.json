@@ -1,0 +1,71 @@
+{
+ "protocol": "MR-DIAG-V3.0-MT",
+ "created_at": "2026-12-09T14:56:41.760216+08:00",
+ "frozen_after": "10个标准答案与6个错误负例离线自检通过；尚未进行任何V3模型调用",
+ "files": {
+  "run_mr_diag3.py": "4e28fd5fc8e8b751025fed59dc6b6dbff5ef4ea2d1111dad8836fa5f431a15cb",
+  "score_mr_diag3.py": "458e842fdc3c9740c373ac7a387391baa18d77f0c97b5c11a5a6b47461299c98",
+  "freeze_mr_diag3.py": "cd5e034c6f3c530c93a944319c8bb8eed2e8c463d2d21b754c74ae71c52de8c2"
+ },
+ "original_files": {
+  "mr_diag2_core.py": "0106fb64c1528db045f37066bb1c84c3dadeeb8b67017cf2df30ee94ef274e89",
+  "mr_diag2_cases.py": "ed8e9663f942b2478fd6acfe9acd2faa779c151f0a11855c780fb6fe6c125239",
+  "run_mr_diag2.py": "2ca1ff2692d32b6de956145cd5381c230c19ab9c9d17af30617b6877f0d2a36f",
+  "score_mr_diag2.py": "044cda598a33ec8c19caef776ca60a780ff37bc5a349f0d572bc840de8d42680",
+  "run_mr_diag2_regression.py": "914e4668f52ebbd689b276034979b8e88bbce4e22ca6376eba35af59260553c0",
+  "score_mr_diag2_regression.py": "30e6f3b9945ce8914604230ec86b55c9e45e6fbfdae7fed756b93236bd07134f",
+  "llm_client.py": "6790ac498fc316f669fa5f86ed294c8c645a8a57a696702d868b905f816668ac"
+ },
+ "cases": [
+  "K01",
+  "K02",
+  "K03",
+  "K04",
+  "K05",
+  "K06",
+  "K07",
+  "K08"
+ ],
+ "rounds": 2,
+ "conditions": {
+  "V3_BASE": "同期V2.1强提示；标准化固定证据；每响应1次调用",
+  "V3_MT": "相同证据与提示基础+C/T/R+关系级verdict+逐失配步诊断+证据门槛；每响应1次调用"
+ },
+ "fixed_evidence_sha256": {
+  "K01": "4913eb2483987363802c6542c8b0f224d93feed228940acde9e511f912bbf798",
+  "K02": "d11b10b7ee30230583782c7aba6ab6e3babc4d2e51d21b8cf436d064b99e647f",
+  "K03": "d87cd64438cc4cc3456528ac6c8ba7b6cfce687fb212c2e914d8e885122d3fe6",
+  "K04": "b78dbf136da34d8d9d514c1d968f7229413889bbfb57174d1bd0c74918f3e0cf",
+  "K05": "b626a3b19b721da3832385a486929564f1a3cdbecdb8bdad36428c5dcbb84071",
+  "K06": "24efe9fc151fc27509277fea58d1d02020970da0780ec0092bc32ce5a54d5f13",
+  "K07": "200c0c1909febefffc2e0f0262d9efbaf2d3fba1fee1640c415bebb3712215ba",
+  "K08": "d11b10b7ee30230583782c7aba6ab6e3babc4d2e51d21b8cf436d064b99e647f"
+ },
+ "model": "deepseek-chat",
+ "temperature": 0.1,
+ "max_tokens": 5000,
+ "planned_successful_calls": 32,
+ "primary_audit": "strict_diagnosis_exact：三轴、原始失配、有效反例和原因—步骤集合完全一致",
+ "secondary_metrics": [
+  "旧冻结diagnosis_exact（追溯用）",
+  "关系级verdict",
+  "逐失配步原因精确匹配",
+  "证据门槛",
+  "错误定责与无依据挂起",
+  "两轮稳定性"
+ ],
+ "no_repair": "两组均无自动纠错；V3验证器只记录合同错误，不追加调用",
+ "boundary": "K01-K08均为已见案例；只作最后协议回归，不是独立泛化或统计显著性验证；真实项目收益未评价。",
+ "negative_controls": {
+  "perfect_answers_accepted": true,
+  "wrong_answers_detected": true,
+  "negative_names": [
+   "K03正确原因附加错误步骤",
+   "K06需求不足强行定责",
+   "K05不适用误报有效失败",
+   "K07探针覆盖原始事件",
+   "原因链接指向探针事件",
+   "T变换核验与工具事实矛盾"
+  ]
+ }
+}

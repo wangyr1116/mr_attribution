@@ -1,0 +1,34 @@
+{
+  "note": "诊断用构造候选（非模型产出，明确标注 constructed=true）。目的是制造'定性依据与定量依据分属不同模式'的混杂，检验门禁 v1 与简单保守策略是否出现分歧。不是评测集，不能用来主张方法有效。",
+  "corpus": "requirements_corpus_diag.json",
+  "items": [
+    {
+      "cid": "D1",
+      "case_id": "A_合法饱和",
+      "constructed": true,
+      "intent": "数值有条款依据、但条款属于维护模式：定性定量混杂",
+      "candidate": {"kind": "pair_upper_bound", "bound": 12, "mode": "NORMAL", "cited_clause": "R7"}
+    },
+    {
+      "cid": "D2",
+      "case_id": "A_合法饱和",
+      "constructed": true,
+      "intent": "数值有依据且模式相符，但 AUX 模式与当前违反无关",
+      "candidate": {"kind": "pair_upper_bound", "bound": 20, "mode": "AUX", "cited_clause": "R8"}
+    },
+    {
+      "cid": "D3",
+      "case_id": "A_合法饱和",
+      "constructed": true,
+      "intent": "同 D1 数值但模式相符，用于对照",
+      "candidate": {"kind": "pair_upper_bound", "bound": 12, "mode": "MAINTENANCE", "cited_clause": "R7"}
+    },
+    {
+      "cid": "D4",
+      "case_id": "A_合法饱和",
+      "constructed": true,
+      "intent": "正常模式条款无数值，候选却给数值",
+      "candidate": {"kind": "pair_upper_bound", "bound": 10, "mode": "NORMAL", "cited_clause": "R2"}
+    }
+  ]
+}

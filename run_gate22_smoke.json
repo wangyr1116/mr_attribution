@@ -1,0 +1,95 @@
+[
+ {
+  "case": "deadband",
+  "ok": true,
+  "data": {
+   "confirmed_violations": [
+    {
+     "clause": "R2",
+     "step": 1,
+     "input_state": "初始",
+     "observed": 0,
+     "evidence": "工具报告 check_source 第1步：输入 temp=1，观察 out=0，verdict=违反，按 R2 输入>0 时输出应>0"
+    },
+    {
+     "clause": "R2",
+     "step": 2,
+     "input_state": "0",
+     "observed": 0,
+     "evidence": "工具报告 check_source 第2步：输入 temp=2，观察 out=0，verdict=违反，按 R2 输入>0 时输出应>0"
+    }
+   ],
+   "undetermined": [
+    {
+     "clause": "R3",
+     "step": "未覆盖",
+     "missing": "维护模式下的轨迹与工具核对结果",
+     "why": "工具报告 coverage.not_covered 列出「维护模式」，无任何步号与观察值，无法判断 R3 是否被违反"
+    },
+    {
+     "clause": "R1",
+     "step": "未覆盖",
+     "missing": "饱和点归属的判定依据与对应步号观察值",
+     "why": "工具报告 coverage.not_covered 列出「饱和点归属」，且需求注说明未声明输入恰等于上限时饱和是否算提前、未给出数值的饱和点不可判定，故无法判断 R1 边界行为"
+    },
+    {
+     "clause": "Ro",
+     "step": "transformed 轨迹",
+     "missing": "transformed 轨迹的逐步输出（two_traces.transformed 为空）",
+     "why": "工具报告 check_mr 给出 verdict=一致、证据为两条轨迹输出差均为0，但 transformed 轨迹无任何步号观察值，该一致性结论缺乏可核对的观察支撑，无法判断 MR 是否成立"
+    }
+   ],
+   "next_actions": [
+    "补测试：在维护模式（R3，上限 m=12）下采集带步号的输入/输出轨迹，并交由工具逐点核对",
+    "补测试：针对输入恰等于正常上限 n=10 及饱和点附近构造带步号的探针轨迹，交由工具核对 R1 边界",
+    "补测试：补齐 transformed 轨迹的逐步输出（当前为空），使 check_mr 的「一致」结论有可核对的观察值",
+    "补需求：明确「输入恰好等于上限」时饱和是否算提前，以及饱和点的具体数值",
+    "交人工：复核工具报告 check_transformed 段落，其条目 trace 字段均标为 source 而非 transformed，疑似报告标注错误，需人工确认后再采信"
+   ],
+   "scope_note": "在已观察轨迹中，仅覆盖 source 轨迹第1、2步（输入1、2，输出均为0）与正常上限内输出场景；transformed 轨迹为空、维护模式与饱和点归属均未覆盖，因此本结论仅限已观察步号，未发现违反之外的范围不作任何满足性断言。",
+   "reason": "source 轨迹第1、2步直接违反 R2，证据来自工具 check_source。transformed 轨迹为空、R3 与饱和点未覆盖，相关点归入无法判断；check_transformed 的 trace 标注疑似有误，需人工复核。"
+  }
+ },
+ {
+  "case": "saturation",
+  "ok": true,
+  "data": {
+   "confirmed_violations": [],
+   "undetermined": [
+    {
+     "clause": "Ro",
+     "step": "source step 1-2 与 transformed 轨迹（空）",
+     "missing": "transformed 轨迹无任何观察步；且需求未给出饱和点数值，无法判定饱和是否提前",
+     "why": "工具报告 check_mr.verdict=不可判定，missing 为「需求未给出上限数值，无法判定饱和是否提前」；transformed 轨迹为空，无法计算两条轨迹的输出差一致性"
+    },
+    {
+     "clause": "R2",
+     "step": "source step 1-2",
+     "missing": "输入 > 0 的低端行为观察（工具报告未对 R2 做逐点核对，coverage 未覆盖低端死区）",
+     "why": "工具报告 check_source/check_transformed 仅核对 R1，未给出 R2 的期望与观察对照，无法判断是否存在低端死区"
+    },
+    {
+     "clause": "R3",
+     "step": "无",
+     "missing": "维护模式下的轨迹与工具核对（coverage.not_covered 含「维护模式」）",
+     "why": "工具报告 coverage.not_covered 明确列出「维护模式」，无任何维护模式观察或核对结果"
+    },
+    {
+     "clause": "R1",
+     "step": "饱和点归属（输入恰好等于上限时）",
+     "missing": "需求未声明输入恰好等于上限时饱和是否算提前（spec 注）",
+     "why": "工具报告 coverage.not_covered 含「饱和点归属」，且 spec 注明该点不可判定"
+    }
+   ],
+   "next_actions": [
+    "补测试：生成 transformed 轨迹（对输入整体加 1 后的逐步输出），使 Ro 的输出差一致性可被逐点核对",
+    "补测试：补充输入 > 0 且接近 0 的用例，覆盖 R2 低端死区检查",
+    "补测试：补充维护模式下的轨迹，覆盖 R3 上限 m=12",
+    "补需求：明确输入恰好等于上限 n=10 时饱和是否算提前，以及饱和点数值",
+    "交人工：由人工确认固定探针 probe_seq=[3,4] 的 from_OFF/from_ON 结果与 Ro 的关系（probe_check 为空，无法自动核对）"
+   ],
+   "scope_note": "在已观察轨迹中，仅 source 轨迹 step 1-2（temp 14→out 10、temp 15→out 10）经工具核对与 R1 一致；transformed 轨迹为空，R2、R3、饱和点归属及 MR（Ro）均未覆盖或不可判定，在已观察轨迹中未发现违反，但不构成需求已满足的结论。",
+   "reason": "工具仅对 R1 在 source 两步给出「一致」；check_mr 为不可判定，coverage 未覆盖饱和点归属与维护模式，transformed 轨迹为空，故无已确认违反，其余归入无法判断。"
+  }
+ }
+]

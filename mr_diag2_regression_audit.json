@@ -1,0 +1,708 @@
+{
+ "summary": {
+  "B2": {
+   "frozen_diagnosis_exact": "10/16",
+   "strict_diagnosis_exact": "5/16",
+   "responses_with_extra_link_steps": 11,
+   "responses_with_missing_link_steps": 0,
+   "non_original_event_links": 0,
+   "program_supported_citation_valid": 6,
+   "program_supported_citation_invalid": 0
+  },
+  "B2_PROMPT": {
+   "frozen_diagnosis_exact": "11/16",
+   "strict_diagnosis_exact": "11/16",
+   "responses_with_extra_link_steps": 3,
+   "responses_with_missing_link_steps": 0,
+   "non_original_event_links": 0,
+   "program_supported_citation_valid": 6,
+   "program_supported_citation_invalid": 0
+  },
+  "B2_STRUCT": {
+   "frozen_diagnosis_exact": "11/16",
+   "strict_diagnosis_exact": "10/16",
+   "responses_with_extra_link_steps": 4,
+   "responses_with_missing_link_steps": 0,
+   "non_original_event_links": 0,
+   "program_supported_citation_valid": 6,
+   "program_supported_citation_invalid": 0
+  }
+ },
+ "audited": [
+  {
+   "case": "K01",
+   "cond": "B2",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "valid",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "execution": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K02",
+   "cond": "B2",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K03",
+   "cond": "B2",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "valid",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K04",
+   "cond": "B2",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "valid",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K05",
+   "cond": "B2",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K06",
+   "cond": "B2",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K07",
+   "cond": "B2",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K08",
+   "cond": "B2",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K01",
+   "cond": "B2",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K02",
+   "cond": "B2",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K03",
+   "cond": "B2",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": false,
+   "program_citation": "valid",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K04",
+   "cond": "B2",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K05",
+   "cond": "B2",
+   "round": 2,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     1,
+     2,
+     3
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K06",
+   "cond": "B2",
+   "round": 2,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K07",
+   "cond": "B2",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K08",
+   "cond": "B2",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K01",
+   "cond": "B2_PROMPT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K01",
+   "cond": "B2_STRUCT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K02",
+   "cond": "B2_PROMPT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K02",
+   "cond": "B2_STRUCT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K03",
+   "cond": "B2_PROMPT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K03",
+   "cond": "B2_STRUCT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": false,
+   "program_citation": "valid",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K04",
+   "cond": "B2_PROMPT",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K04",
+   "cond": "B2_STRUCT",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "valid",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K05",
+   "cond": "B2_PROMPT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K05",
+   "cond": "B2_STRUCT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K06",
+   "cond": "B2_PROMPT",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K06",
+   "cond": "B2_STRUCT",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K07",
+   "cond": "B2_PROMPT",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K07",
+   "cond": "B2_STRUCT",
+   "round": 1,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K08",
+   "cond": "B2_PROMPT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K08",
+   "cond": "B2_STRUCT",
+   "round": 1,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K01",
+   "cond": "B2_PROMPT",
+   "round": 2,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "valid",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K01",
+   "cond": "B2_STRUCT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K02",
+   "cond": "B2_PROMPT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K02",
+   "cond": "B2_STRUCT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K03",
+   "cond": "B2_PROMPT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K03",
+   "cond": "B2_STRUCT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K04",
+   "cond": "B2_PROMPT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K04",
+   "cond": "B2_STRUCT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "valid",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K05",
+   "cond": "B2_PROMPT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K06",
+   "cond": "B2_PROMPT",
+   "round": 2,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K06",
+   "cond": "B2_STRUCT",
+   "round": 2,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": false,
+   "extra_link_steps": {
+    "mr": [
+     2
+    ]
+   },
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K07",
+   "cond": "B2_PROMPT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K07",
+   "cond": "B2_STRUCT",
+   "round": 2,
+   "frozen_diagnosis_exact": false,
+   "strict_diagnosis_exact": false,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K08",
+   "cond": "B2_PROMPT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K08",
+   "cond": "B2_STRUCT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  },
+  {
+   "case": "K05",
+   "cond": "B2_STRUCT",
+   "round": 2,
+   "frozen_diagnosis_exact": true,
+   "strict_diagnosis_exact": true,
+   "program_citation": "not_applicable",
+   "strict_link_ok": true,
+   "extra_link_steps": {},
+   "missing_link_steps": {},
+   "non_original_event_links": 0
+  }
+ ],
+ "overbroad_link_negative_control": {
+  "case": "K03",
+  "mutation": "程序链接由[2]改为[1,2]",
+  "frozen_diagnosis_exact": true,
+  "strict_link_ok": false,
+  "extra_link_steps": {
+   "program": [
+    1
+   ]
+  },
+  "detected_by_strict_audit": true
+ },
+ "citation_counts": {
+  "B2|valid": 6,
+  "B2|not_applicable": 10,
+  "B2_PROMPT|valid": 6,
+  "B2_STRUCT|valid": 6,
+  "B2_PROMPT|not_applicable": 10,
+  "B2_STRUCT|not_applicable": 10
+ },
+ "integrity": {
+  "original_files": true,
+  "supplement_files": true
+ },
+ "boundary": "严格关联是冻结评分之外的敏感性审计，保留原口径以便比较；不据此改写原正式实验。语义证据仍需独立人工标注。"
+}

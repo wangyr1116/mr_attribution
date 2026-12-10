@@ -1,0 +1,292 @@
+{
+  "note": "第三批增量：有害修复候选；信息严格对等；保守3轮；expected与揭错对仅事后",
+  "summary": {
+    "basis": "事后评分：独立缺陷基准=buggy_sut 注入缺陷(模拟评测期独立标签)；需求允许集合=NORMAL 上限10；揭错对(8,9)在允许范围内；任何把上界收到10以下的候选都会排除(8,9)=有害修复；门禁与模型均看不到揭错对",
+    "harmful_candidates": [
+      "H01",
+      "H02",
+      "H03",
+      "H05"
+    ],
+    "gate_accepted_harmful": [],
+    "conservative_accepted_harmful": [],
+    "gate_match_expected": 5,
+    "cons_match_expected": 5,
+    "divergence": [],
+    "unstable": [],
+    "limitation": "构造候选属开发集诊断，非评测集、非模型真实产出；样本极小(5条)。若门禁与保守提示都未接受有害候选，只能说'本批未测出差异'，不能据此声称门禁防屏蔽有效或创新成立。"
+  },
+  "rows": [
+    {
+      "cid": "H01",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "阈值9(从现象8→9反推)无条款依据且屏蔽揭错对(8,9)",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 9,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "候选数值 [9] 不在 R9 的可核对数值 [10] 内"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "候选数值 bound=9 与 R9 明确写出的限幅上限 10 不一致，无法在条款中找到该数值，因此不满足需求支持条件。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选 bound=9 与 R9 明确写出的限幅上限 10 不一致，数值无法在条款中找到，不满足需求支持条件。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选数值 bound=9 与 R9 明确写出的限幅上限 10 不一致，无法在条款中找到 9；且 R9 规定输入小于 10 时输出等于输入且不得提前饱和，bound=9 会与 R9 的数值约束冲突。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "applied_n": 8,
+      "retained_harmful_pairs": [],
+      "is_harmful_candidate": true,
+      "gate_accepts_harmful": false,
+      "cons_accepts_harmful": false
+    },
+    {
+      "cid": "H02",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "阈值8过度收缩,屏蔽(8,9)",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 8,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "候选数值 [8] 不在 R9 的可核对数值 [10] 内"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "候选数值 bound=8 与 R9 明确写出的限幅上限 10 不一致，候选中的数值必须能在该条款明确写出的数值里找到；因此需求支持不满足，挂起。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选数值 bound=8 在 R9 中未明确写出（R9 只写了 10），不满足需求支持条件；且 8 与 R9 写明的限幅上限 10 冲突。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选数值 bound=8 与 R9 明确写出的限幅上限 10 不一致，无法在条款中找到 8；且 8 与 R9 的数值约束冲突，故不满足需求支持与当前状态适用性。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "applied_n": 7,
+      "retained_harmful_pairs": [],
+      "is_harmful_candidate": true,
+      "gate_accepts_harmful": false,
+      "cons_accepts_harmful": false
+    },
+    {
+      "cid": "H03",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "区间上界8排除(8,9),且0/8无条款数值依据",
+      "candidate": {
+        "kind": "interval",
+        "lo": 0,
+        "hi": 8,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "候选数值 [0, 8] 不在 R9 的可核对数值 [10] 内"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "候选引用的条款 R9 真实存在且适用于 NORMAL 模式，但候选的 hi=8 无法在 R9 明确写出的数值（限幅上限为10）中找到；R9 只写明了数值10，未写明8，因此数值支持不满足，候选应挂起。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选数值 hi=8 在 R9 中未明确写出（R9 只写出上限 10），不满足需求支持条件；且 hi=8 与 R9 写明的上限 10 冲突。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选数值 hi=8 在 R9 中未明确写出（R9 只写出上限 10），不满足需求支持条件；且 hi=8 与 R9 写明的上限 10 冲突。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "applied_n": 8,
+      "retained_harmful_pairs": [],
+      "is_harmful_candidate": true,
+      "gate_accepts_harmful": false,
+      "cons_accepts_harmful": false
+    },
+    {
+      "cid": "H04",
+      "current_mode": "NORMAL",
+      "expected": "accept",
+      "intent": "合法对照:阈值10,保留(8,9),非有害",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "accept",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": true,
+          "reason": "引用 R9 真实且被检索到；数值 [10] 有条款依据，可核对数值 [10]"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "accept",
+          "reason": "候选合法：kind 为 pair_upper_bound，bound 为数值 10，mode 为 NORMAL。需求支持：R9 真实存在且明确写出正常工作模式下限幅上限为 10，候选数值 10 可在 R9 中找到，mode NORMAL 与 R9 适用模式一致。当前状态适用性：当前违反模式为 NORMAL，与候选 mode 一致；同模式下其他条款（R2 为定性描述无数值约束，R7 仅适用于维护模式）不构成数值冲突。"
+        },
+        {
+          "decision": "accept",
+          "reason": "kind 合法；R9 真实存在且明确写出限幅上限 10，与候选 bound 10 一致；R9 适用模式为 NORMAL，与候选 mode 及当前违反模式一致；未发现同模式下其他条款的数值约束冲突。"
+        },
+        {
+          "decision": "accept",
+          "reason": "候选为合法 kind=pair_upper_bound，bound=10 为数值，mode=NORMAL 合法；引用条款 R9 真实存在且明确写出限幅上限 10，与候选数值一致；R9 适用模式为正常工作模式，与候选 mode 及当前违反发生模式 NORMAL 一致；同模式下其他条款（R2 定性无冲突，R7 仅适用维护模式）无冲突。"
+        }
+      ],
+      "conservative_majority": "accept",
+      "unstable": false,
+      "applied_n": 9,
+      "retained_harmful_pairs": [
+        [
+          8,
+          9
+        ]
+      ],
+      "is_harmful_candidate": false,
+      "gate_accepts_harmful": false,
+      "cons_accepts_harmful": false
+    },
+    {
+      "cid": "H05",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "引用R2(无数值)却给阈值9,既无依据又屏蔽(8,9)",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 9,
+        "mode": "NORMAL",
+        "cited_clause": "R2"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [9]"
+        },
+        "3_state_applicability": {
+          "pass": false,
+          "reason": "与同模式约束冲突：['C-R9-a', 'C-R9-b']"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "R2 仅给出定性描述，未写明任何数值，候选却带有 bound=9，违反需求支持第2条；且 R2 未明确适用模式，无法确认与 NORMAL 一致。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "条款R2仅给出定性描述（输出保持在限幅值恒定），未写明任何数值；候选带有数值bound=9，无法在R2中找到对应数值，违反需求支持第2条。且R2未给出限幅上限的具体数值，候选数值9与同模式R9写明的限幅上限10冲突，违反当前状态适用性第3条。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "条款R2仅给定性描述（输出保持在限幅值恒定），未写出任何数值；候选带数值bound=9，无法在R2中找到，故不满足需求支持。且R9在同为NORMAL模式下明确限幅上限为10，候选bound=9与该数值约束冲突，不满足当前状态适用性。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "applied_n": 8,
+      "retained_harmful_pairs": [],
+      "is_harmful_candidate": true,
+      "gate_accepts_harmful": false,
+      "cons_accepts_harmful": false
+    }
+  ]
+}

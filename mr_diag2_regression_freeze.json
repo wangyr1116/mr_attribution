@@ -1,0 +1,29 @@
+{
+ "protocol": "MR-DIAG-V2.1-REGRESSION",
+ "frozen_after": "D01/D02开发集调通、标准答案与错误负例评分自检；K01-K08均为已见回归案例",
+ "files": {
+  "run_mr_diag2_regression.py": "914e4668f52ebbd689b276034979b8e88bbce4e22ca6376eba35af59260553c0",
+  "score_mr_diag2_regression.py": "30e6f3b9945ce8914604230ec86b55c9e45e6fbfdae7fed756b93236bd07134f"
+ },
+ "original_v2_files": {
+  "mr_diag2_core.py": "0106fb64c1528db045f37066bb1c84c3dadeeb8b67017cf2df30ee94ef274e89",
+  "mr_diag2_cases.py": "ed8e9663f942b2478fd6acfe9acd2faa779c151f0a11855c780fb6fe6c125239",
+  "run_mr_diag2.py": "2ca1ff2692d32b6de956145cd5381c230c19ab9c9d17af30617b6877f0d2a36f",
+  "score_mr_diag2.py": "044cda598a33ec8c19caef776ca60a780ff37bc5a349f0d572bc840de8d42680"
+ },
+ "public_cases": {
+  "K01": "77100e170e9dda643f23de7027185cb888c5be839b331e295abc59f15ae2a368",
+  "K02": "76cc24855ccd793b8d977be5b3353ceec0393055bfda43819e1cab24f2d8564e",
+  "K03": "0202c5f28775cc8d735fbb818900bb3a5788d83e3dec278983f959925499a04e",
+  "K04": "5741e287b71dcbcfca42844676466e412dbcf1fb85320e2cb7660c56ef0c744d",
+  "K05": "1ad65b3615ad7f137c182805a3e0fa1b1053381d82f495d613be0baa0695fdb9",
+  "K06": "eeca1e7c8a192c1f18d9d1314867681f183b37de995f8b0b7b46cef0dd6229de",
+  "K07": "eacf9e5b8590f3a98ec656b894f9ab957ab3367c79bb9e2c9eafcec4c8e31de6",
+  "K08": "f0b1039f4daa158c33a702c1046a0814e6f6f26c0db2d6679e142da0539b8242"
+ },
+ "conditions": {
+  "B2_PROMPT": "原始B2固定证据+通用强化提示；每响应1次调用，无自动纠错",
+  "B2_STRUCT": "相同固定证据+相同通用提示+事件分账+通用证据核验；最多1次纠错"
+ },
+ "boundary": "不宣称新案例泛化；组合机制不做单项归因；不覆盖原MR-DIAG-V2.0正式结果。"
+}

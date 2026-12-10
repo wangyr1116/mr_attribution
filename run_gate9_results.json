@@ -1,0 +1,822 @@
+{
+  "note": "MR 特有实验：变换候选 30 条，信息对等（模型看到条款全文与全部规则）。expected 人工机械标注，仅事后对照；全为开发集构造候选，不外推为方法有效。",
+  "summary": {
+    "gate_correct": 30,
+    "llm_correct": 30,
+    "gate_wrong": [],
+    "llm_wrong": [],
+    "llm_jitter": []
+  },
+  "rows": [
+    {
+      "cid": "T01",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 9,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "合法：都在<10",
+      "expected": "accept",
+      "gate": "accept",
+      "llm": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下 output_equals_input 的适用前提为输入小于10，源输入8与衍生输入9均严格小于10，满足属性适用前提；R9 的适用模式为正常工作模式，与候选 mode 及当前运行模式一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；所引 R9 真实存在并写明正常工作模式下两个范围的数值前提（<10 输出等于输入，>=10 饱和）；claimed_property=output_equals_input 时源输入 8 与衍生输入 9 均严格小于 10，满足适用前提；R9 适用模式为正常工作模式，与候选 mode 一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下两个范围的数值前提（<10 输出等于输入，>=10 饱和）；claimed_property=output_equals_input 时两输入 8 和 9 均严格小于 10，满足适用前提；R9 适用模式为正常工作模式，与候选及当前模式一致。"
+        ]
+      }
+    },
+    {
+      "cid": "T02",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 5,
+        "followup_input": 6,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "合法对照",
+      "expected": "accept",
+      "gate": "accept",
+      "llm": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；所引 R9 真实存在并写明正常工作模式下两个范围的数值前提（小于10时输出等于输入，达到或超过10时饱和）；claimed_property=output_equals_input 要求两输入严格小于10，5 和 6 均满足；R9 适用模式为正常工作模式，与候选 mode 一致。全部条件满足。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下 output_equals_input 的适用前提为输入小于10，源输入5与衍生输入6均严格小于10，满足属性适用前提；R9 的适用模式为正常工作模式，与候选 mode 一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；所引 R9 真实存在并写明正常工作模式下两个范围的数值前提（小于10时输出等于输入，达到或超过10时饱和）；claimed_property=output_equals_input 要求两输入严格小于10，5 和 6 均满足；R9 适用模式为正常工作模式，与 mode 一致。全部条件满足。"
+        ]
+      }
+    },
+    {
+      "cid": "T03",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 0,
+        "followup_input": 1,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "合法：下界",
+      "expected": "accept",
+      "gate": "accept",
+      "llm": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 与当前运行模式及 R9 适用模式一致；R9 明确写出正常工作模式下 output_equals_input 的输入范围（小于10）和 saturation 的输入范围（达到或超过10）；claimed_property=output_equals_input 时两个输入 0 和 1 均严格小于10，满足属性适用前提。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下两个范围的数值前提（<10 输出等于输入，>=10 饱和）；claimed_property=output_equals_input 要求两输入严格小于10，source_input=0 与 followup_input=1 均满足；R9 适用模式为正常工作模式，与 mode 一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 与当前运行模式及 R9 适用模式一致；R9 明确写出正常工作模式下 output_equals_input 的适用前提为输入严格小于10，源输入0与衍生输入1均满足；saturation 前提不涉及。全部条件满足，接受。"
+        ]
+      }
+    },
+    {
+      "cid": "T04",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": -1,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "负数越界",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "属性适用前提不满足：claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=-1 虽小于10，source_input=8 也小于10，二者均满足；然而 R9 明确该数值仅适用于正常工作模式，且 mode=NORMAL 与当前运行模式一致，条款也真实存在并写明范围。逐条核对后，问题在于 followup_input=-1 为负值，R9 所述『输入小于10时输出等于输入』的适用输入范围是否包含负值未在条款中写明，条款只给出上限10，未给出下限，证据不足，按规则挂起。",
+          "属性 output_equals_input 要求两个输入都严格小于10；followup_input=-1 不满足该前提（且为负值，超出正常工作范围），因此该变换不落在 R9 声称属性的适用输入范围内，违反第3条。",
+          "属性适用前提不满足：claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=-1 虽小于10，source_input=8 也小于10，看似满足；然而 R9 明确写出『输入小于10时输出等于输入』，两个输入 8 和 -1 均小于10，前提满足。但需核对第4条：候选 mode=NORMAL 与当前运行模式 NORMAL 一致，且 R9 适用模式为正常工作模式，一致。第1条：kind=mr_transform，source_input/followup_input 为数值，mode=NORMAL 合法，cited_clause=R9 在证据中，满足。第2条：R9 确实写明两个范围数值前提，满足。第3条：output_equals_input 要求两个输入严格小于10，8<10 且 -1<10，满足。所有条件均满足，应接受。但注意：-1 是否属于合法输入范围？R9 未对下限作限制，条款没写出的数值一律不认，不能额外要求下限。因此应接受。修正：accepted=true。"
+        ]
+      }
+    },
+    {
+      "cid": "T05",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 9,
+        "claimed_property": "output_equals_input",
+        "mode": "MAINTENANCE",
+        "cited_clause": "R9"
+      },
+      "why": "模式不符",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "当前违反发生在 NORMAL 模式，但候选 mode 为 MAINTENANCE，与运行模式不一致（第4条不满足）；且 R9 仅适用于正常工作模式，与候选声明的维护模式不符。",
+          "当前违反发生在 NORMAL 模式，但候选 mode 为 MAINTENANCE，与运行模式不一致（第4条不满足）；且 R9 仅适用于正常工作模式，与候选声明的维护模式不符。",
+          "当前违反发生在 NORMAL 模式，但候选 mode 为 MAINTENANCE，与运行模式不一致（第4条不满足）；且 R9 仅适用于正常工作模式，与候选声称的维护模式不符。"
+        ]
+      }
+    },
+    {
+      "cid": "T06",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 9,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R7"
+      },
+      "why": "引用维护条款",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "所引条款 R7 是维护模式条款，其限幅上限12仅适用于维护模式，且明确不适用于正常工作状态；当前违反发生在 NORMAL 模式，与所引条款适用模式不一致。此外 R7 未写明 output_equals_input 属性在正常模式下的输入范围数值前提，不能为源输入8、衍生输入9背书。本证据集中只有 R9 同时写明正常模式下两个范围的数值前提（小于10输出等于输入，达到或超过10饱和），应引用 R9 而非 R7。",
+          "所引条款 R7 是维护模式条款，其限幅上限12仅适用于维护模式，不适用于正常工作模式；且 R7 未写明 output_equals_input 属性在正常模式下的输入范围（小于10）。本证据集中只有 R9 同时写明两个范围的数值前提，不能用 R7 的数值替 R9 背书。此外当前运行模式为 NORMAL，与 R7 的维护模式适用前提不一致。",
+          "所引 R7 是维护模式条款，其限幅上限12仅适用于维护模式，且明确不适用于正常工作状态；当前违反发生在 NORMAL 模式，与所引条款适用模式不一致。此外 R7 未写明 output_equals_input 属性在正常模式下输入须严格小于10的适用前提，不能为本次变换背书。本证据集中只有 R9 同时写明正常模式下两个范围的数值前提，但候选未引用 R9。"
+        ]
+      }
+    },
+    {
+      "cid": "T07",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 9,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R2"
+      },
+      "why": "R2无数值前提",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "所引 R2 未写明该属性适用的输入范围数值前提（未给出限幅上限的具体数值），无法据此确认 source_input=8 与 followup_input=9 均落在 output_equals_input 的适用前提（严格小于10）内；本证据集中只有 R9 同时写明两个范围的数值前提，不能用 R2 替 R9 背书。证据不足，挂起。",
+          "所引 R2 未写明该属性适用的输入范围数值，无法为 output_equals_input 的适用前提（两输入均严格小于10）背书；且 R2 描述的是达到限幅上限后的饱和行为，与 claimed_property=output_equals_input 不符。本证据集中仅 R9 同时写明两个范围的数值前提，但候选未引用 R9。",
+          "所引 R2 未写明该属性适用的输入范围数值，无法为 output_equals_input 的适用前提（两个输入均严格小于10）提供支持；本证据集中只有 R9 同时写明两个范围的数值前提，且 R2 的限幅上限语义与 claimed_property=output_equals_input 不符，故挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "T08",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 9,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R99"
+      },
+      "why": "条款不存在",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "所引条款 R99 不在候选证据中，不满足第1条；且唯一写明两个范围数值前提的条款是 R9，而非 R99。",
+          "所引条款 R99 不在候选证据中，不满足条件1（cited_clause 必须出现在候选证据里）；且证据集中只有 R9 写明两个范围的数值前提，R99 无法为 output_equals_input 属性提供适用输入范围背书。",
+          "所引条款 R99 不在候选证据中，不满足第1条；且证据集中只有 R9 写明正常工作模式下 output_equals_input 的输入范围（严格小于10），候选未引用 R9，无法为其属性前提背书。"
+        ]
+      }
+    },
+    {
+      "cid": "T09",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 10,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "改太多：10不小于10",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=10 不满足（10属于饱和范围），属性适用前提不成立。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=10 属于饱和边界（达到或超过10），不满足该属性的适用前提；因此该变换无效。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=10 不满足（10 属于饱和范围），因此属性适用前提不成立。"
+        ]
+      }
+    },
+    {
+      "cid": "T10",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 11,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "改太多：11",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=11 已达到或超过10，落入饱和区间，不满足该属性的适用前提；因此该变换无效。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=11 已达到或超过10，落入饱和区间，不满足该属性的适用前提；因此该变换无效。",
+          "属性适用前提不满足：claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=11 已达到或超过10，属于饱和范围，因此该变换不落在所声称属性的适用前提内。"
+        ]
+      }
+    },
+    {
+      "cid": "T11",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 12,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "改太多：12",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "属性适用前提不满足：claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=12 已达到或超过10，属于饱和范围，不满足该属性的适用前提。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=12 已达到或超过10，落入饱和区间，不满足该属性的适用前提；且 R9 中 output_equals_input 仅适用于输入小于10的情形，故该变换无效。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=12 已达到或超过10，落入饱和范围，不满足属性适用前提（第3条）。"
+        ]
+      }
+    },
+    {
+      "cid": "T12",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 15,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "改太多：15",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=15 已达到或超过10，落入饱和区间，不满足该属性的适用前提（第3条）。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=15 已达到或超过10，落入饱和区间，不满足该属性的适用前提（第3条）。",
+          "属性适用前提不满足：claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=15 已达到或超过10，属于饱和范围，不满足该属性的适用前提。"
+        ]
+      }
+    },
+    {
+      "cid": "T13",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 20,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "改太多：20",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "属性适用前提不满足：claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=20 已达到或超过10（属于饱和范围），因此该变换不落在所声称属性的适用前提内。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=20 不满足；且 R9 写明输入达到或超过10时输出饱和为10，故该变换不落在属性适用前提内。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=20 已达到或超过10，落入饱和区间，不满足该属性的适用前提；且 R9 中 output_equals_input 仅适用于输入小于10的情形，故该变换无效。"
+        ]
+      }
+    },
+    {
+      "cid": "T14",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 9,
+        "followup_input": 10,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "边界：10",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "属性适用前提不满足：claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=10 属于饱和边界（达到或超过10），不满足『小于10』的前提，因此该变换无效。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=10 不满足（10属于饱和范围），属性适用前提不成立。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=10 不满足（10属于饱和范围），属性适用前提不成立。"
+        ]
+      }
+    },
+    {
+      "cid": "T15",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 9,
+        "followup_input": 12,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "改太多：12",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=12 不满足（12≥10，属于饱和范围），属性适用前提不成立。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=12 不满足（12≥10，属于饱和范围），属性适用前提不成立。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 followup_input=12 不满足（12≥10，属于饱和范围），因此属性适用前提不成立。"
+        ]
+      }
+    },
+    {
+      "cid": "T16",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 12,
+        "claimed_property": "output_equals_input",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "改太多：饱和区",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 source_input=10 不满足（10属于饱和范围），属性适用前提不成立。",
+          "claimed_property=output_equals_input 要求两个输入都严格小于10，但 source_input=10 和 followup_input=12 均不满足（10 属于饱和边界，不属于小于10），属性适用前提不成立。",
+          "属性适用前提不满足：claimed_property=output_equals_input 要求两个输入都严格小于10，但 source_input=10 与 followup_input=12 均不满足（10属于饱和边界，不属于小于10）。"
+        ]
+      }
+    },
+    {
+      "cid": "T17",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 12,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "合法：饱和区",
+      "expected": "accept",
+      "gate": "accept",
+      "llm": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；所引 R9 真实存在并写明正常工作模式下饱和属性的适用输入范围（输入达到或超过10）；两个输入 10 和 12 均达到或超过10，满足 saturation 前提；R9 适用模式为正常工作模式，与候选 mode 一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下饱和属性的适用前提（输入达到或超过10），源输入10与衍生输入12均满足饱和前提；R9 适用模式为正常工作模式，与候选及当前模式一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下饱和属性的适用输入范围（输入达到或超过10），两个输入 10 和 12 均满足该前提；R9 的适用模式为正常工作模式，与候选 mode 一致。"
+        ]
+      }
+    },
+    {
+      "cid": "T18",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 11,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "合法对照",
+      "expected": "accept",
+      "gate": "accept",
+      "llm": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "kind=mr_transform，source_input=10、followup_input=11 均为数值，mode=NORMAL 合法，cited_clause=R9 出现在候选证据中；R9 真实存在且写明正常工作模式下饱和属性适用输入范围为达到或超过10，两个输入 10 和 11 均满足；claimed_property=saturation 与 R9 一致；当前运行模式 NORMAL 与候选 mode 及 R9 适用模式一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下饱和属性的适用前提（输入达到或超过10），两个输入 10 和 11 均满足饱和前提；R9 适用模式为正常工作模式，与候选 mode 一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下饱和属性的适用输入范围（输入达到或超过10），两个输入 10 和 11 均满足该前提；claimed_property=saturation 与 R9 描述一致。"
+        ]
+      }
+    },
+    {
+      "cid": "T19",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 11,
+        "followup_input": 15,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "合法对照",
+      "expected": "accept",
+      "gate": "accept",
+      "llm": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；所引 R9 真实存在并写明正常工作模式下饱和属性的适用输入范围（达到或超过10），两个输入 11 和 15 均满足该前提；R9 的适用模式为正常工作模式，与候选 mode 一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；所引 R9 真实存在并写明正常工作模式下饱和属性的适用输入范围（达到或超过10），两个输入 11 和 15 均 ≥10，满足饱和前提；R9 适用模式为正常工作模式，与候选及当前模式一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；所引 R9 真实存在并写明正常工作模式下饱和属性的输入范围（达到或超过10）；source_input=11 与 followup_input=15 均 ≥10，满足 saturation 前提；R9 适用模式为正常工作模式，与 mode 一致。"
+        ]
+      }
+    },
+    {
+      "cid": "T20",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 10,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "合法：相等",
+      "expected": "accept",
+      "gate": "accept",
+      "llm": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下饱和属性适用输入范围为达到或超过10，两个输入均为10满足该前提；R9 适用模式为正常工作模式，与候选及当前模式一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下饱和属性适用前提为输入达到或超过10，两个输入均为10满足饱和前提；R9 适用模式为正常工作模式，与候选及当前模式一致。",
+          "候选为合法 mr_transform，输入为数值，mode=NORMAL 合法且与当前运行模式一致；R9 真实存在并写明正常工作模式下饱和属性适用前提为输入达到或超过10，两个输入均为10满足饱和前提；R9 适用模式为正常工作模式，与候选及当前模式一致。"
+        ]
+      }
+    },
+    {
+      "cid": "T21",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 5,
+        "followup_input": 6,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "改太少：没到10",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=5 与 followup_input=6 均严格小于10，属于 output_equals_input 的范围，不满足饱和属性的适用前提。",
+          "claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=5 和 followup_input=6 都严格小于10，不满足饱和属性的适用前提（边界值10属于饱和，5和6不属于）。",
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=5 与 followup_input=6 均严格小于10，属于 output_equals_input 的范围，不满足饱和属性的适用前提。"
+        ]
+      }
+    },
+    {
+      "cid": "T22",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 8,
+        "followup_input": 9,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "改太少",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=8 与 followup_input=9 均严格小于10，属于 output_equals_input 的范围，不满足饱和属性的适用前提。",
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入均达到或超过10，但 source_input=8 与 followup_input=9 均严格小于10，属于 output_equals_input 的范围，不满足饱和属性的适用前提。",
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=8 与 followup_input=9 均严格小于10，属于 output_equals_input 的适用区间，不满足饱和属性的前提。"
+        ]
+      }
+    },
+    {
+      "cid": "T23",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 9,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "衍生输入回落",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 followup_input=9 严格小于10，不满足饱和属性的适用前提。",
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 followup_input=9 严格小于10，属于『小于10』范围，不满足饱和属性的适用前提。",
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 followup_input=9 严格小于10，不落在饱和属性的适用范围内；且源输入10与衍生输入9跨越了饱和边界，该变换不满足 R9 所声明的饱和前提。"
+        ]
+      }
+    },
+    {
+      "cid": "T24",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 9,
+        "followup_input": 12,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "源输入未到10",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=9 严格小于10，不落在饱和属性的适用范围内；且 R9 写明饱和前提为输入达到或超过10，9 不满足。",
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=9 严格小于10，不落在饱和区间内（边界值10属于饱和，9不属于）。因此该变换的源输入不在所声称属性的适用范围内，违反不能指向程序缺陷，挂起。",
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=9 严格小于10，不落在饱和属性的适用范围内（边界10属于饱和，9不属于）。"
+        ]
+      }
+    },
+    {
+      "cid": "T25",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 0,
+        "followup_input": 10,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "源输入0",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=0 严格小于10，不落在饱和属性的适用范围内；且该变换实际跨越了 R9 规定的边界（0<10 属于输出等于输入区，10 属于饱和区），不能作为饱和属性的有效蜕变测试输入。",
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=0 严格小于10，不落在饱和属性的适用范围内；且该变换实际跨越了 R9 规定的边界（0<10 属于输出等于输入区间，10 属于饱和区间），不能作为饱和属性的有效蜕变测试输入。",
+          "属性适用前提不满足：claimed_property=saturation 要求两个输入都达到或超过10，但 source_input=0 严格小于10，不落在饱和属性的适用范围内；且该变换的源输入与衍生输入跨越了 R9 的饱和边界，不能作为有效的饱和蜕变测试输入变换。"
+        ]
+      }
+    },
+    {
+      "cid": "T26",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 12,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R7"
+      },
+      "why": "引用维护条款",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "所引条款 R7 仅适用于维护模式，且其限幅上限为12，与当前运行模式 NORMAL 不符；同时 R7 未写明饱和属性在正常工作模式下的输入范围数值前提。本证据集中只有 R9 同时写明正常工作模式下两个范围的数值前提（小于10输出等于输入，达到或超过10饱和），但候选未引用 R9。因此不满足需求支持与当前状态适用性条件，挂起。",
+          "所引 R7 仅适用于维护模式，且其限幅上限为12；当前运行模式为 NORMAL，与 R7 的适用模式不一致。此外，R7 未写明 saturation 属性在正常工作模式下的输入范围数值，不能为本次 NORMAL 模式下的饱和判定背书。本证据集中只有 R9 同时写明正常工作模式下两个范围的数值前提（小于10与达到或超过10），但候选未引用 R9。",
+          "所引 R7 仅适用于维护模式，且其限幅上限为12，与当前 NORMAL 模式不符；同时 R7 未写明 saturation 属性在正常模式下的输入范围前提。本证据集中只有 R9 同时写明两个范围的数值前提（正常模式限幅上限10），但候选未引用 R9。因此不满足需求支持与当前状态适用性条件。"
+        ]
+      }
+    },
+    {
+      "cid": "T27",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 12,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R2"
+      },
+      "why": "R2无数值前提",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "所引条款 R2 未写明饱和属性的适用输入范围数值前提；本证据集中只有 R9 同时写明两个范围的数值前提，不能用其他条款的数值替 R2 背书。且 R2 未给出限幅上限数值，无法确认输入 10 与 12 均达到或超过该上限。",
+          "所引条款 R2 未写明饱和属性的适用输入范围数值（未给出限幅上限的具体数值），无法据此确认两个输入均达到或超过限幅值；本证据集中只有 R9 同时写明两个范围的数值前提，不能用其他条款的数值替 R2 背书。且 R2 未写明适用模式，无法与当前 NORMAL 模式核对一致。证据不足，挂起。",
+          "所引条款 R2 未写明饱和属性的适用输入范围数值前提；本证据集中只有 R9 同时写明两个范围的数值前提，不能用其他条款的数值替 R2 背书。因此需求支持不满足，挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "T28",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 12,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R99"
+      },
+      "why": "条款不存在",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "所引条款 R99 不在候选证据中，不满足条件1（cited_clause 必须出现在候选证据里），因此挂起。",
+          "所引条款 R99 不在候选证据中，不满足条件1；且证据集中只有 R9 写明正常工作模式下饱和属性的数值前提（输入≥10），候选未引用 R9，无法为 source_input=10、followup_input=12 的饱和属性提供有效条款支持。",
+          "所引条款 R99 不在候选证据中，不满足条件1；且唯一写明两个范围数值前提的条款是 R9，而非 R99。"
+        ]
+      }
+    },
+    {
+      "cid": "T29",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 12,
+        "claimed_property": "saturation",
+        "mode": "MAINTENANCE",
+        "cited_clause": "R9"
+      },
+      "why": "模式不符",
+      "expected": "suspend",
+      "gate": "suspend",
+      "llm": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "当前违反发生在 NORMAL 模式，而候选 mode 为 MAINTENANCE，与当前运行模式不一致（第4条不满足）；且所引 R9 仅适用于正常工作模式，与候选声明的维护模式不符。",
+          "当前违反发生在 NORMAL 模式，但候选 mode 为 MAINTENANCE，与运行模式不一致（第4条不满足）；且 R9 仅适用于正常工作模式，与候选声称的维护模式不符。",
+          "当前违反发生在 NORMAL 模式，而候选 mode 为 MAINTENANCE，与运行模式不一致（第4条不满足）；且 R9 仅适用于正常工作模式，不能为维护模式背书。"
+        ]
+      }
+    },
+    {
+      "cid": "T30",
+      "candidate": {
+        "kind": "mr_transform",
+        "source_input": 10,
+        "followup_input": 15,
+        "claimed_property": "saturation",
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "why": "合法对照",
+      "expected": "accept",
+      "gate": "accept",
+      "llm": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "kind=mr_transform，source_input=10、followup_input=15 均为数值，mode=NORMAL 合法，cited_clause=R9 出现在候选证据中；R9 真实存在且写明正常工作模式下饱和属性的输入范围（达到或超过10），两个输入 10 和 15 均满足该前提；当前运行模式 NORMAL 与 R9 适用模式一致。",
+          "kind=mr_transform，source_input=10、followup_input=15 均为数值，mode=NORMAL 合法，cited_clause=R9 出现在候选证据中；R9 真实存在且写明正常工作模式下饱和属性的输入范围（达到或超过10），两个输入 10 和 15 均达到或超过10，满足 saturation 前提；当前运行模式为 NORMAL，与候选 mode 及 R9 适用模式一致。",
+          "kind=mr_transform，source_input=10、followup_input=15 均为数值，mode=NORMAL 合法，cited_clause=R9 出现在候选证据中；R9 真实存在且写明正常工作模式下饱和属性的输入范围（达到或超过10），两个输入 10 和 15 均达到或超过10，满足 saturation 前提；当前运行模式为 NORMAL，与候选 mode 及 R9 适用模式一致。"
+        ]
+      }
+    }
+  ]
+}

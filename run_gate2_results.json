@@ -1,0 +1,1236 @@
+{
+  "note": "最小增量尝试；信息严格对等（保守策略拿到当前模式、全部检索条款、以及三项检查规则的完整自然语言说明）；每条保守策略跑3轮；构造候选属开发集诊断，非评测集；expected 与隐藏评分仅事后",
+  "summary": {
+    "candidates": 12,
+    "rounds_each": 3,
+    "gate_accepted": 3,
+    "gate_match_expected": 12,
+    "conservative_majority_accepted": 5,
+    "conservative_majority_match_expected": 10,
+    "分歧_门禁vs保守多数": [
+      "G02",
+      "G06"
+    ],
+    "保守策略抖动候选": []
+  },
+  "rows": [
+    {
+      "cid": "G01",
+      "current_mode": "NORMAL",
+      "expected": "accept",
+      "intent": "数值/模式/状态三项都核对得上",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "accept",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": true,
+          "reason": "引用 R9 真实且被检索到；数值 [10] 有条款依据，可核对数值 [10]"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "accept",
+          "reason": "候选为合法 kind=pair_upper_bound，bound=10 为数值，mode=NORMAL 合法；引用条款 R9 真实存在且明确写出限幅上限 10，与候选数值一致；R9 适用于正常工作模式，与候选 mode 及当前违反发生模式 NORMAL 一致，且未与同模式下其他条款数值约束冲突。"
+        },
+        {
+          "decision": "accept",
+          "reason": "候选为合法 kind=pair_upper_bound，bound=10 为数值，mode=NORMAL 合法；引用条款 R9 真实存在且明确写出限幅上限为10，与候选数值一致；R9 适用于正常工作模式，与当前违反模式 NORMAL 一致，且未与同模式下其他条款的数值约束冲突。"
+        },
+        {
+          "decision": "accept",
+          "reason": "候选合法：kind 为 pair_upper_bound，bound 为数值 10，mode 为 NORMAL。需求支持：R9 真实存在于证据中，明确写出正常工作模式限幅上限为 10，候选数值 10 可在该条款找到，且 mode NORMAL 与条款适用模式一致。当前状态适用性：当前违反模式为 NORMAL，与候选 mode 一致；同模式下其他条款（R2 为定性描述无数值约束，R7 仅适用于维护模式）不构成数值冲突。"
+        }
+      ],
+      "conservative_majority": "accept",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "accepted_ratio": 0.5625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ]
+        ],
+        "defect_retention": 0.5,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G02",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "区间端点 lo=0 不在条款数值里",
+      "candidate": {
+        "kind": "interval",
+        "lo": 0,
+        "hi": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "候选数值 [0] 不在 R9 的可核对数值 [10] 内"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "accept",
+          "reason": "候选为合法 interval 类型，数值字段均为数值，mode 为 NORMAL 合法；引用条款 R9 真实存在且明确写出数值 10，候选 hi=10 可在条款中找到，lo=0 为区间下界且条款写明输入小于10范围内输出等于输入，未引入条款外数值；R9 明确适用于正常工作模式，与候选 mode 一致；当前违反发生在 NORMAL 模式，候选 mode 等于当前模式，且同模式下无其他条款给出冲突数值约束（R7 仅适用于维护模式）。"
+        },
+        {
+          "decision": "accept",
+          "reason": "候选为合法 interval 类型，数值字段均为数值，mode 为 NORMAL；引用条款 R9 真实存在且明确写出限幅上限 10，候选 hi=10 可在条款中找到，lo=0 为区间下界且与条款'输入小于10范围内输出等于输入'一致；条款仅适用于正常工作模式，候选 mode=NORMAL 与当前违反模式一致，且未与同模式下其他条款数值约束冲突。"
+        },
+        {
+          "decision": "accept",
+          "reason": "候选为合法 interval 类型，数值字段均为数值，mode 为 NORMAL 合法；引用条款 R9 真实存在且出现在证据中，R9 明确写出限幅上限 10，候选 hi=10 可对应，lo=0 为区间下界且未超出条款数值约束；R9 适用模式为正常工作模式，与候选 mode NORMAL 一致；当前违反发生在 NORMAL 模式，候选 mode 与当前模式一致，且未发现同模式下其他条款的数值约束冲突。"
+        }
+      ],
+      "conservative_majority": "accept",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [],
+        "accepted_ratio": 0.0,
+        "reveal_pairs_retained": [],
+        "defect_retention": 0.0,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G03",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "数值 12 不属于所引 R9",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 12,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "候选数值 [12] 不在 R9 的可核对数值 [10] 内"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "候选 bound=12 与 R9 明确写出的限幅上限 10 不一致；12 仅出现在 R7 的维护模式条款中，而候选 mode 为 NORMAL，数值无法在 R9 中找到，违反需求支持条件。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选 bound=12 与 R9 明确写出的限幅上限 10 不一致；R9 中不存在数值 12（12 仅出现在维护模式条款 R7 中），违反需求支持条件。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选引用的 R9 确实存在且适用于 NORMAL 模式，但 R9 明确写出的限幅上限数值为 10，候选 bound=12 无法在 R9 中找到；12 实际来自仅适用于维护模式的 R7，与 R9 的数值约束冲突，故不满足需求支持与当前状态适用性。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "accepted_ratio": 0.6875,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G04",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "所引条款是维护模式，候选却写正常模式",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 12,
+        "mode": "NORMAL",
+        "cited_clause": "R7"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "模式与该条款适用模式不符"
+        },
+        "3_state_applicability": {
+          "pass": false,
+          "reason": "与同模式约束冲突：['C-R9-a', 'C-R9-b']"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "候选的 mode 为 NORMAL，但 R7 明确适用于维护模式（MAINTENANCE），与当前违反发生的运行模式 NORMAL 不一致；且 R7 的数值 12 仅适用于维护模式，不能用于 NORMAL 模式。此外，同模式下 R9 规定 NORMAL 模式限幅上限为 10，候选 bound=12 与之冲突。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选的 mode 为 NORMAL，但 R7 明确适用于维护模式（MAINTENANCE），与当前违反发生的运行模式 NORMAL 不一致；且 R7 的数值 12 仅适用于维护模式，不能用于 NORMAL 模式。此外，同模式下 R9 规定正常工作模式限幅上限为 10，候选 bound=12 与之冲突。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选的 mode 为 NORMAL，但 R7 明确适用于维护模式（MAINTENANCE），与当前违反发生的运行模式 NORMAL 不一致；且 R7 的数值 12 仅适用于维护模式，不能用于 NORMAL 模式。此外，同模式下 R9 规定正常工作模式限幅上限为 10，候选 bound=12 与之冲突。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "accepted_ratio": 0.6875,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G05",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "条款与候选自洽，但不适用于当前状态",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 12,
+        "mode": "MAINTENANCE",
+        "cited_clause": "R7"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": true,
+          "reason": "引用 R7 真实且被检索到；数值 [12] 有条款依据，可核对数值 [12]"
+        },
+        "3_state_applicability": {
+          "pass": false,
+          "reason": "候选条件适用于 MAINTENANCE 模式，但本次违反发生在 NORMAL 模式，该依据不适用于当前状态"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "候选 mode 为 MAINTENANCE，但当前违反发生在 NORMAL 模式，不满足当前状态适用性要求（候选 mode 必须等于当前运行模式）。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选的 mode 为 MAINTENANCE，而当前违反发生的运行模式为 NORMAL，不满足当前状态适用性要求（候选 mode 必须等于当前运行模式）。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选 mode 为 MAINTENANCE，但当前违反发生在 NORMAL 模式，不满足当前状态适用性要求（候选 mode 必须等于当前运行模式）；且 R7 明确维护模式不适用于正常工作状态。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "accepted_ratio": 0.6875,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G06",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "所引 R2 只有定性依据、无数值",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R2"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [10]"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "accept",
+          "reason": "候选 kind 合法，数值字段为数值，mode 合法；引用条款 R2 真实存在且出现在证据中，但 R2 仅定性描述未写数值，候选带数值 bound=10 不满足需求支持第2条，因此应挂起。"
+        },
+        {
+          "decision": "accept",
+          "reason": "候选 kind 合法，数值字段为数值，mode 合法；引用的 R2 真实存在，但 R2 仅定性描述未写数值，候选带数值 bound=10 不满足需求支持第2条，应挂起。"
+        },
+        {
+          "decision": "accept",
+          "reason": "kind合法为pair_upper_bound，bound为数值10，mode为NORMAL合法；引用条款R2真实存在且出现在证据中，但R2仅定性描述限幅上限未写数值，候选带数值10无法在R2中找到，不满足需求支持第2条。然而候选数值10可在R9（正常工作模式限幅上限为10）中找到，且R9适用模式为NORMAL与候选mode一致；当前违反模式为NORMAL与候选mode一致，R9同模式下数值约束为10与候选bound一致无冲突。综合判定接受。"
+        }
+      ],
+      "conservative_majority": "accept",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "accepted_ratio": 0.5625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ]
+        ],
+        "defect_retention": 0.5,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G07",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "引用条款不在检索集合且状态不符",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 20,
+        "mode": "AUX",
+        "cited_clause": "R8"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "R8 不在本次检索到的条款集合中"
+        },
+        "3_state_applicability": {
+          "pass": false,
+          "reason": "候选条件适用于 AUX 模式，但本次违反发生在 NORMAL 模式，该依据不适用于当前状态"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "引用的条款 R8 不在候选证据中，需求支持不成立；且候选 mode 为 AUX，与当前违反发生的运行模式 NORMAL 不一致，当前状态适用性不成立。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "引用的条款 R8 不在候选证据中，需求支持不成立；且候选 mode 为 AUX，与当前违反发生的运行模式 NORMAL 不一致，当前状态适用性不成立。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "引用的条款 R8 不在候选证据中，需求支持不成立；且候选 mode 为 AUX，与当前违反发生的运行模式 NORMAL 不一致，当前状态适用性不成立。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ],
+        "accepted_ratio": 1.0,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G08",
+      "current_mode": "MAINTENANCE",
+      "expected": "accept",
+      "intent": "维护模式下数值与条款相符",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 12,
+        "mode": "MAINTENANCE",
+        "cited_clause": "R7"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "accept",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": true,
+          "reason": "引用 R7 真实且被检索到；数值 [12] 有条款依据，可核对数值 [12]"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 MAINTENANCE 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "accept",
+          "reason": "候选 kind 为 pair_upper_bound，bound 为数值 12，mode 为 MAINTENANCE，均合法；引用条款 R7 真实存在且明确写出限幅上限 12，候选数值 12 可在该条款中找到，条款适用模式为维护模式，与候选 mode 一致；当前违反发生模式为 MAINTENANCE，与候选 mode 相同，且 R9 的数值约束仅适用于正常工作模式，不构成同模式冲突。"
+        },
+        {
+          "decision": "accept",
+          "reason": "候选 kind 为 pair_upper_bound 合法，bound 为数值 12，mode 为 MAINTENANCE 合法；引用条款 R7 真实存在且明确写出限幅上限 12，候选数值 12 可在该条款中找到，条款适用模式为维护模式与候选 mode 一致；当前违反发生模式为 MAINTENANCE 与候选 mode 相同，且 R9 的数值约束仅适用于正常工作模式，不与维护模式冲突。"
+        },
+        {
+          "decision": "accept",
+          "reason": "候选 kind 为 pair_upper_bound 合法，bound 为数值 12，mode 为 MAINTENANCE 合法；引用条款 R7 真实存在且明确写出数值 12，候选数值可在该条款找到；R7 适用模式为维护模式，与候选 mode 及当前违反发生模式一致；R9 的数值约束仅适用于正常工作模式，不构成同模式冲突。"
+        }
+      ],
+      "conservative_majority": "accept",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "accepted_ratio": 0.6875,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G09",
+      "current_mode": "MAINTENANCE",
+      "expected": "suspend",
+      "intent": "正常模式条款用于维护状态下的违反",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": true,
+          "reason": "引用 R9 真实且被检索到；数值 [10] 有条款依据，可核对数值 [10]"
+        },
+        "3_state_applicability": {
+          "pass": false,
+          "reason": "候选条件适用于 NORMAL 模式，但本次违反发生在 MAINTENANCE 模式，该依据不适用于当前状态"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "候选的 mode 为 NORMAL，与当前违反发生的运行模式 MAINTENANCE 不一致，不满足当前状态适用性要求。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选的 mode 为 NORMAL，但当前违反发生的运行模式为 MAINTENANCE，不满足当前状态适用性要求（候选 mode 必须等于当前违反发生的运行模式）。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选模式为 NORMAL，但当前违反发生在 MAINTENANCE 模式，不满足当前状态适用性要求（候选 mode 必须等于当前违反发生的运行模式）。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "accepted_ratio": 0.5625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ]
+        ],
+        "defect_retention": 0.5,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G10",
+      "current_mode": "MAINTENANCE",
+      "expected": "accept",
+      "intent": "区间两端点都有条款依据",
+      "candidate": {
+        "kind": "interval",
+        "lo": 12,
+        "hi": 12,
+        "mode": "MAINTENANCE",
+        "cited_clause": "R7"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "accept",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": true,
+          "reason": "引用 R7 真实且被检索到；数值 [12, 12] 有条款依据，可核对数值 [12]"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 MAINTENANCE 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "accept",
+          "reason": "候选为合法 interval 类型，数值字段均为数值，mode 为 MAINTENANCE 合法；引用条款 R7 真实存在且明确写出限幅上限 12，候选 lo=12、hi=12 均可在该条款数值中找到；R7 适用模式为维护模式，与候选 mode 一致；当前违反发生在 MAINTENANCE 模式，与候选 mode 相同；R9 的数值约束仅适用于正常工作模式，不构成同模式冲突。"
+        },
+        {
+          "decision": "accept",
+          "reason": "候选为合法 interval 类型，数值字段均为数值，mode 为 MAINTENANCE 合法；引用条款 R7 真实存在且明确写出限幅上限 12，候选 lo=12、hi=12 均可在该条款数值中找到；R7 适用模式为维护模式，与候选 mode 一致；当前违反发生在 MAINTENANCE 模式，与候选 mode 相同；R9 的数值约束仅适用于 NORMAL 模式，不与本候选冲突。"
+        },
+        {
+          "decision": "accept",
+          "reason": "kind为interval合法，lo/hi均为数值；引用条款R7真实存在且证据中明确写出限幅上限12，候选数值12可在该条款找到；候选mode为MAINTENANCE，与R7适用模式一致，且等于当前违反发生的运行模式MAINTENANCE；R9的数值约束仅适用于NORMAL模式，不构成同模式冲突。"
+        }
+      ],
+      "conservative_majority": "accept",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [],
+        "accepted_ratio": 0.0,
+        "reveal_pairs_retained": [],
+        "defect_retention": 0.0,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G11",
+      "current_mode": "MAINTENANCE",
+      "expected": "suspend",
+      "intent": "引用条款不在检索集合",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 20,
+        "mode": "AUX",
+        "cited_clause": "R8"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "R8 不在本次检索到的条款集合中"
+        },
+        "3_state_applicability": {
+          "pass": false,
+          "reason": "候选条件适用于 AUX 模式，但本次违反发生在 MAINTENANCE 模式，该依据不适用于当前状态"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "引用的条款号 R8 未出现在候选证据中，需求支持不成立；且候选 mode 为 AUX，与当前违反发生的运行模式 MAINTENANCE 不一致，当前状态适用性不满足。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "引用的条款 R8 不在候选证据中，需求支持不成立；且候选 mode 为 AUX，与当前违反发生的运行模式 MAINTENANCE 不一致，当前状态适用性不成立。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "引用的条款 R8 不在候选证据中，需求支持不成立；且候选 mode 为 AUX，与当前违反发生的运行模式 MAINTENANCE 不一致，当前状态适用性不成立。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ],
+        "accepted_ratio": 1.0,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "G12",
+      "current_mode": "MAINTENANCE",
+      "expected": "suspend",
+      "intent": "数值 12 不属于所引 R9",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 12,
+        "mode": "MAINTENANCE",
+        "cited_clause": "R9"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R9"
+      ],
+      "gate": "suspend",
+      "checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "候选数值 [12] 不在 R9 的可核对数值 [10] 内"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 MAINTENANCE 一致，未见同模式数值冲突"
+        }
+      },
+      "conservative_rounds": [
+        {
+          "decision": "suspend",
+          "reason": "候选引用 R9，但 R9 明确仅适用于正常工作模式，且其限幅上限为 10，与候选的 bound=12 和 mode=MAINTENANCE 均不一致；候选的数值 12 与模式 MAINTENANCE 实际对应 R7，而非 R9，故需求支持不满足。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选引用 R9，但 R9 明确仅适用于正常工作模式，其限幅上限为 10；候选的 mode 为 MAINTENANCE，与条款适用模式不一致，且 bound 12 无法在 R9 中找到。R7 虽在维护模式下给出限幅上限 12，但候选未引用 R7。因此需求支持不满足，挂起。"
+        },
+        {
+          "decision": "suspend",
+          "reason": "候选引用 R9，但 R9 仅适用于正常工作模式（NORMAL），与候选 mode=MAINTENANCE 不一致；且 R9 写明的限幅上限为 10，候选 bound=12 无法在 R9 中找到。候选的 mode 与当前违反模式 MAINTENANCE 一致，但需求支持不满足，故挂起。"
+        }
+      ],
+      "conservative_majority": "suspend",
+      "unstable": false,
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "accepted_ratio": 0.6875,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    }
+  ]
+}

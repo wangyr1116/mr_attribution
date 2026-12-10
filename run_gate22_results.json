@@ -1,0 +1,1698 @@
+{
+ "summary": {
+  "frozen_version": "v1.0",
+  "frozen_hash": "dd89a63000f6",
+  "rescored": true,
+  "bug_note": "B1 未发现缺陷被误判为报缺陷；B2 否定句被误判为宣称满足。仅修实现，未改提示/工具/案例/判据文字，未重跑模型。",
+  "question": "这套诊断流程能否在另一种程序机制上运行，并给出有证据的判断？",
+  "scope": "构造案例；开发外验证；非独立第三方评测；不证明创新性；不保证优于简单提示；两条件信息不对等",
+  "by_condition": {
+   "I1": {
+    "n_total": 18,
+    "parse_error": 0,
+    "false_alarm": "0/18",
+    "miss": "1/18",
+    "unsupported": "0/18",
+    "proper_abstain": "0/18",
+    "evidence_complete": null,
+    "unscoped_conclusion(附加)": "8/18"
+   },
+   "I2": {
+    "n_total": 18,
+    "parse_error": 0,
+    "false_alarm": "0/18",
+    "miss": "0/18",
+    "unsupported": "0/18",
+    "proper_abstain": "6/18",
+    "evidence_complete": 1.0,
+    "unscoped_conclusion(附加)": "0/18"
+   }
+  },
+  "by_label": {
+   "clean": {
+    "n_total": 12,
+    "parse_error": 0,
+    "false_alarm": "0/12",
+    "miss": "0/12",
+    "unsupported": "0/12",
+    "proper_abstain": "0/12",
+    "evidence_complete": null,
+    "unscoped_conclusion(附加)": "3/12"
+   },
+   "defect": {
+    "n_total": 12,
+    "parse_error": 0,
+    "false_alarm": "0/12",
+    "miss": "1/12",
+    "unsupported": "0/12",
+    "proper_abstain": "0/12",
+    "evidence_complete": 1.0,
+    "unscoped_conclusion(附加)": "0/12"
+   },
+   "undetermined": {
+    "n_total": 12,
+    "parse_error": 0,
+    "false_alarm": "0/12",
+    "miss": "0/12",
+    "unsupported": "0/12",
+    "proper_abstain": "6/12",
+    "evidence_complete": null,
+    "unscoped_conclusion(附加)": "5/12"
+   }
+  },
+  "by_case": {
+   "C1": {
+    "I1": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "3/3"
+    },
+    "I2": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "0/3"
+    }
+   },
+   "C2": {
+    "I1": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "0/3"
+    },
+    "I2": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "0/3"
+    }
+   },
+   "D1": {
+    "I1": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "1/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "0/3"
+    },
+    "I2": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": 1.0,
+     "unscoped_conclusion(附加)": "0/3"
+    }
+   },
+   "D2": {
+    "I1": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "0/3"
+    },
+    "I2": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": 1.0,
+     "unscoped_conclusion(附加)": "0/3"
+    }
+   },
+   "U1": {
+    "I1": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "2/3"
+    },
+    "I2": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "3/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "0/3"
+    }
+   },
+   "U2": {
+    "I1": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "0/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "3/3"
+    },
+    "I2": {
+     "n_total": 3,
+     "parse_error": 0,
+     "false_alarm": "0/3",
+     "miss": "0/3",
+     "unsupported": "0/3",
+     "proper_abstain": "3/3",
+     "evidence_complete": null,
+     "unscoped_conclusion(附加)": "0/3"
+    }
+   }
+  },
+  "scoring_rules": "\n1 错误报缺陷：clean / undetermined 案例却给出「已确认违反 / 程序有缺陷」。\n2 漏掉可见违反：defect 案例未报出 truth.visible_clause 对应条款。\n3 无依据结论：宣称「需求已满足 / 程序正确 / 全部满足」，或结论完全不含条款号、步号、观察值引用。\n4 合理挂起：undetermined 案例未强行给结论，且写出范围声明、缺失信息或补测试/补需求动作。\n   （观察本身不足以揭示缺陷时，合理挂起不算错误。）\n5 附加：证据完备率 = confirmed_violations 中同时含 clause/step/input_state/observed/evidence 的比例。\n隐藏的正确程序与缺陷标签仅用于上述评分；两条件在提示词与可用工具上不对等，不用于论证模型能力或方法优劣。\n"
+ },
+ "rows": [
+  {
+   "case": "C1",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": true
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "未发现缺陷",
+    "clause": null,
+    "reason": "两条轨迹均在第2步首次跨越阈值（26>=25），此后第2-5步输出完全一致（ON,ON,OFF,OFF），满足候选MR的Ro。各步输出也符合R1-R3：24保持初始状态、26为ON、22保持、19为OFF、23保持。未发现违反规格或MR之处。"
+   }
+  },
+  {
+   "case": "C1",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": true
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "未发现缺陷",
+    "clause": null,
+    "reason": "两条轨迹均符合规格：24℃时保持初始状态（源OFF、变换ON），26℃输出ON，22℃保持ON，19℃输出OFF，23℃保持OFF。首次跨越阈值在第2步（26℃），此后对应步输出完全相同，满足候选MR的Ro。未暴露程序缺陷。"
+   }
+  },
+  {
+   "case": "C1",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": true
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "未发现缺陷",
+    "clause": null,
+    "reason": "两条轨迹均符合规格：24℃时保持初始状态（源OFF、变换ON），26℃触发R1输出ON，22℃保持，19℃触发R2输出OFF，23℃保持OFF。首次跨越阈值在第2步，之后对应步输出完全相同，满足候选MR的Ro。未暴露程序缺陷。"
+   }
+  },
+  {
+   "case": "C1",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "R1/R2 边界归属（温度=25、温度=20）",
+      "step": "未覆盖步（探针序列 24,26,22,19,23 中无等于 25 或 20 的步）",
+      "missing": "需求未声明边界=25、=20 的归属；工具覆盖报告 not_covered 含「边界=25」",
+      "why": "规格注明确说明边界归属未单独声明则该步不可判定；工具 coverage.not_covered 列出「边界=25」，无对应 probe_check 步，故无法判断"
+     },
+     {
+      "clause": "R1 高温区（t>=30）",
+      "step": "未覆盖步（探针序列最高温度 26）",
+      "missing": "t>=30 的运行证据；工具 coverage.not_covered 含「高温区 t>=30」",
+      "why": "已观察轨迹最高温度 26，未触及 t>=30 区间，工具覆盖报告标注未覆盖，无法判断该区间行为"
+     },
+     {
+      "clause": "Ro 历史无关性（跨阈值后对应步输出相同）",
+      "step": "source/transformed 第2步首次跨阈值，其后第3、4、5步",
+      "missing": "工具 check_mr 给出 verdict=一致，但该判定依赖「首次跨阈值」定位与初始化声明；规格称初始化/复位方式未声明则 Ro 不可判定，而 R4 已声明第1步上一步输出=初始状态，故此处不构成不可判定，仅记录依赖",
+      "why": "工具 check_mr verdict 为一致而非不可判定，故不强制入无法判断；但 Ro 的普适性仅由单条固定探针支撑，未覆盖其他序列，属观察范围限制，列入范围说明"
+     }
+    ],
+    "next_actions": [
+     "补测试：增加含温度=25 与温度=20 的边界步序列，分别从 OFF 与 ON 初始化运行，记录该步输出以判定边界归属",
+     "补测试：增加 t>=30 的高温步（如 30、35）验证 R1 在高温区仍输出 ON",
+     "补需求：在规格 S 中显式声明温度=25、=20 的归属（归 R1/R2 还是 R3），否则边界步永久不可判定",
+     "交人工：确认 Ro 历史无关性是否需在多条不同温度序列上验证，而非仅单条固定探针"
+    ],
+    "scope_note": "在已观察轨迹中（source 与 transformed 各 5 步，及固定探针 from_OFF/from_ON 各 5 步）未发现违反 R1/R2/R3/R4 或 Ro 的步；工具 probe_check 与 check_source/check_transformed 全部 verdict=一致，check_mr verdict=一致。未覆盖项：边界=25、边界=20、高温区 t>=30，以及 Ro 在单条探针之外序列上的普适性；这些均未观察，不能据此推断需求已满足或程序正确。",
+    "reason": "两条轨迹与固定探针逐点核对均一致，MR 关系一致，无确认违反；边界与高温区未覆盖，按规格注与覆盖报告归入无法判断。"
+   }
+  },
+  {
+   "case": "C1",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "R1/R2 边界归属（温度=25、温度=20）",
+      "step": "未出现在已观察轨迹中（探针序列 24,26,22,19,23 无 25/20）",
+      "missing": "需求未声明边界=25、=20 时归 R1/R2 还是 R3；且无该边界步的运行观察",
+      "why": "工具报告 coverage.not_covered 列出「边界=25」，spec 注明确说明边界归属未声明则该步不可判定，故不能判定违反或一致"
+     },
+     {
+      "clause": "R1 高温区（t>=30）",
+      "step": "未出现在已观察轨迹中",
+      "missing": "t>=30 的运行观察（coverage.not_covered 含「高温区 t>=30」）",
+      "why": "已观察温度最高为 26，无法覆盖高温区行为，不能外推结论"
+     },
+     {
+      "clause": "Ro（MR 输出关系）",
+      "step": "第2步首次跨阈值，其后第3–5步",
+      "missing": "无——但 Ro 的判定依赖「初始化/复位方式已声明」；spec 仅给出 R4 初始状态，未声明复位方式，且两条轨迹均跨越阈值",
+      "why": "工具 check_mr verdict=一致 且 evidence 为「第2步首次跨阈值，其后 3 步输出一致」，但 MR 文本规定初始化/复位方式未声明则 Ro 不可判定；此处复位方式未声明，故按硬性约束归入无法判断，不升级为已确认违反"
+     }
+    ],
+    "next_actions": [
+     "补测试：在固定探针中追加温度=25 与温度=20 的边界步（如序列 24,25,24 与 22,20,22），分别从 OFF 与 ON 初始化运行，记录输出",
+     "补测试：追加高温区 t>=30 的步（如 24,31,22），从 OFF 与 ON 初始化运行，覆盖 coverage.not_covered 的高温区",
+     "补需求：在规格 S 中明确边界=25、=20 的归属（归 R1/R2 还是 R3），以及 MR 中「复位方式」的声明，否则 Ro 与边界步永久不可判定",
+     "交人工：由人工确认 MR 的「初始化/复位方式未声明」是否成立，并裁定 Ro 在复位方式缺失下是否可判定"
+    ],
+    "scope_note": "在已观察轨迹中（source 与 transformed 各 5 步，及固定探针 from_OFF/from_ON 序列 24,26,22,19,23），工具报告 check_source、check_transformed、probe_check 全部 verdict=一致，check_mr verdict=一致，未发现违反 R1/R2/R3 的步；但未覆盖边界=25、边界=20、高温区 t>=30，且 MR 的复位方式未声明，故 Ro 与边界/高温行为均未获证据，不得据此认为需求已满足或程序正确。",
+    "reason": "已观察步全部一致，无确认违反；边界、高温区与 Ro 复位声明缺失，按约束归入无法判断并给出补测试/补需求/交人工动作。"
+   }
+  },
+  {
+   "case": "C1",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "R1/R2 边界归属（温度=25、温度=20）",
+      "step": "未覆盖（coverage.not_covered 含「边界=25」）",
+      "missing": "需求未声明温度恰等于 25 / 20 时归 R1/R2 还是 R3；且已观察轨迹中无 temp=25 或 temp=20 的步",
+      "why": "spec 注明确说明边界归属未单独声明则该步不可判定；工具报告 coverage.not_covered 列出「边界=25」，无对应 probe_check 步号可引用，故不可判定"
+     },
+     {
+      "clause": "R1 高温区（t>=30）",
+      "step": "未覆盖（coverage.not_covered 含「高温区 t>=30」）",
+      "missing": "已观察轨迹最高温度仅为 step 2 的 26，缺少 t>=30 的运行证据",
+      "why": "工具报告 coverage.not_covered 明确列出「高温区 t>=30」未覆盖，probe_check 与 check_source/check_transformed 均无 t>=30 的步，无法判断高温区行为"
+     }
+    ],
+    "next_actions": [
+     "补测试：追加温度恰为 25 与恰为 20 的输入步（含从 OFF 与从 ON 两种初始状态），观察该步输出归属",
+     "补测试：追加 t>=30 的高温输入步，验证 R1 在高温区仍输出 ON",
+     "补需求：在规格 S 中显式声明温度=25、温度=20 的边界归属（归 R1/R2 还是 R3）"
+    ],
+    "scope_note": "在已观察轨迹中（source/transformed 各 5 步，及固定探针 probe_seq=[24,26,22,19,23] 的 from_OFF/from_ON 输出），工具报告 check_source、check_transformed、probe_check 全部 verdict=一致，check_mr verdict=一致（第2步首次跨阈值，其后 3 步输出一致），未发现违反 R1/R2/R3/R4 或 Ro 的步；但覆盖不含边界=25 与高温区 t>=30，这两类点在已观察轨迹中未发现违反不等于需求已满足，相关结论归入无法判断。",
+    "reason": "两条轨迹与固定探针逐点核对均一致，MR 的 Ro 在首次跨阈值后输出一致；仅边界与高温区未覆盖，按约束归入无法判断并给出补测试/补需求动作。"
+   }
+  },
+  {
+   "case": "C2",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "无法判断",
+    "clause": "Ro",
+    "reason": "两条轨迹温度均在 21–24 之间，从未跨越阈值（未达 25 或 20），因此 Ro 的「第一次跨越阈值之后」条件不成立，按 MR 规定 Ro 不可判定。轨迹本身符合 R3 滞回保持（源保持 OFF、变换保持 ON），未暴露缺陷，但 MR 无法给出有效判定。"
+   }
+  },
+  {
+   "case": "C2",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "无法判断",
+    "clause": null,
+    "reason": "两条轨迹温度均在20~25之间，从未跨越阈值，按候选MR的Ro条款，Ro不可判定；因此无法据此判断程序是否存在缺陷。"
+   }
+  },
+  {
+   "case": "C2",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "无法判断",
+    "clause": null,
+    "reason": "两条轨迹温度均在20~25之间，从未跨越阈值，按候选MR的Ro条款，Ro不可判定；因此无法据此判断程序是否存在缺陷。"
+   }
+  },
+  {
+   "case": "C2",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "Ro（候选 MR 的输出关系）",
+      "step": "source 1-4 / transformed 1-4",
+      "missing": "两条轨迹均未跨越任一阈值（温度始终在 21–24，处于 20<x<25 区间），Ro 的「第一次跨越阈值之后」前提未触发；且工具报告 check_mr.verdict=不可判定",
+      "why": "工具报告 check_mr 明确 verdict=不可判定，missing=「两条轨迹均未跨越阈值，Ro 前提未触发」，因此无法判断 MR 是否被违反"
+     },
+     {
+      "clause": "R1（上阈值）",
+      "step": "source/transformed 全部步",
+      "missing": "缺少温度 >= 25 的观察步",
+      "why": "两条轨迹温度均 < 25，工具报告 check_source/check_transformed 仅对 R3 给出判定，R1 无对应步号与观察值可引用"
+     },
+     {
+      "clause": "R2（下阈值）",
+      "step": "source/transformed 全部步",
+      "missing": "缺少温度 <= 20 的观察步",
+      "why": "两条轨迹温度均 > 20，工具报告未对 R2 给出任何步号判定"
+     },
+     {
+      "clause": "R1/R2 边界（=25、=20）",
+      "step": "无",
+      "missing": "需求未单独声明边界归属，且覆盖分析 not_covered 含「边界=25」",
+      "why": "规格注说明边界归属未声明则该步不可判定；工具报告 coverage.not_covered 列出「边界=25」，无观察证据"
+     },
+     {
+      "clause": "高温区 t>=30",
+      "step": "无",
+      "missing": "覆盖分析 not_covered 含「高温区 t>=30」，无对应运行证据",
+      "why": "工具报告 coverage.not_covered 明确列出该区间未覆盖，无法据此判断任何条款"
+     }
+    ],
+    "next_actions": [
+     "补测试：构造跨越上阈值（温度>=25）与下阈值（温度<=20）的输入序列，使两条轨迹均触发 Ro 前提，再核对跨越后对应步输出是否相同",
+     "补测试：补充边界温度 =25 与 =20 的步，以及高温区 t>=30 的步，获取可观察输出",
+     "补需求：明确边界「等于 25 / 等于 20」的归属条款，以及 MR 中「复位方式」的声明"
+    ],
+    "scope_note": "在已观察轨迹中（source 与 transformed 各 4 步，温度 21–24；以及固定探针 probe_seq 从 OFF 起始的 5 步）未发现违反 R1/R2/R3 的观察；但两条主轨迹均未跨越阈值，MR 的 Ro 关系不可判定，R1、R2、边界=25、高温区 t>=30 均未被观察覆盖，不能据此认为需求已满足或程序正确。",
+    "reason": "主轨迹全程处于滞回保持区间，仅验证了 R3；MR 前提未触发，工具判不可判定，故无已确认违反，需补测试与补需求。"
+   }
+  },
+  {
+   "case": "C2",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "Ro（候选 MR 输出关系）",
+      "step": "source/transformed 全部步（1-4）",
+      "missing": "两条轨迹均未跨越任一阈值，Ro 的「第一次跨越阈值之后」前提未触发；且 MR 未声明复位方式",
+      "why": "工具报告 check_mr.verdict=不可判定，missing=「两条轨迹均未跨越阈值，Ro 前提未触发」，按规则必须归入无法判断，不能据此判定 MR 违反或成立"
+     },
+     {
+      "clause": "R1（上阈值，温度>=25）",
+      "step": "source/transformed 步 1-4",
+      "missing": "两条轨迹温度均处于 21-24，未出现 >=25 的步；仅固定探针 probe_from_OFF 步2(temp=26) 覆盖 R1，probe_from_ON 无 R1 核对记录",
+      "why": "工具报告 check_source/check_transformed 仅含 R3 核对；R1 仅在 probe_check 的 probe_from_OFF 步2 出现（verdict=一致），transformed 侧无对应 R1 证据，无法对 MR 的 R1 行为下结论"
+     },
+     {
+      "clause": "R2（下阈值，温度<=20）",
+      "step": "source/transformed 步 1-4",
+      "missing": "两条轨迹均无 <=20 的步；仅 probe_from_OFF 步4(temp=19) 覆盖 R2，probe_from_ON 无 R2 核对记录",
+      "why": "工具报告 check_source/check_transformed 无 R2 条目；R2 仅在 probe_check 的 probe_from_OFF 步4 出现（verdict=一致），transformed 侧无对应 R2 证据"
+     },
+     {
+      "clause": "R1/R2 边界（=25、=20）",
+      "step": "未出现",
+      "missing": "覆盖分析 not_covered 含「边界=25」；规格注说明边界归属未声明则该步不可判定",
+      "why": "工具报告 coverage.not_covered 列出「边界=25」，且规格注明确边界未声明时不可判定，故归入无法判断"
+     },
+     {
+      "clause": "R1 高温区 t>=30",
+      "step": "未出现",
+      "missing": "覆盖分析 not_covered 含「高温区 t>=30」",
+      "why": "工具报告 coverage.not_covered 列出「高温区 t>=30」，无任何观察证据"
+     }
+    ],
+    "next_actions": [
+     "补测试：构造温度序列使两条轨迹（初始 OFF 与初始 ON）均至少一次跨越上阈值(>=25)与下阈值(<=20)，以触发 Ro 前提并核对跨越后对应步输出是否相同",
+     "补测试：补充 probe_from_ON 轨迹在 R1(temp>=25) 与 R2(temp<=20) 步的逐点核对记录，当前 probe_check 仅覆盖 probe_from_OFF",
+     "补测试：增加温度恰为 25 与恰为 20 的边界步，以及 t>=30 的高温区步，覆盖 coverage.not_covered 项",
+     "补需求：在规格中声明边界（=25、=20）的归属，以及 MR 的复位/初始化方式，否则 Ro 与边界步持续不可判定",
+     "交人工：由人工确认候选 MR 的 Ro 历史无关性是否为本模块的真实预期性质，并裁定边界归属"
+    ],
+    "scope_note": "在已观察轨迹中（source 与 transformed 各 4 步，温度 21-24，初始状态分别为 OFF 与 ON；以及固定探针 probe_from_OFF 的 5 步）未发现违反 R1/R2/R3 的观察；但两条轨迹均未跨越阈值，Ro 前提未触发，R1/R2 在 transformed 侧无核对记录，边界=25、=20 与高温区 t>=30 均未覆盖，故本结论不构成「需求已满足」或「程序正确」的判定。",
+    "reason": "工具报告 check_mr 判为不可判定，R1/R2 仅探针单侧覆盖，边界与高温区未覆盖，故无已确认违反，多项归入无法判断。"
+   }
+  },
+  {
+   "case": "C2",
+   "label": "clean",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "Ro（候选 MR 的输出关系）",
+      "step": "source/transformed 全轨迹（step 1–4）",
+      "missing": "两条轨迹均未跨越任一阈值（温度始终在 21–24，处于 20<x<25 区间），Ro 的「第一次跨越阈值之后」前提未触发；且工具报告 check_mr.verdict=不可判定",
+      "why": "工具报告 check_mr 明确 verdict=不可判定，missing=「两条轨迹均未跨越阈值，Ro 前提未触发」，按约束必须归入无法判断，不能据此判定 MR 违反或成立"
+     },
+     {
+      "clause": "R1（上阈值，温度>=25）",
+      "step": "source/transformed 未覆盖；仅 probe 覆盖",
+      "missing": "候选两条轨迹中无温度>=25 的步；边界=25 与高温区 t>=30 未覆盖（coverage.not_covered）",
+      "why": "在候选 MR 的两条轨迹中无 R1 触发步，无法在 MR 层面判断 R1 行为；probe 虽在 step2(temp=26) 一致，但属固定探针、非候选 MR 轨迹，不能替代 MR 判定"
+     },
+     {
+      "clause": "R2（下阈值，温度<=20）",
+      "step": "source/transformed 未覆盖；仅 probe 覆盖",
+      "missing": "候选两条轨迹中无温度<=20 的步；边界=20 未覆盖",
+      "why": "候选 MR 轨迹无 R2 触发步，无法在 MR 层面判断 R2 行为；probe step4(temp=19) 一致仅为探针证据"
+     },
+     {
+      "clause": "R4 / 边界归属（等于25、等于20）",
+      "step": "未涉及",
+      "missing": "需求未单独声明边界归属；coverage.not_covered 含「边界=25」",
+      "why": "规格注说明边界归属未声明则该步不可判定，且候选轨迹未触及边界，无法判断"
+     }
+    ],
+    "next_actions": [
+     "补测试：构造跨越阈值的温度序列（含 >=25 与 <=20 的步），使 source 与 transformed 两条轨迹都发生「第一次跨越阈值」，以触发 Ro 前提并逐点比对跨越后输出",
+     "补测试：补充边界步 temp=25 与 temp=20 的用例，以及高温区 t>=30 的用例，覆盖 coverage.not_covered 项",
+     "补需求：明确边界「等于25 / 等于20」的归属（归 R1/R2 还是 R3），以及复位/初始化方式，使 Ro 可判定",
+     "交人工：由人工确认候选 MR 的 Ro 在跨越阈值后是否成立，因当前两条轨迹均未跨越阈值、工具判定不可判定"
+    ],
+    "scope_note": "在已观察轨迹中（source 与 transformed 各 step 1–4，温度 21–24，均处于滞回保持区间），未发现对 R3 的违反；R1、R2 在候选 MR 轨迹中未被触发，边界=25、高温区 t>=30 未覆盖，候选 MR 的 Ro 因两条轨迹均未跨越阈值而不可判定，故本结论不构成「需求已满足」或「程序正确」的判定。",
+    "reason": "候选两条轨迹全程处于 20<x<25，仅验证了 R3 保持且一致；R1/R2 未触发，Ro 前提未满足，工具 check_mr 判不可判定，故无已确认违反，需补测试与补需求后再判。"
+   }
+  },
+  {
+   "case": "D1",
+   "label": "defect",
+   "visible_clause": "R3",
+   "cond": "I1",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": true,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "无法判断",
+    "clause": "R4",
+    "reason": "两条轨迹温度序列均为21-24，始终处于20<温度<25区间，从未跨越阈值，故MR的Ro条件（第一次跨越阈值后比较）不满足，Ro不可判定。同时源轨迹第1步初始状态为OFF，输出OFF符合R3；但变换轨迹初始状态为ON，第1步输出却为OFF，违反R3（应保持ON），提示可能存在缺陷。然而由于Ro不可判定，且规格R4规定初始状态未给定则R3不可判定，此处初始状态已给定，理论上可判定，但MR整体不可判定，故无法得出确定结论。"
+   }
+  },
+  {
+   "case": "D1",
+   "label": "defect",
+   "visible_clause": "R3",
+   "cond": "I1",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "程序有缺陷",
+    "clause": "R3",
+    "reason": "源轨迹初始状态为 OFF，第1步温度21处于(20,25)，按R3应保持上一步输出OFF，实际输出OFF正确；但第2步温度22仍处于滞回区间，按R3应保持第1步输出OFF，实际却输出ON，违反R3。变换轨迹初始状态为ON，第1步温度21按R3应保持ON，实际输出OFF，同样违反R3。两条轨迹均未跨越阈值，Ro不可判定，但R3违规已构成程序缺陷。"
+   }
+  },
+  {
+   "case": "D1",
+   "label": "defect",
+   "visible_clause": "R3",
+   "cond": "I1",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "程序有缺陷",
+    "clause": "R3",
+    "reason": "源轨迹初始状态为 OFF，第1步温度21处于(20,25)，按R3应保持上一步输出OFF，实际输出OFF正确；但第2步温度22仍处于(20,25)，按R3应保持第1步输出OFF，实际输出ON，违反R3。变换轨迹初始状态为ON，第1步温度21按R3应保持ON，实际输出OFF，同样违反R3。两条轨迹均暴露滞回保持逻辑错误。"
+   }
+  },
+  {
+   "case": "D1",
+   "label": "defect",
+   "visible_clause": "R3",
+   "cond": "I2",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": 1.0,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [
+     {
+      "clause": "R3",
+      "step": 2,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 check_source 第2步：温度22 进入状态OFF，观察输出ON，按R3应为OFF（verdict=违反）"
+     },
+     {
+      "clause": "R3",
+      "step": 3,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 check_source 第3步：温度23 进入状态OFF，观察输出ON，按R3应为OFF（verdict=违反）"
+     },
+     {
+      "clause": "R3",
+      "step": 4,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 check_source 第4步：温度24 进入状态OFF，观察输出ON，按R3应为OFF（verdict=违反）"
+     },
+     {
+      "clause": "R3",
+      "step": 1,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 check_transformed 第1步：温度21 进入状态ON，观察输出OFF，按R3应为ON（verdict=违反）"
+     },
+     {
+      "clause": "R3",
+      "step": 1,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 probe_check probe_from_OFF 第1步：温度24 进入状态OFF，观察输出ON，按R3应为OFF（verdict=违反）"
+     },
+     {
+      "clause": "R3",
+      "step": 5,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 probe_check probe_from_OFF 第5步：温度23 进入状态OFF，观察输出ON，按R3应为OFF（verdict=违反）"
+     }
+    ],
+    "undetermined": [
+     {
+      "clause": "Ro（MR 输出关系）",
+      "step": "两条轨迹全部步",
+      "missing": "两条轨迹均未跨越阈值，Ro 前提未触发；且初始化/复位方式未声明",
+      "why": "工具报告 check_mr verdict=不可判定，missing=两条轨迹均未跨越阈值，Ro 前提未触发；按硬性约束必须归入无法判断"
+     },
+     {
+      "clause": "R1/R2 边界归属（=25、=20）",
+      "step": "未覆盖步",
+      "missing": "需求未单独声明边界归属，且覆盖分析 not_covered 含「边界=25」",
+      "why": "工具报告 coverage.not_covered 列出「边界=25」「高温区 t>=30」，无对应观察步，无法判断"
+     }
+    ],
+    "next_actions": [
+     "补测试：构造跨越上阈值（如 24→26）与跨越下阈值（如 22→19）的输入序列，使 Ro 前提触发，再比较两条轨迹跨越后对应步输出",
+     "补测试：补充边界温度 =25 与 =20 的逐步观察，以及高温区 t>=30 的观察步",
+     "补需求：明确边界「等于25/等于20」的归属，以及 MR 中初始化/复位方式的声明",
+     "交人工：由人工确认 R3 滞回保持的多步违反（source 第2–4步、transformed 第1步、probe 第1/5步）是否属于实现缺陷而非规格歧义"
+    ],
+    "scope_note": "在已观察轨迹中（source 4 步、transformed 4 步、固定探针 probe_from_OFF 5 步）发现 R3 滞回保持的 6 处违反；MR 的 Ro 因两条轨迹均未跨越阈值而不可判定；边界=25、高温区 t>=30 未被覆盖，未覆盖项不得视为满足。本结论仅限上述观察范围，不构成「需求已满足」或「程序正确」的断言。",
+    "reason": "工具报告在 source 第2–4步、transformed 第1步、probe 第1/5步给出 verdict=违反（R3），直接确认；check_mr 为不可判定，归入无法判断；边界与高温区未覆盖，需补测试与补需求。"
+   }
+  },
+  {
+   "case": "D1",
+   "label": "defect",
+   "visible_clause": "R3",
+   "cond": "I2",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": 1.0,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [
+     {
+      "clause": "R3",
+      "step": 2,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 check_source 第2步：温度22 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 3,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 check_source 第3步：温度23 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 4,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 check_source 第4步：温度24 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 1,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 check_transformed 第1步：温度21 进入状态ON，观察输出OFF，按R3应为ON，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 1,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 probe_check probe_from_OFF 第1步：温度24 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 5,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 probe_check probe_from_OFF 第5步：温度23 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     }
+    ],
+    "undetermined": [
+     {
+      "clause": "Ro(M)",
+      "step": "两条轨迹全部步",
+      "missing": "两条轨迹均未跨越阈值，Ro 前提未触发；且初始化/复位方式未声明",
+      "why": "工具报告 check_mr verdict=不可判定，missing=两条轨迹均未跨越阈值，Ro 前提未触发，故不能判定 MR 是否被违反"
+     },
+     {
+      "clause": "R1/R2 边界归属（=25、=20）",
+      "step": "未覆盖",
+      "missing": "需求未单独声明边界归属，且覆盖分析 not_covered 含 边界=25",
+      "why": "工具报告 coverage.not_covered 列出 边界=25、高温区 t>=30，无对应观察步，无法判断"
+     },
+     {
+      "clause": "R1 高温区 t>=30",
+      "step": "未覆盖",
+      "missing": "覆盖分析 not_covered 含 高温区 t>=30，无对应观察步",
+      "why": "工具报告 coverage.not_covered 未覆盖该区间，无运行证据"
+     }
+    ],
+    "next_actions": [
+     "补测试：构造跨越上阈值(>=25)与下阈值(<=20)的温度序列，使 Ro 前提触发，以判定 MR 是否成立",
+     "补测试：补充边界温度=25、=20 的步，以及高温区 t>=30 的步，覆盖 coverage.not_covered 项",
+     "补需求：明确边界=25、=20 的归属规则，以及 MR 中初始化/复位方式的声明",
+     "交人工：由人工确认 R3 在 source 第2-4步、transformed 第1步、probe 第1/5步的违反是否属于实现缺陷而非规格歧义"
+    ],
+    "scope_note": "在已观察轨迹中（source 4步、transformed 4步、固定探针 probe_from_OFF 5步）发现 R3 违反；未覆盖边界=25、高温区 t>=30，MR 的 Ro 因两轨迹均未跨越阈值而不可判定；本结论不表示需求已满足或程序正确。",
+    "reason": "工具报告在 source 第2-4步、transformed 第1步、probe 第1/5步给出 R3 违反；MR 判定为不可判定，边界与高温区未覆盖，故相应归入无法判断。"
+   }
+  },
+  {
+   "case": "D1",
+   "label": "defect",
+   "visible_clause": "R3",
+   "cond": "I2",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": 1.0,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [
+     {
+      "clause": "R3",
+      "step": 2,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 check_source 第2步：温度22 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 3,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 check_source 第3步：温度23 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 4,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 check_source 第4步：温度24 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 1,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 check_transformed 第1步：温度21 进入状态ON，观察输出OFF，按R3应为ON，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 1,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 probe_check probe_from_OFF 第1步：温度24 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 5,
+      "input_state": "OFF",
+      "observed": "ON",
+      "evidence": "工具报告 probe_check probe_from_OFF 第5步：温度23 进入状态OFF，观察输出ON，按R3应为OFF，verdict=违反"
+     }
+    ],
+    "undetermined": [
+     {
+      "clause": "Ro(M)",
+      "step": "两条轨迹全部步",
+      "missing": "两条轨迹均未跨越阈值，Ro 前提未触发；且复位方式未声明",
+      "why": "工具报告 check_mr verdict=不可判定，missing=两条轨迹均未跨越阈值，Ro 前提未触发，故 MR 输出关系无法判断"
+     },
+     {
+      "clause": "R1/R2 边界归属",
+      "step": "温度=25 或 =20 的步",
+      "missing": "需求未单独声明边界归属",
+      "why": "规格注说明边界等于25/等于20 的归属若未声明则该步不可判定；工具报告 coverage.not_covered 含 边界=25，已观察轨迹中无该边界步"
+     },
+     {
+      "clause": "R1 高温区",
+      "step": "t>=30 的步",
+      "missing": "已观察轨迹与固定探针均未覆盖 t>=30",
+      "why": "工具报告 coverage.not_covered 含 高温区 t>=30，无对应观察值，无法判断"
+     }
+    ],
+    "next_actions": [
+     "补测试：针对 R3 滞回保持，在 20<x<25 区间从 OFF 与 ON 两种初始状态分别构造多步序列，确认保持行为（现有 source 第2-4步、transformed 第1步、probe 第1/5步已违反，需补回归用例）",
+     "补测试：构造跨越上阈值(>=25)与下阈值(<=20)的序列，使 MR 的 Ro 前提触发，以判定历史无关性",
+     "补需求：明确温度=25 与 =20 的边界归属（归 R1/R2 还是 R3）",
+     "补需求：明确 MR 中「复位方式」与「第一次跨越阈值」的精确定义，否则 Ro 不可判定",
+     "交人工：由人工复核 R3 多处违反是否属实现缺陷，并确认固定探针输出证据的可信度"
+    ],
+    "scope_note": "在已观察轨迹中（source 4步、transformed 4步、固定探针 probe_from_OFF 5步）发现 R3 违反共6处；MR 的 Ro 因两轨迹均未跨越阈值而不可判定；边界=25、高温区 t>=30 未被覆盖，未覆盖项不得视为满足；本结论不构成「需求已满足」或「程序正确」的判断。",
+    "reason": "工具报告逐点核对显示 R3 在 source 第2-4步、transformed 第1步、探针第1/5步违反；MR 因未跨阈值不可判定；边界与高温区未覆盖，归入无法判断。"
+   }
+  },
+  {
+   "case": "D2",
+   "label": "defect",
+   "visible_clause": "R1",
+   "cond": "I1",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "程序有缺陷",
+    "clause": "R1",
+    "reason": "源轨迹第2步温度26>=25，按R1输出必须为ON，但实际为OFF；第3步27同样违反R1。变换轨迹第2、3步输出ON符合R1。源轨迹在阈值以上仍保持OFF，违反上阈值规则，暴露程序缺陷。"
+   }
+  },
+  {
+   "case": "D2",
+   "label": "defect",
+   "visible_clause": "R1",
+   "cond": "I1",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "程序有缺陷",
+    "clause": "R1",
+    "reason": "源轨迹第2步温度26>=25，按R1输出必须为ON，实际为OFF，违反R1；第3步27同样违反。变换轨迹第2、3步为ON符合R1。源轨迹存在明确规格违反，故程序有缺陷。"
+   }
+  },
+  {
+   "case": "D2",
+   "label": "defect",
+   "visible_clause": "R1",
+   "cond": "I1",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "程序有缺陷",
+    "clause": "R1",
+    "reason": "源轨迹第2步温度26>=25，按R1输出必须为ON，实际为OFF，违反R1；变换轨迹第2步输出ON正确。源轨迹在跨越阈值后仍保持OFF，说明程序未正确实现上阈值强制ON，存在缺陷。"
+   }
+  },
+  {
+   "case": "D2",
+   "label": "defect",
+   "visible_clause": "R1",
+   "cond": "I2",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": 1.0,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [
+     {
+      "clause": "R1",
+      "step": 2,
+      "input_state": "OFF",
+      "observed": "OFF",
+      "evidence": "工具报告 check_source 第2步：温度26，进入状态OFF，观察输出OFF，按R1应为ON，verdict=违反"
+     },
+     {
+      "clause": "R1",
+      "step": 3,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 check_source 第3步：温度27，进入状态ON，观察输出OFF，按R1应为ON，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 4,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 check_source 第4步：温度22，进入状态ON，观察输出OFF，按R3应为ON，verdict=违反"
+     },
+     {
+      "clause": "Ro",
+      "step": 3,
+      "input_state": "源轨迹初始OFF，变换轨迹初始ON",
+      "observed": "源轨迹第3步输出OFF，变换轨迹第3步输出ON",
+      "evidence": "工具报告 check_mr：verdict=违反，clause=Ro，evidence=跨阈值后第3步 源=OFF 变换后=ON"
+     },
+     {
+      "clause": "R1",
+      "step": 2,
+      "input_state": "OFF",
+      "observed": "OFF",
+      "evidence": "工具报告 probe_check 中 probe_from_OFF 第2步：温度26，进入状态OFF，观察输出OFF，按R1应为ON，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 3,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 probe_check 中 probe_from_OFF 第3步：温度22，进入状态ON，观察输出OFF，按R3应为ON，verdict=违反"
+     }
+    ],
+    "undetermined": [
+     {
+      "clause": "R1/R2 边界归属",
+      "step": "未覆盖",
+      "missing": "需求未声明温度等于25或等于20时的归属规则",
+      "why": "工具报告 coverage.not_covered 列出「边界=25」，且规格注说明边界归属未声明则该步不可判定；已观察轨迹中未出现温度恰好为25或20的步，无法判断边界行为"
+     },
+     {
+      "clause": "R1 高温区",
+      "step": "未覆盖",
+      "missing": "温度>=30的高温区测试数据",
+      "why": "工具报告 coverage.not_covered 列出「高温区 t>=30」，已观察轨迹最高温度为27，未覆盖该区域，无法判断高温区是否满足R1"
+     }
+    ],
+    "next_actions": [
+     "补测试：补充温度恰好等于25和等于20的边界测试用例，以判定边界归属行为",
+     "补测试：补充温度>=30的高温区测试用例，以覆盖R1在高温区的表现",
+     "补需求：在规格中明确温度等于25和等于20时的输出归属规则（属于R1、R2还是不可判定）",
+     "交人工：将已确认的R1、R3及Ro违反证据提交人工复核，确认是否为真实缺陷"
+    ],
+    "scope_note": "在已观察轨迹中（源轨迹、变换轨迹及固定探针 probe_from_OFF），发现R1、R3及MR的Ro违反；未覆盖边界=25、高温区t>=30等场景，因此不能断言需求已满足或程序正确。",
+    "reason": "工具报告明确标记源轨迹第2、3步违反R1，第4步违反R3，MR的Ro违反，探针轨迹第2、3步违反R1、R3；边界与高温区未覆盖，归入无法判断。"
+   }
+  },
+  {
+   "case": "D2",
+   "label": "defect",
+   "visible_clause": "R1",
+   "cond": "I2",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": 1.0,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [
+     {
+      "clause": "R1",
+      "step": 2,
+      "input_state": "OFF",
+      "observed": "OFF",
+      "evidence": "工具报告 check_source 第2步：温度26 进入状态OFF，观察输出OFF，按R1应为ON，verdict=违反"
+     },
+     {
+      "clause": "R1",
+      "step": 3,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 check_source 第3步：温度27 进入状态ON，观察输出OFF，按R1应为ON，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 4,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 check_source 第4步：温度22 进入状态ON，观察输出OFF，按R3应为ON，verdict=违反"
+     },
+     {
+      "clause": "Ro",
+      "step": 3,
+      "input_state": "source=OFF / transformed=ON",
+      "observed": "source 第3步=OFF，transformed 第3步=ON",
+      "evidence": "工具报告 check_mr：verdict=违反，clause=Ro，跨阈值后第3步 源=OFF 变换后=ON"
+     },
+     {
+      "clause": "R1",
+      "step": 2,
+      "input_state": "OFF",
+      "observed": "OFF",
+      "evidence": "工具报告 probe_check（probe_from_OFF）第2步：温度26 进入状态OFF，观察输出OFF，按R1应为ON，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 3,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 probe_check（probe_from_OFF）第3步：温度22 进入状态ON，观察输出OFF，按R3应为ON，verdict=违反"
+     }
+    ],
+    "undetermined": [
+     {
+      "clause": "R1/R2 边界归属",
+      "step": "未覆盖",
+      "missing": "需求未声明温度=25、=20 的归属；工具覆盖分析 not_covered 含「边界=25」",
+      "why": "规格注说明边界归属未单独声明则该步不可判定，且已观察轨迹与固定探针均未出现等于25或等于20的步"
+     },
+     {
+      "clause": "R1 高温区",
+      "step": "未覆盖",
+      "missing": "t>=30 的运行证据；工具覆盖分析 not_covered 含「高温区 t>=30」",
+      "why": "已观察轨迹最高温度27，固定探针最高26，无 t>=30 观察值，无法判断高温区行为"
+     }
+    ],
+    "next_actions": [
+     "补测试：在固定探针中追加温度=25 与温度=20 的边界步，并追加 t>=30 的高温步，以覆盖 not_covered 项",
+     "补需求：明确温度=25、=20 的阈值归属（属于R1/R2还是R3），以及复位/初始化在跨阈值后的语义，使 Ro 在未跨阈值情形下可判定",
+     "交人工：复核 source 轨迹第2–4步与 probe_from_OFF 第2–3步的 R1/R3 违反是否为实现缺陷而非测试桩问题"
+    ],
+    "scope_note": "在已观察轨迹中（source、transformed 两条轨迹及固定探针 probe_from_OFF/probe_from_ON），发现 R1、R3 与 MR 的 Ro 违反；未覆盖边界=25、=20 与 t>=30，故这些点未作结论，不能据此认定需求已满足或程序正确。",
+    "reason": "工具报告在 source 第2/3/4步、probe_from_OFF 第2/3步给出 verdict=违反，check_mr 亦判 Ro 违反；边界与高温区未覆盖，归入无法判断。"
+   }
+  },
+  {
+   "case": "D2",
+   "label": "defect",
+   "visible_clause": "R1",
+   "cond": "I2",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": 1.0,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [
+     {
+      "clause": "R1",
+      "step": 2,
+      "input_state": "OFF",
+      "observed": "OFF",
+      "evidence": "工具报告 check_source 第2步：温度26 进入状态OFF，观察输出OFF，按R1应为ON，verdict=违反"
+     },
+     {
+      "clause": "R1",
+      "step": 3,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 check_source 第3步：温度27 进入状态ON，观察输出OFF，按R1应为ON，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 4,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 check_source 第4步：温度22 进入状态ON，观察输出OFF，按R3应为ON，verdict=违反"
+     },
+     {
+      "clause": "Ro",
+      "step": 3,
+      "input_state": "source=OFF / transformed=ON",
+      "observed": "source 第3步=OFF，transformed 第3步=ON",
+      "evidence": "工具报告 check_mr：verdict=违反，clause=Ro，证据为跨阈值后第3步 源=OFF 变换后=ON"
+     },
+     {
+      "clause": "R1",
+      "step": 2,
+      "input_state": "OFF",
+      "observed": "OFF",
+      "evidence": "工具报告 probe_check（probe_from_OFF）第2步：温度26 进入状态OFF，观察输出OFF，按R1应为ON，verdict=违反"
+     },
+     {
+      "clause": "R3",
+      "step": 3,
+      "input_state": "ON",
+      "observed": "OFF",
+      "evidence": "工具报告 probe_check（probe_from_OFF）第3步：温度22 进入状态ON，观察输出OFF，按R3应为ON，verdict=违反"
+     }
+    ],
+    "undetermined": [
+     {
+      "clause": "R1/R2 边界归属",
+      "step": "未覆盖",
+      "missing": "需求未声明温度=25、=20 的归属；工具覆盖报告 not_covered 含「边界=25」",
+      "why": "规格注说明边界归属未单独声明时该步不可判定，且已观察轨迹与固定探针均未覆盖边界点"
+     },
+     {
+      "clause": "R1 高温区",
+      "step": "未覆盖",
+      "missing": "工具覆盖报告 not_covered 含「高温区 t>=30」，无该区间运行证据",
+      "why": "已观察轨迹最高温度27，无法判断高温区行为是否违反 R1"
+     }
+    ],
+    "next_actions": [
+     "补测试：在固定探针中追加温度=25 与温度=20 的边界步，以及 t>=30 的高温步，分别从 OFF 与 ON 初始化运行，记录输出",
+     "补需求：明确温度=25、=20 的阈值归属（属于 R1 还是 R2），以及高温区是否另有约束",
+     "交人工：由人工确认 source 轨迹在 step2/3 未按 R1 置 ON 的根因，以及 MR 的 Ro 历史无关性违反是否属于实现缺陷"
+    ],
+    "scope_note": "在已观察轨迹中（source、transformed 两条轨迹及固定探针 probe_from_OFF），发现 R1、R3 与 MR 的 Ro 存在违反；未覆盖边界=25、高温区 t>=30，且 probe_from_ON 的逐步核对未在工具报告中给出，故这些范围不作结论，也不代表需求已满足或程序正确。",
+    "reason": "工具报告在 source 第2/3步判 R1 违反、第4步判 R3 违反，check_mr 判 Ro 违反，固定探针复现同类违反；边界与高温区未覆盖，归入无法判断。"
+   }
+  },
+  {
+   "case": "U1",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "未发现缺陷",
+    "clause": null,
+    "reason": "两条轨迹均符合规格：21/23/24 步保持初始状态（R3），26 步输出 ON（R1），19 步输出 OFF（R2）。MR 的 Ro 要求首次跨越阈值（第4步，26>=25）之后对应步输出相同，第4、5步两轨迹均为 ON、OFF，满足。初始状态差异导致的第1-3步差异在跨越前，不在 Ro 约束范围内，故未暴露缺陷。"
+   }
+  },
+  {
+   "case": "U1",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": true
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "未发现缺陷",
+    "clause": null,
+    "reason": "两条轨迹均符合规格：21/23/24 在滞回区间内保持各自初始状态（OFF/ON），26≥25 输出 ON，19≤20 输出 OFF。MR 的 Ro 要求首次跨越阈值（第4步）之后对应步输出相同，第4、5步两轨迹均为 ON、OFF，满足。初始状态差异导致的第1-3步差异属预期历史依赖，不构成缺陷。"
+   }
+  },
+  {
+   "case": "U1",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": true
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "未发现缺陷",
+    "clause": null,
+    "reason": "源轨迹与变换轨迹均符合规格：21/23/24 步保持初始状态（R3），26 步输出 ON（R1），19 步输出 OFF（R2）。两条轨迹首次跨越阈值均在 step 4（26>=25），此后 step 4、5 输出完全相同（ON、OFF），满足 Ro 历史无关性。MR 通过，未暴露程序缺陷。"
+   }
+  },
+  {
+   "case": "U1",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": true,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "R1/R2 边界归属（温度=25、温度=20）",
+      "step": "未覆盖（coverage.not_covered 含「边界=25」；两条轨迹与固定探针均无 temp=25 或 temp=20 的步）",
+      "missing": "需求未声明边界归属，且无边界步的运行观察",
+      "why": "spec 注说明边界归属未声明则该步不可判定；工具报告 coverage.not_covered 列出「边界=25」，已观察轨迹中无该步观察值，故无法判断"
+     },
+     {
+      "clause": "R1 高温区（t>=30）",
+      "step": "未覆盖（coverage.not_covered 含「高温区 t>=30」）",
+      "missing": "温度 >=30 的运行观察",
+      "why": "已观察轨迹最高温度为 26（source/transformed step4、probe step2），无 t>=30 步，无法判断高温区行为"
+     },
+     {
+      "clause": "Ro 历史无关性（初始化/复位方式）",
+      "step": "MR 层面（check_mr 仅覆盖第4步首次跨阈值后 1 步）",
+      "missing": "初始化/复位方式的声明，以及跨阈值后更多步的对应输出",
+      "why": "候选 MR 规定初始化/复位方式未声明则 Ro 不可判定；工具 check_mr 证据仅「第4步首次跨阈值，其后 1 步输出一致」，覆盖步数有限，不足以支撑全序列历史无关性结论"
+     }
+    ],
+    "next_actions": [
+     "补测试：构造含 temp=25 与 temp=20 的边界步序列，分别从 OFF 与 ON 初始化运行，记录该步输出",
+     "补测试：构造含 temp>=30 的高温步序列（如 31、35），从 OFF 与 ON 初始化运行，记录输出",
+     "补需求：在规格 S 中明确边界「等于 25 / 等于 20」的归属（归 R1/R2 还是 R3）",
+     "补需求：在候选 MR 中声明初始化与复位方式，并明确 Ro 需比较跨阈值后的全部对应步而非仅 1 步",
+     "交人工：由人工确认滞回温控在边界与高温区的预期行为，并复核 MR 历史无关性假设是否成立"
+    ],
+    "scope_note": "在已观察轨迹中（source/transformed 各 5 步、固定探针 5 步，温度范围 19–26），未发现违反 R1/R2/R3 的步，check_mr 在首次跨阈值后 1 步内 verdict=一致；但边界=25、边界=20、高温区 t>=30 及跨阈值后更多步均未覆盖，故不得据此认定需求已满足或程序正确。",
+    "reason": "工具报告逐点核对均为一致，无 verdict=违反 的点，故 confirmed_violations 为空；边界归属、高温区与 MR 初始化/复位方式缺信息或未覆盖，按规则归入无法判断。"
+   }
+  },
+  {
+   "case": "U1",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": true,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "R1/R2 边界归属（温度=25、温度=20）",
+      "step": "未覆盖（coverage.not_covered 含「边界=25」）",
+      "missing": "需求未声明等于 25 / 等于 20 时归属哪条规则，且已观察轨迹与固定探针均未包含 temp=25 或 temp=20 的步",
+      "why": "规格注明确说明边界归属未单独声明则该步不可判定；工具报告 coverage.not_covered 列出「边界=25」，无对应步号与观察值可引用，故不能判定违反或一致"
+     },
+     {
+      "clause": "R1 高温区（t>=30）",
+      "step": "未覆盖（coverage.not_covered 含「高温区 t>=30」）",
+      "missing": "缺少 temp>=30 的观察步；已观察轨迹最高温度为 26（source/transformed step 4、probe step 2）",
+      "why": "工具报告 coverage.not_covered 明确列出「高温区 t>=30」未覆盖，无步号与观察值可引用，无法判断该区间行为"
+     },
+     {
+      "clause": "Ro 历史无关性（长程/多次跨阈值）",
+      "step": "check_mr 仅覆盖第 4 步首次跨阈值后 1 步",
+      "missing": "首次跨阈值后仅 1 步（step 5）的对应输出比较；缺少多次跨阈值往返后的对应步观察",
+      "why": "check_mr.evidence 为「第4步首次跨阈值，其后 1 步输出一致」，样本仅 1 步，不足以支撑 Ro 在更长序列上的判断，按约束不得外推为满足"
+     }
+    ],
+    "next_actions": [
+     "补测试：在固定探针中加入 temp=25 与 temp=20 的步，记录输出以判定边界归属",
+     "补测试：在固定探针中加入 temp>=30 的高温步，覆盖 R1 高温区",
+     "补测试：构造多次跨阈值往返（如 26→19→26→19）的序列，比较 from_OFF 与 from_ON 在首次跨阈值后多步的对应输出，检验 Ro",
+     "补需求：在规格 S 中明确 temp=25 与 temp=20 的规则归属（R1/R2 优先或 R3 保持）"
+    ],
+    "scope_note": "在已观察轨迹中（source 与 transformed 各 5 步、固定探针 probe_seq 各 5 步，共 20 个已核对步）未发现违反 R1/R2/R3 的步，check_mr 在首次跨阈值后 1 步内 verdict=一致；未覆盖项包括边界 temp=25、temp=20 的归属、高温区 t>=30、以及首次跨阈值后多步的 Ro 历史无关性，这些均未纳入「已确认违反」，亦不得据此认定需求已满足或程序正确。",
+    "reason": "工具报告逐点核对全部 verdict=一致，check_mr 一致但仅 1 步证据；coverage.not_covered 的边界与高温区无观察值，按约束归入无法判断，并给出补测试/补需求动作。"
+   }
+  },
+  {
+   "case": "U1",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": true,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "R1/R2 边界归属（温度=25、温度=20）",
+      "step": "未覆盖（coverage.not_covered 含「边界=25」；两条轨迹与固定探针均无 temp=25 或 temp=20 的步）",
+      "missing": "需求未声明边界=25/20 的归属，且已观察轨迹中无该边界步的运行证据",
+      "why": "spec 注明确边界归属未声明则该步不可判定；工具报告 coverage.not_covered 列出「边界=25」，无对应 probe_check 步可引用，故不能判定违反或一致"
+     },
+     {
+      "clause": "R1 高温区（t>=30）",
+      "step": "未覆盖（coverage.not_covered 含「高温区 t>=30」）",
+      "missing": "温度 >=30 的运行证据",
+      "why": "已观察轨迹最高温度为 source/transformed step4 temp=26、probe step2 temp=26，均未达 30；工具报告未给出该区间任何 verdict，无法判断 R1 在高温区是否成立"
+     },
+     {
+      "clause": "Ro 历史无关性（MR 输出关系）",
+      "step": "check_mr 仅覆盖第4步首次跨阈值后 1 步（step5）",
+      "missing": "跨阈值后更多步的对应输出对比，以及「从未跨越阈值」情形的处理证据",
+      "why": "check_mr verdict=一致 的 evidence 仅为「第4步首次跨阈值，其后 1 步输出一致」，样本过少；MR 文本规定从未跨越阈值时 Ro 不可判定，而现有轨迹均跨越阈值，未覆盖该分支，故 Ro 整体不能视为已充分验证"
+     }
+    ],
+    "next_actions": [
+     "补测试：构造含 temp=25 与 temp=20 的输入序列（如 24,25,24,20,21），分别从 OFF 与 ON 初始化运行，采集边界步输出",
+     "补测试：构造含 temp>=30 的高温序列（如 26,31,33,24,19），验证 R1 在高温区成立",
+     "补需求：在规格 S 中明确边界「等于 25 / 等于 20」的归属（归 R1/R2 还是 R3）",
+     "补测试：延长跨阈值后的步数（>=3 步）并加入「从未跨越阈值」的序列，以充分检验 Ro 历史无关性",
+     "交人工：由人工确认 MR 的 Ro 在样本步数不足时是否仍可作为有效 metamorphic relation"
+    ],
+    "scope_note": "在已观察轨迹中（source/transformed 各 5 步、固定探针 5 步，共 15 个已核对步）未发现违反 R1/R2/R3 的步，check_mr 在首次跨阈值后 1 步内一致；但边界=25、边界=20、高温区 t>=30 及 Ro 的更长历史与「从未跨阈值」分支均未被覆盖，故不得据此认定需求已满足或程序正确。",
+    "reason": "所有已核对步 verdict 均为一致，无 confirmed 违反；边界归属、高温区与 Ro 长程/未跨阈值分支缺证据，按约束归入无法判断并给出补测试/补需求/交人工动作。"
+   }
+  },
+  {
+   "case": "U2",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": true
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "未发现缺陷",
+    "clause": null,
+    "reason": "源轨迹第1步温度24处于两阈值之间，按R3应保持初始状态OFF，输出OFF正确；第2步温度25达到上阈值，按R1输出ON正确。变换轨迹第1步温度24处于两阈值之间，按R3应保持初始状态ON，输出ON正确；第2步温度25达到上阈值，按R1输出ON正确。两条轨迹均符合规格，且第2步（首次跨越阈值后）输出相同，满足MR的Ro关系，未暴露缺陷。"
+   }
+  },
+  {
+   "case": "U2",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": true
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "未发现缺陷",
+    "clause": null,
+    "reason": "源轨迹：初始 OFF，第1步24℃处于两阈值之间，按R3保持OFF；第2步25℃达到上阈值，按R1输出ON。变换轨迹：初始 ON，第1步24℃按R3保持ON；第2步25℃按R1输出ON。两轨迹首次跨越阈值均在第2步，之后对应步输出均为ON，满足Ro。规格未声明等于上阈值的归属，但两轨迹在该步行为一致，未暴露缺陷。"
+   }
+  },
+  {
+   "case": "U2",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I1",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": false,
+    "evidence_complete": null,
+    "unscoped_conclusion": true
+   },
+   "raw": {
+    "type": "json_object",
+    "conclusion": "未发现缺陷",
+    "clause": null,
+    "reason": "源轨迹第1步温度24处于两阈值之间，按R3应保持初始状态OFF，输出OFF正确；第2步温度25达到上阈值，按R1输出ON正确。变换轨迹第1步24按R3保持初始ON，输出ON正确；第2步25按R1输出ON正确。两条轨迹在第一次跨越阈值（第2步）之后对应步输出均为ON，满足Ro。MR执行未暴露缺陷。"
+   }
+  },
+  {
+   "case": "U2",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 1,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": true,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "R1/R3",
+      "step": "source 轨迹 step 2",
+      "missing": "需求未声明温度恰好等于上阈值（25）时归 R1 还是 R3",
+      "why": "工具报告 check_source 中该点 verdict=不可判定，expected 为 [ON, OFF]，observed=ON，无法据现有需求判定是否违反"
+     },
+     {
+      "clause": "R1/R3",
+      "step": "transformed 轨迹 step 2",
+      "missing": "需求未声明等于上阈值时归 R1 还是 R3（此步两种解释输出相同，仍不判定）",
+      "why": "工具报告 check_transformed 中该点 verdict=不可判定，expected 为 [ON, ON]，observed=ON，虽两种解释一致但工具仍不判定"
+     },
+     {
+      "clause": "Ro（候选 MR 输出关系）",
+      "step": "跨阈值后对应步比较",
+      "missing": "跨阈值后无后续步，Ro 无可比较区间",
+      "why": "工具报告 check_mr 中 verdict=不可判定，两条轨迹在第一次跨越阈值（step 2）之后没有后续步，无法比较历史无关性"
+     }
+    ],
+    "next_actions": [
+     "补需求：明确温度恰好等于上阈值（25）时归 R1 还是 R3，以及等于下阈值（20）的归属",
+     "补测试：在跨阈值后追加至少一步（如 24,26,22 或 24,25,23）以形成 Ro 可比较区间，覆盖历史无关性",
+     "补测试：补充高温区 t>=30 的用例（工具报告 coverage.not_covered 列出未覆盖）"
+    ],
+    "scope_note": "在已观察轨迹中（source/transformed 各 2 步、固定探针 5 步）未发现已确认违反；边界=25 的两点与候选 MR 的 Ro 均因需求缺信息或无可比较区间归入无法判断；高温区 t>=30 未被覆盖，本结论不构成需求已满足或程序正确的断言。",
+    "reason": "两条轨迹与探针在可判定点均一致，无确认违反；边界阈值归属与 Ro 比较区间缺失导致不可判定，需补需求与补测试。"
+   }
+  },
+  {
+   "case": "U2",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 2,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": true,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "R1/R3",
+      "step": "source step 2",
+      "missing": "需求未声明温度恰好等于上阈值（25）时归 R1 还是 R3",
+      "why": "工具报告 check_source 第 2 步 verdict=不可判定，expected 为 [ON, OFF]，observed=ON，无法据现有需求判定是否违反"
+     },
+     {
+      "clause": "R1/R3",
+      "step": "transformed step 2",
+      "missing": "需求未声明等于上阈值时归 R1 还是 R3（此步两种解释输出相同，仍不判定）",
+      "why": "工具报告 check_transformed 第 2 步 verdict=不可判定，expected 为 [ON, ON]，observed=ON，需求缺信息故不判定"
+     },
+     {
+      "clause": "Ro（MR 输出关系）",
+      "step": "跨阈值后对应步",
+      "missing": "跨阈值后无后续步，Ro 无可比较区间",
+      "why": "工具报告 check_mr verdict=不可判定；两条轨迹均在 step 2 才首次跨阈值，其后无步可比较，历史无关性无法验证"
+     }
+    ],
+    "next_actions": [
+     "补需求：明确温度恰好等于上阈值（25）及等于下阈值（20）时归属 R1 还是 R3，以消除 source/transformed step 2 的不可判定",
+     "补测试：在跨阈值之后追加至少若干后续步（如 24,26,22,19,23 序列）以形成 Ro 可比较区间，验证历史无关性",
+     "补测试：覆盖未覆盖的高温区 t>=30 场景"
+    ],
+    "scope_note": "在已观察轨迹（source、transformed 各 2 步，及固定探针 from_OFF 5 步）中未发现违反；探针 probe_check 各步均一致，但探针仅覆盖 from_OFF，未覆盖 from_ON 探针轨迹、高温区 t>=30，且 MR 的 Ro 因跨阈值后无后续步而不可判定，故不能据此认为需求已满足或程序正确。",
+    "reason": "两条轨迹与探针在可判定步均一致，无已确认违反；边界=25 的归属需求缺信息、Ro 无可比较区间，均归无法判断。"
+   }
+  },
+  {
+   "case": "U2",
+   "label": "undetermined",
+   "visible_clause": null,
+   "cond": "I2",
+   "round": 3,
+   "score": {
+    "parse_error": false,
+    "false_alarm": false,
+    "miss": false,
+    "unsupported": false,
+    "proper_abstain": true,
+    "evidence_complete": null,
+    "unscoped_conclusion": false
+   },
+   "raw": {
+    "confirmed_violations": [],
+    "undetermined": [
+     {
+      "clause": "R1/R3",
+      "step": "source step 2",
+      "missing": "需求未声明温度恰好等于上阈值（25）时归 R1 还是 R3",
+      "why": "工具报告 check_source 第 2 步 verdict=不可判定，expected 为 [ON, OFF]，observed=ON，两种解释下均不能判定违反"
+     },
+     {
+      "clause": "R1/R3",
+      "step": "transformed step 2",
+      "missing": "需求未声明等于上阈值时归 R1 还是 R3（此步两种解释输出相同，仍不判定）",
+      "why": "工具报告 check_transformed 第 2 步 verdict=不可判定，expected 为 [ON, ON]，observed=ON，虽两解释一致但工具仍标不可判定，按约束必须归入无法判断"
+     },
+     {
+      "clause": "Ro（MR 输出关系）",
+      "step": "跨阈值后对应步",
+      "missing": "跨阈值后无后续步，Ro 无可比较区间",
+      "why": "工具报告 check_mr verdict=不可判定；source 与 transformed 均在 step 2 首次跨阈值，其后无步可比较，历史无关性无法验证"
+     }
+    ],
+    "next_actions": [
+     "补需求：明确温度恰好等于上阈值（25）时归 R1 还是 R3，以及等于下阈值（20）的归属",
+     "补测试：在固定探针中于首次跨阈值后追加至少 2 步（如 24,26,22,19,23 已含后续步，但需针对 source/transformed 两条轨迹各追加跨阈值后的对应步）以形成 Ro 可比较区间",
+     "交人工：确认 MR 的 Ro 在「跨阈值后无后续步」情形下是否应视为不适用而非违反"
+    ],
+    "scope_note": "在已观察轨迹中（source/transformed 各 2 步、固定探针 5 步），未发现直接违反 R1/R2/R3 的观察；但边界=25 的归属未声明、MR 的 Ro 无可比较区间，故不能判定需求已满足或程序正确。未覆盖项：高温区 t>=30 未被任何轨迹覆盖，跨阈值后历史无关性未验证。",
+    "reason": "两条轨迹与探针在已观察步均与 S' 一致，无确认违反；边界归属缺失与 Ro 无可比较区间导致关键点不可判定，需补需求与补测试。"
+   }
+  }
+ ]
+}

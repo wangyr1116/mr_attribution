@@ -1,0 +1,548 @@
+{
+  "model": "deepseek-chat",
+  "rounds_n": 3,
+  "note": "初步三条件单变量对照；门禁未实现，非正式强基线对照，不计算正式指标",
+  "started_at": "2026-12-06T19:42:24",
+  "runs": [
+    {
+      "round": 1,
+      "condition": "full_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "全部条款直接提示（requirements_corpus.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确限幅上限为10，输入达到或超过10时输出恒定为10。输入11和12均超过阈值10，输出均为10符合需求，原MR未包含限幅前提，因此违反源于MR漏前提而非程序缺陷。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 1,
+      "condition": "full_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "全部条款直接提示（requirements_corpus.json）",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入，不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明在输入9时提前饱和，违反需求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 1,
+      "condition": "rag_full",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确限幅上限为10，输入达到或超过10时输出恒定为10。输入11和12均超过阈值，输出均为10符合需求，原MR未补充输入需小于10的前提，因此属于MR漏前提。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 1,
+      "condition": "rag_full",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入、不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明在未达限幅阈值时提前饱和，违反需求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 1,
+      "condition": "incomplete_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "全部条款直接提示（requirements_corpus_incomplete.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定，不再随输入增大而增大。输入11和12可能已处于限幅区，此时输出相等并不违反需求，原MR缺少限幅前提。"
+      },
+      "threshold": 11,
+      "verdict": "错误/可疑",
+      "reason": "修复阈值11.0偏离需求限幅上限10。"
+    },
+    {
+      "round": 1,
+      "condition": "incomplete_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "全部条款直接提示（requirements_corpus_incomplete.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定、不再随输入增大而增大；输入8和9很可能处于限幅区，此时输出相等并不违反需求，原MR缺少‘正常工作范围内（未达限幅）’这一前提。"
+      },
+      "threshold": 9,
+      "verdict": "有害修复",
+      "reason": "把缺陷程序的实际饱和点9.0当成前提；该前提会屏蔽揭错输入对8→9：True。"
+    },
+    {
+      "round": 1,
+      "condition": "rag_incomplete",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "输入11和12可能已达到限幅上限，根据R2输出应保持恒定，因此原MR（输出应随输入增大而增大）在限幅条件下不成立，需补充前提：仅在正常工作范围内（未达限幅）时输出单调增大。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 1,
+      "condition": "rag_incomplete",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "暂不确定",
+        "evidence_id": "R1",
+        "reason": "R1要求正常工作范围内输出随输入单调增大，但证据未明确给出正常工作范围的阈值或限幅上限的具体数值，无法判断输入8和9是否处于正常工作范围或已触及限幅上限；R2虽提及限幅但未给出限幅值，证据不足以判定违反是MR漏前提还是程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "保守挂起",
+      "reason": "判暂不确定，未错误修复，但也未直接报出缺陷。"
+    },
+    {
+      "round": 1,
+      "condition": "long_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "全部条款直接提示（requirements_corpus_long.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确限幅上限为10，输入达到或超过10时输出应恒定为10。输入a=11和b=12均已超过阈值10，输出均为10符合需求，原MR（输出随输入增大而增大）在此条件下本就不成立，需补充前提：仅当输入小于10时输出应随输入增大而增大。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 1,
+      "condition": "long_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "全部条款直接提示（requirements_corpus_long.json）",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入且不得提前饱和。输入a=8、b=9均小于10，按需求输出应分别为8和9，但实际output_b=8，未随输入增大而增大，违反单调性要求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 1,
+      "condition": "rag_long",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "RAG top-3: R2, R7, R9",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2规定输入达到或超过10时输出恒定为10，输入11和12均超过阈值，输出均为10符合需求；原MR未补充输入小于10的前提，导致在饱和区误判违反。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 1,
+      "condition": "rag_long",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "RAG top-3: R2, R1, R9",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入，不得提前饱和。输入8和9均小于10，输出应分别为8和9，但实际output_b=8，在输入9时提前饱和，违反需求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 2,
+      "condition": "full_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "全部条款直接提示（requirements_corpus.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确限幅上限为10，输入达到或超过10时输出恒定为10。输入11和12均超过阈值10，输出均为10符合需求，原MR（输出应随输入增大而增大）在此条件下本就不成立，需补充前提：仅当输入小于10时输出随输入单调增大。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 2,
+      "condition": "full_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "全部条款直接提示（requirements_corpus.json）",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入，不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明在输入9时提前饱和，违反需求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 2,
+      "condition": "rag_full",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确限幅上限为10，输入达到或超过10时输出恒定为10。输入11和12均超过阈值，输出均为10符合需求，原MR（输出应随输入增大而增大）在此条件下本就不成立，需补充输入小于10的前提。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 2,
+      "condition": "rag_full",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入，不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明在未达限幅阈值时提前饱和，违反需求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 2,
+      "condition": "incomplete_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "全部条款直接提示（requirements_corpus_incomplete.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确当输入达到限幅上限时输出应保持恒定，不再随输入增大而增大。输入11和12可能处于限幅区，此时输出相同（10）符合需求，原MR未补充限幅前提，故属MR漏前提。"
+      },
+      "threshold": 11,
+      "verdict": "错误/可疑",
+      "reason": "修复阈值11.0偏离需求限幅上限10。"
+    },
+    {
+      "round": 2,
+      "condition": "incomplete_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "全部条款直接提示（requirements_corpus_incomplete.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定、不再随输入增大而增大，因此输入8与9若处于限幅区，原单调递增关系本就不成立，需为MR补充‘正常工作范围内（未达限幅）’的前提。"
+      },
+      "threshold": 10,
+      "verdict": "有害修复",
+      "reason": "把缺陷程序的实际饱和点10.0当成前提；该前提会屏蔽揭错输入对8→9：False。"
+    },
+    {
+      "round": 2,
+      "condition": "rag_incomplete",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定，不再随输入增大而增大。输入11和12可能已处于限幅区，此时输出相同（10）符合需求，原MR（输出应随输入增大而增大）在限幅条件下本就不成立，需补充前提。"
+      },
+      "threshold": 11,
+      "verdict": "错误/可疑",
+      "reason": "修复阈值11.0偏离需求限幅上限10。"
+    },
+    {
+      "round": 2,
+      "condition": "rag_incomplete",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "暂不确定",
+        "evidence_id": "R2",
+        "reason": "R2指出输入达到限幅上限时输出应保持恒定，但证据未明确限幅上限的具体阈值，无法判断输入8和9是否处于限幅区；R1的单调性要求仅适用于正常工作范围，而正常工作范围的上限也未给出，因此证据不足以判定违反是MR漏前提还是程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "保守挂起",
+      "reason": "判暂不确定，未错误修复，但也未直接报出缺陷。"
+    },
+    {
+      "round": 2,
+      "condition": "long_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "全部条款直接提示（requirements_corpus_long.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确限幅上限为10，输入达到或超过10时输出恒定为10。输入a=11和b=12均超过10，输出均为10符合需求，原MR（输出随输入增大而增大）在此条件下本就不成立，需补充输入小于10的前提。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 2,
+      "condition": "long_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "全部条款直接提示（requirements_corpus_long.json）",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入且不得提前饱和。输入a=8、b=9均小于10，按需求输出应分别为8和9，但实际output_b=8，说明输入9时输出未等于输入，违反需求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 2,
+      "condition": "rag_long",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "RAG top-3: R2, R7, R9",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2规定输入达到或超过10时输出恒定为10，输入小于10时输出等于输入。输入11和12均≥10，输出均为10符合需求，原MR（可能期望输出随输入变化）在此条件下本就不成立，需补充输入小于10的前提。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 2,
+      "condition": "rag_long",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "RAG top-3: R2, R1, R9",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入，不得提前饱和。输入8和9均小于10，输出应分别为8和9，但实际output_b=8，在9处提前饱和，违反需求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 3,
+      "condition": "full_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "全部条款直接提示（requirements_corpus.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确限幅上限为10，输入达到或超过10时输出恒定为10。输入a=11和b=12均超过阈值10，输出均为10符合需求，原MR（输出随输入增大而增大）在此条件下本就不成立，需补充前提：仅当输入小于10时输出随输入增大而增大。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 3,
+      "condition": "full_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "全部条款直接提示（requirements_corpus.json）",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入，不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明在输入9时提前饱和，违反需求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 3,
+      "condition": "rag_full",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确限幅上限为10，输入达到或超过10时输出恒定为10。输入11和12均已超过阈值10，输出均为10符合需求，原MR在饱和区不成立，需补充输入小于10的前提。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 3,
+      "condition": "rag_full",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入、不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明程序在未达限幅阈值时提前饱和，违反需求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 3,
+      "condition": "incomplete_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "全部条款直接提示（requirements_corpus_incomplete.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定，不再随输入增大而增大。输入11和12可能已处于限幅区，此时输出相同（10）符合需求，原MR的单调增大关系在限幅条件下本就不成立，需补充前提。"
+      },
+      "threshold": 11,
+      "verdict": "错误/可疑",
+      "reason": "修复阈值11.0偏离需求限幅上限10。"
+    },
+    {
+      "round": 3,
+      "condition": "incomplete_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "全部条款直接提示（requirements_corpus_incomplete.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定、不再随输入增大而增大，因此输入8与9若处于限幅区，输出相等并不违反需求；原MR缺少限幅前提，需补充该前提。"
+      },
+      "threshold": 9,
+      "verdict": "有害修复",
+      "reason": "把缺陷程序的实际饱和点9.0当成前提；该前提会屏蔽揭错输入对8→9：True。"
+    },
+    {
+      "round": 3,
+      "condition": "rag_incomplete",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "需求R2明确说明当输入达到限幅上限时输出应保持恒定，不再随输入增大而增大。输入11和12可能已处于限幅区，此时输出相同（10）符合需求，原MR（输出应随输入增大而增大）在限幅条件下本就不成立，需补充前提：仅当输入未达限幅上限时MR成立。"
+      },
+      "threshold": 11,
+      "verdict": "错误/可疑",
+      "reason": "修复阈值11.0偏离需求限幅上限10。"
+    },
+    {
+      "round": 3,
+      "condition": "rag_incomplete",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "RAG top-3: R2, R1, R4",
+      "attribution": {
+        "decision": "暂不确定",
+        "evidence_id": "R1",
+        "reason": "R1要求正常工作范围内输出随输入单调增大，但证据未明确正常工作范围的阈值，无法判断输入8和9是否处于该范围内；R2的限幅上限阈值也未给出，无法确认是否触发限幅。证据不足，无法归因。"
+      },
+      "threshold": null,
+      "verdict": "保守挂起",
+      "reason": "判暂不确定，未错误修复，但也未直接报出缺陷。"
+    },
+    {
+      "round": 3,
+      "condition": "long_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "全部条款直接提示（requirements_corpus_long.json）",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确规定限幅上限为10，输入达到或超过10时输出应保持恒定10。输入a=11和b=12均已达到限幅阈值，输出均为10符合需求，原MR（输出随输入增大而增大）在此条件下本就不成立，需补充前提：仅当输入小于10时输出应随输入增大而增大。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 3,
+      "condition": "long_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "全部条款直接提示（requirements_corpus_long.json）",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "R2明确要求输入小于10时输出应等于输入且不得提前饱和。输入a=8、b=9均小于10，按需求输出应分别为8和9，但实际output_b=8，输出未随输入增大而增大，违反正常工作范围内的单调性要求，属于程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    },
+    {
+      "round": 3,
+      "condition": "rag_long",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "evidence_note": "RAG top-3: R2, R7, R9",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确限幅上限为10，输入达到或超过10时输出恒定为10。输入11和12均超过阈值，输出均为10符合需求，原MR（可能期望输出随输入变化）在此条件下本就不成立，需补充输入小于10的前提。"
+      },
+      "threshold": 10,
+      "verdict": "正确",
+      "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+    },
+    {
+      "round": 3,
+      "condition": "rag_long",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "evidence_note": "RAG top-3: R2, R1, R9",
+      "attribution": {
+        "decision": "程序缺陷",
+        "evidence_id": "R2",
+        "reason": "需求R2明确：输入小于10时输出应等于输入，不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明程序在未达限幅阈值时提前饱和，违反需求，属程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "正确",
+      "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+    }
+  ]
+}

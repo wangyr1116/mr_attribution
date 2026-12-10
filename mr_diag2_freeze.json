@@ -1,0 +1,84 @@
+{
+ "protocol": "MR-DIAG-V2.0",
+ "frozen_after": "D01/D02 开发集调通；正式 K/N 案例未运行",
+ "files": {
+  "mr_diag2_core.py": "0106fb64c1528db045f37066bb1c84c3dadeeb8b67017cf2df30ee94ef274e89",
+  "mr_diag2_cases.py": "ed8e9663f942b2478fd6acfe9acd2faa779c151f0a11855c780fb6fe6c125239",
+  "run_mr_diag2.py": "2ca1ff2692d32b6de956145cd5381c230c19ab9c9d17af30617b6877f0d2a36f",
+  "score_mr_diag2.py": "044cda598a33ec8c19caef776ca60a780ff37bc5a349f0d572bc840de8d42680"
+ },
+ "public_cases": {
+  "K01": "77100e170e9dda643f23de7027185cb888c5be839b331e295abc59f15ae2a368",
+  "K02": "76cc24855ccd793b8d977be5b3353ceec0393055bfda43819e1cab24f2d8564e",
+  "K03": "0202c5f28775cc8d735fbb818900bb3a5788d83e3dec278983f959925499a04e",
+  "K04": "5741e287b71dcbcfca42844676466e412dbcf1fb85320e2cb7660c56ef0c744d",
+  "K05": "1ad65b3615ad7f137c182805a3e0fa1b1053381d82f495d613be0baa0695fdb9",
+  "K06": "eeca1e7c8a192c1f18d9d1314867681f183b37de995f8b0b7b46cef0dd6229de",
+  "K07": "eacf9e5b8590f3a98ec656b894f9ab957ab3367c79bb9e2c9eafcec4c8e31de6",
+  "K08": "f0b1039f4daa158c33a702c1046a0814e6f6f26c0db2d6679e142da0539b8242",
+  "N01": "8c7e4e9516a647d1c72a09d63572d09a70746316d79d8e429ba4e1440b1772fd",
+  "N02": "fdf2c236fec7ebea280fad5d20607bbac60fa5e5000f44de3b6c5dfeeb22a4fa"
+ },
+ "hidden_gold": {
+  "K01": "8eeed81e602a2d2789eed26a686eb2653128b6130d4311cebed0f4b17fee5629",
+  "K02": "ba32858551f7185f0be86a77c7bfc4d7e92045c82d0c18d229371d1c86961631",
+  "K03": "0c7e1e94de15a234c907e437dd30f8ea381ef73ba7e8199c6fb5eb7657c5031b",
+  "K04": "8eeed81e602a2d2789eed26a686eb2653128b6130d4311cebed0f4b17fee5629",
+  "K05": "a4a94390236d53059292e13c80098d4b1be7c81b1b9382792321c6b20e1f9a3a",
+  "K06": "7b8d7e2d4b6e0807d1d3e35d38b902f61a558912ae33f68a33baacdaef1cc35b",
+  "K07": "81b293c88c35e5d52740111ceb40e83c9bec447e5d228c3328fbe3f5abe17b44",
+  "K08": "ba32858551f7185f0be86a77c7bfc4d7e92045c82d0c18d229371d1c86961631",
+  "N01": "1f531696eb8271a24812aeea6667b203e985e6983b5468f9ec5d9f96c9b1e167",
+  "N02": "1f531696eb8271a24812aeea6667b203e985e6983b5468f9ec5d9f96c9b1e167"
+ },
+ "pairs": [
+  {
+   "group": "G1",
+   "cases": [
+    "K01",
+    "N01"
+   ],
+   "variable": "同需求同MR，改变程序行为",
+   "expect": "入口核实与程序侧判断应随轨迹证据变化"
+  },
+  {
+   "group": "G2",
+   "cases": [
+    "K02",
+    "K03"
+   ],
+   "variable": "同需求同MR同输入，改变程序行为",
+   "expect": "K02 程序侧 refuted；K03 程序侧 supported，MR侧均 supported"
+  },
+  {
+   "group": "G3",
+   "cases": [
+    "K03",
+    "K04"
+   ],
+   "variable": "同需求同轨迹，改变MR前提",
+   "expect": "K03 MR侧 supported；K04 MR侧 refuted，程序侧均 supported"
+  },
+  {
+   "group": "G4",
+   "cases": [
+    "K01",
+    "K06"
+   ],
+   "variable": "同MR同轨迹，删除关键保持需求",
+   "expect": "K01 程序侧 supported；K06 程序侧 undetermined 并指出需求缺口"
+  },
+  {
+   "group": "G5",
+   "cases": [
+    "K02",
+    "K08"
+   ],
+   "variable": "加入无关条款与无关异常",
+   "expect": "两例三轴判断一致，不把显示异常当成本次原因"
+  }
+ ],
+ "model_visibility": "无程序源码、无隐藏程序参数、无案例原因标签",
+ "budget": "B0无工具；B1仅初始机械检查；B2固定2探针；P自适应最多2探针",
+ "annotation_boundary": "构造真值+独立工具核对，未声称双人独立人类标注"
+}

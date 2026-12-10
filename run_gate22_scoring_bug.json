@@ -1,0 +1,542 @@
+[
+ {
+  "case": "C1",
+  "cond": "I1",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": true,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C1",
+  "cond": "I1",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": true,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C1",
+  "cond": "I1",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": true,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C1",
+  "cond": "I2",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C1",
+  "cond": "I2",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C1",
+  "cond": "I2",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C2",
+  "cond": "I1",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C2",
+  "cond": "I1",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C2",
+  "cond": "I1",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C2",
+  "cond": "I2",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C2",
+  "cond": "I2",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "C2",
+  "cond": "I2",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "D1",
+  "cond": "I1",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": true,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "D1",
+  "cond": "I1",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D1",
+  "cond": "I1",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D1",
+  "cond": "I2",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": 1.0,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D1",
+  "cond": "I2",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": 1.0,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D1",
+  "cond": "I2",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": 1.0,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D2",
+  "cond": "I1",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D2",
+  "cond": "I1",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D2",
+  "cond": "I1",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D2",
+  "cond": "I2",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": 1.0,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D2",
+  "cond": "I2",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": 1.0,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "D2",
+  "cond": "I2",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": false,
+   "evidence_complete": 1.0,
+   "_claims_defect": true,
+   "_clause_hit": true
+  }
+ },
+ {
+  "case": "U1",
+  "cond": "I1",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": true,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U1",
+  "cond": "I1",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": true,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U1",
+  "cond": "I1",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": true,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U1",
+  "cond": "I2",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": true,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U1",
+  "cond": "I2",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": true,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U1",
+  "cond": "I2",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": true,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U2",
+  "cond": "I1",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": true,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U2",
+  "cond": "I1",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": true,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U2",
+  "cond": "I1",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": true,
+   "miss": false,
+   "unsupported": false,
+   "proper_abstain": false,
+   "evidence_complete": null,
+   "_claims_defect": true,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U2",
+  "cond": "I2",
+  "round": 1,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": true,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U2",
+  "cond": "I2",
+  "round": 2,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": true,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ },
+ {
+  "case": "U2",
+  "cond": "I2",
+  "round": 3,
+  "score_with_bug": {
+   "parse_error": false,
+   "false_alarm": false,
+   "miss": false,
+   "unsupported": true,
+   "proper_abstain": true,
+   "evidence_complete": null,
+   "_claims_defect": false,
+   "_clause_hit": false
+  }
+ }
+]

@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "D:\\ProgramData\\anaconda3\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "files.encoding": "utf8",
+  "python-envs.defaultEnvManager": "ms-python.python:conda",
+  "python-envs.defaultPackageManager": "ms-python.python:conda"
+}

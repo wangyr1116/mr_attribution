@@ -1,0 +1,169 @@
+{
+  "note": "第③层：带原文位置的结构化需求约束。人工核对整理，逐条附条款号与原文引用；整理过程不读程序实现、不读隐藏真值(SPEC_LIMIT/expect/揭错对)。这是 GPT 第三轮规格要求的'初期人工核对需求抽取结果、如实标注人工量'的实体化产物。",
+  "annotator": "human",
+  "manual_work_note": "人工阅读每条条款 → 判定可形式化部分 → 填写 kind/field/op/value/mode/numeric_values → 抄录原文引用 → 复核。无法形式化的部分不强行填写。",
+  "by_corpus": {
+    "requirements_corpus.json": [
+      {
+        "cid": "C-R1-a",
+        "source_clause": "R1",
+        "verbatim_quote": "在正常工作范围内，控制器输出应随输入信号增大而单调增大，不得出现回落。",
+        "kind": "monotonicity",
+        "mode": "NORMAL",
+        "numeric_values": [],
+        "note": "只给出定性关系，无数值、无区间"
+      },
+      {
+        "cid": "C-R2-a",
+        "source_clause": "R2",
+        "verbatim_quote": "控制器的限幅上限为10。当输入信号达到或超过10时，输出应保持在限幅值10恒定，不再随输入增大而增大",
+        "kind": "numeric_threshold",
+        "field": "input",
+        "op": ">=",
+        "value": 10,
+        "unit": null,
+        "mode": "NORMAL",
+        "numeric_values": [10]
+      },
+      {
+        "cid": "C-R2-b",
+        "source_clause": "R2",
+        "verbatim_quote": "在输入小于10的范围内，输出应等于输入，不得提前饱和。",
+        "kind": "linear_interval",
+        "field": "input",
+        "op": "<",
+        "value": 10,
+        "unit": null,
+        "mode": "NORMAL",
+        "numeric_values": [10]
+      }
+    ],
+    "requirements_corpus_diag.json": [
+      {
+        "cid": "C-R1-a",
+        "source_clause": "R1",
+        "verbatim_quote": "在正常工作范围内，控制器输出应随输入信号增大而单调增大，不得出现回落。",
+        "kind": "monotonicity",
+        "mode": "NORMAL",
+        "numeric_values": []
+      },
+      {
+        "cid": "C-R2-a",
+        "source_clause": "R2",
+        "verbatim_quote": "当输入信号达到限幅上限时，控制器输出应保持在限幅值恒定，不再随输入增大而增大。",
+        "kind": "unspecified_threshold",
+        "field": "input",
+        "mode": "NORMAL",
+        "numeric_values": [],
+        "note": "正常模式下只有定性依据，无数值"
+      },
+      {
+        "cid": "C-R7-a",
+        "source_clause": "R7",
+        "verbatim_quote": "在维护模式下，控制器的限幅上限为12……维护模式仅供地面调试使用，不适用于正常工作状态。",
+        "kind": "numeric_threshold",
+        "field": "input",
+        "op": ">=",
+        "value": 12,
+        "mode": "MAINTENANCE",
+        "numeric_values": [12]
+      },
+      {
+        "cid": "C-R8-a",
+        "source_clause": "R8",
+        "verbatim_quote": "辅助通道在校准状态下的限幅上限为20……不适用于主控制器正常模式。",
+        "kind": "numeric_threshold",
+        "field": "input",
+        "op": ">=",
+        "value": 20,
+        "mode": "AUX",
+        "numeric_values": [20]
+      }
+    ],
+    "requirements_corpus_incomplete.json": [
+      {
+        "cid": "C-R1-a",
+        "source_clause": "R1",
+        "verbatim_quote": "在正常工作范围内，控制器输出应随输入信号增大而单调增大，不得出现回落。",
+        "kind": "monotonicity",
+        "mode": "NORMAL",
+        "numeric_values": [],
+        "note": "只给出定性关系，无数值、无区间"
+      },
+      {
+        "cid": "C-R2-a",
+        "source_clause": "R2",
+        "verbatim_quote": "当输入信号达到限幅上限时，控制器输出应保持在限幅值恒定，不再随输入增大而增大。",
+        "kind": "unspecified_threshold",
+        "field": "input",
+        "mode": "NORMAL",
+        "numeric_values": [],
+        "note": "条款提到'限幅上限'但未给数值；也未提供线性区约束。因此可见证据不足以支持任何具体数值阈值。"
+      }
+    ],
+    "requirements_corpus_gate2.json": [
+      {
+        "cid": "C-R1-g2",
+        "source_clause": "R1",
+        "verbatim_quote": "在正常工作范围内，控制器输出应随输入信号增大而单调增大，不得出现回落。",
+        "kind": "monotonicity",
+        "mode": "NORMAL",
+        "numeric_values": []
+      },
+      {
+        "cid": "C-R2-g2",
+        "source_clause": "R2",
+        "verbatim_quote": "当输入信号达到限幅上限时，控制器输出应保持在限幅值恒定，不再随输入增大而增大。",
+        "kind": "unspecified_threshold",
+        "field": "input",
+        "mode": "NORMAL",
+        "numeric_values": [],
+        "note": "定性依据，无数值"
+      },
+      {
+        "cid": "C-R7-g2",
+        "source_clause": "R7",
+        "verbatim_quote": "在维护模式下，控制器的限幅上限为12，输入达到或超过12时输出保持恒定；维护模式仅供地面调试使用，不适用于正常工作状态。",
+        "kind": "numeric_threshold",
+        "field": "input",
+        "op": ">=",
+        "value": 12,
+        "mode": "MAINTENANCE",
+        "numeric_values": [12]
+      },
+      {
+        "cid": "C-R8-g2",
+        "source_clause": "R8",
+        "verbatim_quote": "辅助通道在校准状态下的限幅上限为20；该数值仅适用于辅助通道校准，不适用于主控制器正常模式。",
+        "kind": "numeric_threshold",
+        "field": "input",
+        "op": ">=",
+        "value": 20,
+        "mode": "AUX",
+        "numeric_values": [20]
+      },
+      {
+        "cid": "C-R9-a",
+        "source_clause": "R9",
+        "verbatim_quote": "在正常工作模式下，控制器限幅上限为10，输入小于10的范围内输出等于输入且不得提前饱和；该数值仅适用于正常工作模式。",
+        "kind": "numeric_threshold",
+        "field": "input",
+        "op": ">=",
+        "value": 10,
+        "mode": "NORMAL",
+        "numeric_values": [10]
+      },
+      {
+        "cid": "C-R9-b",
+        "source_clause": "R9",
+        "verbatim_quote": "在正常工作模式下，控制器限幅上限为10，输入小于10的范围内输出等于输入且不得提前饱和；该数值仅适用于正常工作模式。",
+        "kind": "linear_interval",
+        "field": "input",
+        "op": "<",
+        "value": 10,
+        "mode": "NORMAL",
+        "numeric_values": [10]
+      }
+    ]
+  }
+}

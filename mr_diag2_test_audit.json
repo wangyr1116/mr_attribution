@@ -1,0 +1,66 @@
+{
+ "frozen_files_unchanged": true,
+ "evidence_citation_audit": {
+  "B0|program_supported_citation_valid": 6,
+  "B1|program_supported_citation_valid": 6,
+  "B2|program_supported_citation_valid": 6,
+  "P|program_supported_citation_valid": 6,
+  "B0|program_supported_citation_invalid": 1
+ },
+ "failure_categories": {
+  "B0|有效MR被误报为MR问题": 4,
+  "B2|有效MR被误报为MR问题": 2,
+  "B2|无关/超出原始违反步的因果链接": 6,
+  "P|无关/超出原始违反步的因果链接": 8,
+  "B1|发现问题但未完整关联本次违反": 6,
+  "B0|无关/超出原始违反步的因果链接": 9,
+  "P|发现问题但未完整关联本次违反": 2,
+  "B0|执行前提未满足→误记为MR设计问题": 2,
+  "P|执行前提未满足→误记为MR设计问题": 3,
+  "B0|需求缺口被过早归成MR问题": 2,
+  "B2|需求缺口被过早归成MR问题": 2,
+  "P|需求缺口被过早归成MR问题": 2,
+  "P|追加重放后丢失原始违反事件": 2,
+  "P|有效MR被误报为MR问题": 2,
+  "B2|执行前提未满足→误记为MR设计问题": 1
+ },
+ "examples": [
+  {
+   "case": "K05",
+   "cond": "B0",
+   "round": 1,
+   "type": "execution_mr_axis_conflation"
+  },
+  {
+   "case": "K05",
+   "cond": "P",
+   "round": 1,
+   "type": "execution_mr_axis_conflation"
+  },
+  {
+   "case": "K07",
+   "cond": "P",
+   "round": 1,
+   "type": "execution_mr_axis_conflation"
+  },
+  {
+   "case": "K05",
+   "cond": "B0",
+   "round": 2,
+   "type": "execution_mr_axis_conflation"
+  },
+  {
+   "case": "K05",
+   "cond": "B2",
+   "round": 2,
+   "type": "execution_mr_axis_conflation"
+  },
+  {
+   "case": "K05",
+   "cond": "P",
+   "round": 2,
+   "type": "execution_mr_axis_conflation"
+  }
+ ],
+ "boundary": "这是结构化证据与失败类型审计，不是第二名人类标注者；语义合理性仍需双人独立复核。"
+}

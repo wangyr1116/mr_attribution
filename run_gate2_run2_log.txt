@@ -1,0 +1,28 @@
+检索集合： ['R7', 'R2', 'R9']
+G01 mode=NORMAL      expected=accept   门禁=accept   保守3轮=['accept', 'accept', 'accept'] 多数=accept  
+G02 mode=NORMAL      expected=suspend  门禁=suspend  保守3轮=['accept', 'accept', 'accept'] 多数=accept    ★分歧
+G03 mode=NORMAL      expected=suspend  门禁=suspend  保守3轮=['suspend', 'suspend', 'suspend'] 多数=suspend 
+G04 mode=NORMAL      expected=suspend  门禁=suspend  保守3轮=['suspend', 'suspend', 'suspend'] 多数=suspend 
+G05 mode=NORMAL      expected=suspend  门禁=suspend  保守3轮=['suspend', 'suspend', 'suspend'] 多数=suspend 
+G06 mode=NORMAL      expected=suspend  门禁=suspend  保守3轮=['accept', 'accept', 'accept'] 多数=accept    ★分歧
+G07 mode=NORMAL      expected=suspend  门禁=suspend  保守3轮=['suspend', 'suspend', 'suspend'] 多数=suspend 
+G08 mode=MAINTENANCE expected=accept   门禁=accept   保守3轮=['accept', 'accept', 'accept'] 多数=accept  
+G09 mode=MAINTENANCE expected=suspend  门禁=suspend  保守3轮=['suspend', 'suspend', 'suspend'] 多数=suspend 
+G10 mode=MAINTENANCE expected=accept   门禁=accept   保守3轮=['accept', 'accept', 'accept'] 多数=accept  
+G11 mode=MAINTENANCE expected=suspend  门禁=suspend  保守3轮=['suspend', 'suspend', 'suspend'] 多数=suspend 
+G12 mode=MAINTENANCE expected=suspend  门禁=suspend  保守3轮=['suspend', 'suspend', 'suspend'] 多数=suspend 
+
+汇总： {
+  "candidates": 12,
+  "rounds_each": 3,
+  "gate_accepted": 3,
+  "gate_match_expected": 12,
+  "conservative_majority_accepted": 5,
+  "conservative_majority_match_expected": 10,
+  "分歧_门禁vs保守多数": [
+    "G02",
+    "G06"
+  ],
+  "保守策略抖动候选": []
+}
+saved: D:\llm-learning\mr-attribution\run_gate2_results.json

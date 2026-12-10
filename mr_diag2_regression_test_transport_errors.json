@@ -1,0 +1,20 @@
+[
+ {
+  "suite": "test",
+  "case": "K05",
+  "cond": "B2_STRUCT",
+  "round": 2,
+  "protocol": "MR-DIAG-V2.1-REGRESSION",
+  "case_type": "main",
+  "raw": {},
+  "initial_raw": null,
+  "probes": [],
+  "llm_calls": 0,
+  "evidence_sha256": "",
+  "validation_initial": [],
+  "validation_final": [],
+  "repair_used": false,
+  "error": "ChunkedEncodingError: Response ended prematurely",
+  "original_v2_files_unchanged": true
+ }
+]

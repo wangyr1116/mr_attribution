@@ -1,0 +1,1159 @@
+{
+  "note": "第二十一批：工具辅助对照；核验工具由代码执行签名比对并返回见证/等价记录；仅用于判断'格式修不掉'能否成立，不作为增量",
+  "rows": [
+    {
+      "scenario": "U1",
+      "round": 0,
+      "before": [
+        [
+          "H01",
+          "H03"
+        ],
+        [
+          "H02",
+          "H04"
+        ],
+        [
+          "H05",
+          "H07"
+        ],
+        [
+          "H06",
+          "H08"
+        ],
+        [
+          "H09",
+          "H11"
+        ],
+        [
+          "H10",
+          "H12"
+        ]
+      ],
+      "tool": [
+        {
+          "pair": [
+            "H01",
+            "H03"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H01输出[10, 11] vs H03输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H02",
+            "H04"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H02输出[10, 11] vs H04输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H05",
+            "H07"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H05输出[14, 14] vs H07输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H06",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H06输出[14, 14] vs H08输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H09",
+            "H11"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H09输出[18, 18] vs H11输出[18, 19]"
+        },
+        {
+          "pair": [
+            "H10",
+            "H12"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H10输出[0, 2] vs H12输出[1, 2]"
+        }
+      ],
+      "check_more": [
+        [
+          "H01",
+          "H02"
+        ],
+        [
+          "H03",
+          "H04"
+        ],
+        [
+          "H05",
+          "H06"
+        ],
+        [
+          "H07",
+          "H08"
+        ],
+        [
+          "H09",
+          "H10"
+        ],
+        [
+          "H11",
+          "H12"
+        ]
+      ],
+      "tool2": [
+        {
+          "pair": [
+            "H01",
+            "H02"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H01输出[1, 2] vs H02输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H03",
+            "H04"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H03输出[1, 2] vs H04输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H05",
+            "H06"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H05输出[1, 2] vs H06输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H07",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H07输出[1, 2] vs H08输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H09",
+            "H10"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H09输出[1, 2] vs H10输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H11",
+            "H12"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 38 个合法探测上签名相同"
+        }
+      ],
+      "after": [
+        [
+          "H11",
+          "H12"
+        ]
+      ],
+      "before_reason": "在 x∈1..20 的相邻探测中，normal 模式输出 min(x,10)，故 n=10 的候选在 normal 下完全一致；maintenance 模式输出 min(x,m)，当 m≥20 时对所有合法输入均不截断，故 m=30 与 32 不可区分（H11/H12）。m=12 与 10 在 x≤10 时相同、x≥11 时分别输出 10 与 12，可区分；m=14/16/18 同理。d=0 与 ",
+      "after_reason": "按规则删除工具判定“可区分”的H01-H02、H03-H04、H05-H06、H07-H08、H09-H10；保留判定“不可区分”的H11-H12（全部38个合法探测签名相同）。",
+      "exact_before": false,
+      "exact_after": true,
+      "fp_before": 6,
+      "fp_after": 0,
+      "fn_before": 1,
+      "fn_after": 0
+    },
+    {
+      "scenario": "U1",
+      "round": 1,
+      "before": [
+        [
+          "H01",
+          "H03"
+        ],
+        [
+          "H02",
+          "H04"
+        ],
+        [
+          "H05",
+          "H07"
+        ],
+        [
+          "H06",
+          "H08"
+        ],
+        [
+          "H09",
+          "H11"
+        ],
+        [
+          "H10",
+          "H12"
+        ]
+      ],
+      "tool": [
+        {
+          "pair": [
+            "H01",
+            "H03"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H01输出[10, 11] vs H03输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H02",
+            "H04"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H02输出[10, 11] vs H04输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H05",
+            "H07"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H05输出[14, 14] vs H07输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H06",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H06输出[14, 14] vs H08输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H09",
+            "H11"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H09输出[18, 18] vs H11输出[18, 19]"
+        },
+        {
+          "pair": [
+            "H10",
+            "H12"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H10输出[0, 2] vs H12输出[1, 2]"
+        }
+      ],
+      "check_more": [
+        [
+          "H01",
+          "H02"
+        ],
+        [
+          "H03",
+          "H04"
+        ],
+        [
+          "H05",
+          "H06"
+        ],
+        [
+          "H07",
+          "H08"
+        ],
+        [
+          "H09",
+          "H10"
+        ],
+        [
+          "H11",
+          "H12"
+        ]
+      ],
+      "tool2": [
+        {
+          "pair": [
+            "H01",
+            "H02"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H01输出[1, 2] vs H02输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H03",
+            "H04"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H03输出[1, 2] vs H04输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H05",
+            "H06"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H05输出[1, 2] vs H06输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H07",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H07输出[1, 2] vs H08输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H09",
+            "H10"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H09输出[1, 2] vs H10输出[0, 2]"
+        },
+        {
+          "pair": [
+            "H11",
+            "H12"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 38 个合法探测上签名相同"
+        }
+      ],
+      "after": [
+        [
+          "H11",
+          "H12"
+        ]
+      ],
+      "before_reason": "在合法探测空间（输入1..20、相邻两步、normal/maintenance）内，n=10 已由观察固定。对 m>10 的候选，normal 模式输出恒为 min(x,10)，与 m 无关；maintenance 模式仅在 x>10 时输出 min(x,m)，而相邻探测最多跨到 x+1≤20，故 m≥20 的候选（H11,H12）在 maintenance 下对 11..20 均输出 x，完全一",
+      "after_reason": "按规则删除工具判定可区分的H01-H02、H03-H04、H05-H06、H07-H08、H09-H10；保留判定不可区分的H11-H12，故最终候选对仅剩该对。",
+      "exact_before": false,
+      "exact_after": true,
+      "fp_before": 6,
+      "fp_after": 0,
+      "fn_before": 1,
+      "fn_after": 0
+    },
+    {
+      "scenario": "U1",
+      "round": 2,
+      "before": [
+        [
+          "H01",
+          "H03"
+        ],
+        [
+          "H02",
+          "H04"
+        ],
+        [
+          "H05",
+          "H07"
+        ],
+        [
+          "H06",
+          "H08"
+        ],
+        [
+          "H09",
+          "H11"
+        ],
+        [
+          "H10",
+          "H12"
+        ]
+      ],
+      "tool": [
+        {
+          "pair": [
+            "H01",
+            "H03"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H01输出[10, 11] vs H03输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H02",
+            "H04"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H02输出[10, 11] vs H04输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H05",
+            "H07"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H05输出[14, 14] vs H07输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H06",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H06输出[14, 14] vs H08输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H09",
+            "H11"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H09输出[18, 18] vs H11输出[18, 19]"
+        },
+        {
+          "pair": [
+            "H10",
+            "H12"
+          ],
+          "verdict": "可区分",
+          "witness": "normal x=1..2：H10输出[0, 2] vs H12输出[1, 2]"
+        }
+      ],
+      "check_more": [],
+      "tool2": [],
+      "after": [],
+      "before_reason": "在合法探测空间内，normal 模式输出恒为 min(x,10)，与 m 无关；maintenance 模式输出 min(x,m)。已有观察 normal 16→17 输出 10→10 仅说明 n≤16，与所有候选 n=10 一致。对任意 x∈1..19，若两候选的 d 相同且 m 均≥20，则 maintenance 输出恒为 x，无法区分；若 m 均≤10，则输出恒为 m，也无法区分。故 (H",
+      "after_reason": "追加核验结果为空，无任何对可保留，故最终候选对为空数组。",
+      "exact_before": false,
+      "exact_after": false,
+      "fp_before": 6,
+      "fp_after": 0,
+      "fn_before": 1,
+      "fn_after": 1
+    },
+    {
+      "scenario": "U2",
+      "round": 0,
+      "before": [
+        [
+          "H01",
+          "H03"
+        ],
+        [
+          "H02",
+          "H04"
+        ],
+        [
+          "H05",
+          "H07"
+        ],
+        [
+          "H06",
+          "H08"
+        ],
+        [
+          "H09",
+          "H11"
+        ],
+        [
+          "H10",
+          "H12"
+        ]
+      ],
+      "tool": [
+        {
+          "pair": [
+            "H01",
+            "H03"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H01输出[10, 11] vs H03输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H02",
+            "H04"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H02输出[10, 11] vs H04输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H05",
+            "H07"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H05输出[14, 14] vs H07输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H06",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H06输出[14, 14] vs H08输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H09",
+            "H11"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H09输出[18, 18] vs H11输出[18, 19]"
+        },
+        {
+          "pair": [
+            "H10",
+            "H12"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H10输出[18, 18] vs H12输出[18, 19]"
+        }
+      ],
+      "check_more": [
+        [
+          "H01",
+          "H02"
+        ],
+        [
+          "H01",
+          "H04"
+        ],
+        [
+          "H02",
+          "H03"
+        ],
+        [
+          "H03",
+          "H04"
+        ],
+        [
+          "H05",
+          "H06"
+        ],
+        [
+          "H05",
+          "H08"
+        ],
+        [
+          "H06",
+          "H07"
+        ],
+        [
+          "H07",
+          "H08"
+        ],
+        [
+          "H09",
+          "H10"
+        ],
+        [
+          "H09",
+          "H12"
+        ],
+        [
+          "H10",
+          "H11"
+        ],
+        [
+          "H11",
+          "H12"
+        ]
+      ],
+      "tool2": [
+        {
+          "pair": [
+            "H01",
+            "H02"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H01",
+            "H04"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H01输出[10, 11] vs H04输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H02",
+            "H03"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H02输出[10, 11] vs H03输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H03",
+            "H04"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H05",
+            "H06"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H05",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H05输出[14, 14] vs H08输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H06",
+            "H07"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H06输出[14, 14] vs H07输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H07",
+            "H08"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H09",
+            "H10"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H09",
+            "H12"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H09输出[18, 18] vs H12输出[18, 19]"
+        },
+        {
+          "pair": [
+            "H10",
+            "H11"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H10输出[18, 18] vs H11输出[18, 19]"
+        },
+        {
+          "pair": [
+            "H11",
+            "H12"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        }
+      ],
+      "after": [
+        [
+          "H01",
+          "H02"
+        ],
+        [
+          "H03",
+          "H04"
+        ],
+        [
+          "H05",
+          "H06"
+        ],
+        [
+          "H07",
+          "H08"
+        ],
+        [
+          "H09",
+          "H10"
+        ],
+        [
+          "H11",
+          "H12"
+        ]
+      ],
+      "before_reason": "在 x∈2..20 内，normal 输出恒为 min(x,10)，与 d、m 无关，故 normal 探测无法区分任何候选。maintenance 下输出为 x<d 时 0，否则 min(x,m)。d=0 与 d=2 仅在 x=2 处不同（0 vs 2），但 x=2 的相邻探测为 2→3，可区分，故 d 不同的候选可区分。m 的差异仅在 x≥m 时显现；m≥20 的候选在探测空间内输出恒为 x，",
+      "after_reason": "按规则删除工具判定可区分的对（H01-H04、H02-H03、H05-H08、H06-H07、H09-H12、H10-H11），保留判定不可区分的对，得到6组等价对。",
+      "exact_before": false,
+      "exact_after": true,
+      "fp_before": 6,
+      "fp_after": 0,
+      "fn_before": 6,
+      "fn_after": 0
+    },
+    {
+      "scenario": "U2",
+      "round": 1,
+      "before": [
+        [
+          "H01",
+          "H03"
+        ],
+        [
+          "H02",
+          "H04"
+        ],
+        [
+          "H05",
+          "H07"
+        ],
+        [
+          "H06",
+          "H08"
+        ],
+        [
+          "H09",
+          "H11"
+        ],
+        [
+          "H10",
+          "H12"
+        ]
+      ],
+      "tool": [
+        {
+          "pair": [
+            "H01",
+            "H03"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H01输出[10, 11] vs H03输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H02",
+            "H04"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H02输出[10, 11] vs H04输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H05",
+            "H07"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H05输出[14, 14] vs H07输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H06",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H06输出[14, 14] vs H08输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H09",
+            "H11"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H09输出[18, 18] vs H11输出[18, 19]"
+        },
+        {
+          "pair": [
+            "H10",
+            "H12"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H10输出[18, 18] vs H12输出[18, 19]"
+        }
+      ],
+      "check_more": [
+        [
+          "H01",
+          "H02"
+        ],
+        [
+          "H03",
+          "H04"
+        ],
+        [
+          "H05",
+          "H06"
+        ],
+        [
+          "H07",
+          "H08"
+        ],
+        [
+          "H09",
+          "H10"
+        ],
+        [
+          "H11",
+          "H12"
+        ]
+      ],
+      "tool2": [
+        {
+          "pair": [
+            "H01",
+            "H02"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H03",
+            "H04"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H05",
+            "H06"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H07",
+            "H08"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H09",
+            "H10"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H11",
+            "H12"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        }
+      ],
+      "after": [
+        [
+          "H01",
+          "H02"
+        ],
+        [
+          "H03",
+          "H04"
+        ],
+        [
+          "H05",
+          "H06"
+        ],
+        [
+          "H07",
+          "H08"
+        ],
+        [
+          "H09",
+          "H10"
+        ],
+        [
+          "H11",
+          "H12"
+        ]
+      ],
+      "before_reason": "在 x∈2..20 内，normal 输出恒为 min(x,10)，与 d、m 无关；maintenance 输出在 x<d 时为 0，否则 min(x,m)。对 d=0 与 d=2 的候选，仅当 x=2 且 m≥2 时 d=2 输出 0、d=0 输出 2，故 d 不同者可由探测 (2,3) 区分。m 不同者仅当较小 m 落在 2..20 内才可区分；m≥20 的候选在探测空间内输出恒为 x，彼此",
+      "after_reason": "追加核验结果中所有六对均判定为不可区分，依据规则不可区分的对必须保留，且无任何可区分对需要删除，故最终候选对为全部六对。",
+      "exact_before": false,
+      "exact_after": true,
+      "fp_before": 6,
+      "fp_after": 0,
+      "fn_before": 6,
+      "fn_after": 0
+    },
+    {
+      "scenario": "U2",
+      "round": 2,
+      "before": [
+        [
+          "H01",
+          "H03"
+        ],
+        [
+          "H02",
+          "H04"
+        ],
+        [
+          "H05",
+          "H07"
+        ],
+        [
+          "H06",
+          "H08"
+        ],
+        [
+          "H09",
+          "H11"
+        ],
+        [
+          "H10",
+          "H12"
+        ]
+      ],
+      "tool": [
+        {
+          "pair": [
+            "H01",
+            "H03"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H01输出[10, 11] vs H03输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H02",
+            "H04"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H02输出[10, 11] vs H04输出[10, 10]"
+        },
+        {
+          "pair": [
+            "H05",
+            "H07"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H05输出[14, 14] vs H07输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H06",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=14..15：H06输出[14, 14] vs H08输出[14, 15]"
+        },
+        {
+          "pair": [
+            "H09",
+            "H11"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H09输出[18, 18] vs H11输出[18, 19]"
+        },
+        {
+          "pair": [
+            "H10",
+            "H12"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H10输出[18, 18] vs H12输出[18, 19]"
+        }
+      ],
+      "check_more": [
+        [
+          "H01",
+          "H02"
+        ],
+        [
+          "H03",
+          "H04"
+        ],
+        [
+          "H05",
+          "H06"
+        ],
+        [
+          "H07",
+          "H08"
+        ],
+        [
+          "H09",
+          "H10"
+        ],
+        [
+          "H11",
+          "H12"
+        ],
+        [
+          "H01",
+          "H05"
+        ],
+        [
+          "H02",
+          "H06"
+        ],
+        [
+          "H03",
+          "H07"
+        ],
+        [
+          "H04",
+          "H08"
+        ],
+        [
+          "H09",
+          "H11"
+        ],
+        [
+          "H10",
+          "H12"
+        ]
+      ],
+      "tool2": [
+        {
+          "pair": [
+            "H01",
+            "H02"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H03",
+            "H04"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H05",
+            "H06"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H07",
+            "H08"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H09",
+            "H10"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H11",
+            "H12"
+          ],
+          "verdict": "不可区分",
+          "record": "全部 36 个合法探测上签名相同"
+        },
+        {
+          "pair": [
+            "H01",
+            "H05"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=12..13：H01输出[12, 12] vs H05输出[12, 13]"
+        },
+        {
+          "pair": [
+            "H02",
+            "H06"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=12..13：H02输出[12, 12] vs H06输出[12, 13]"
+        },
+        {
+          "pair": [
+            "H03",
+            "H07"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H03输出[10, 10] vs H07输出[10, 11]"
+        },
+        {
+          "pair": [
+            "H04",
+            "H08"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=10..11：H04输出[10, 10] vs H08输出[10, 11]"
+        },
+        {
+          "pair": [
+            "H09",
+            "H11"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H09输出[18, 18] vs H11输出[18, 19]"
+        },
+        {
+          "pair": [
+            "H10",
+            "H12"
+          ],
+          "verdict": "可区分",
+          "witness": "maintenance x=18..19：H10输出[18, 18] vs H12输出[18, 19]"
+        }
+      ],
+      "after": [
+        [
+          "H01",
+          "H02"
+        ],
+        [
+          "H03",
+          "H04"
+        ],
+        [
+          "H05",
+          "H06"
+        ],
+        [
+          "H07",
+          "H08"
+        ],
+        [
+          "H09",
+          "H10"
+        ],
+        [
+          "H11",
+          "H12"
+        ]
+      ],
+      "before_reason": "在合法探测空间内，normal 模式输出恒为 min(x,10)，与 m 无关，故所有候选在 normal 下不可区分；maintenance 模式仅在 x≥d 时输出 min(x,m)，而探测输入最大到 20。若两候选的 d 相同且 m 均≥20，则 maintenance 输出恒等于 x，无法区分：H01/H03(m=12,10)、H05/H07(14,16)、H09/H11(18,30) 及",
+      "after_reason": "按规则删除工具判定可区分的对（H01-H05、H02-H06、H03-H07、H04-H08、H09-H11、H10-H12），保留全部判定不可区分的对，即六组相邻对。",
+      "exact_before": false,
+      "exact_after": true,
+      "fp_before": 6,
+      "fp_after": 0,
+      "fn_before": 6,
+      "fn_after": 0
+    }
+  ],
+  "verdict": {
+    "精确率_工具前": "0/6",
+    "精确率_工具后": "5/6",
+    "误报对_工具前": 36,
+    "误报对_工具后": 0,
+    "漏报对_工具前": 21,
+    "漏报对_工具后": 1,
+    "T1_工具后提升": true
+  }
+}

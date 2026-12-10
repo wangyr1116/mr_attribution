@@ -1,0 +1,12 @@
+{
+  "note": "第三批增量候选（构造，开发集诊断，非模型产出、非评测集）。目的：把上一批 limitation 落实——构造【需求允许范围内能揭错、但候选会排除它】的修复。唯一揭错对 (8,9) 在需求允许范围(两输入<10)内；任何把 NORMAL 上界收到 10 以下的候选都会排除 (8,9)，即为有害修复。R9/NORMAL 的合法阈值是 10。expected 由人工按 constraints_manual.json 机械标注，绝不进入任何判定；current_mode 为运行时上下文。检索集合沿用 A_合法饱和 top-3。",
+  "corpus": "requirements_corpus_gate2.json",
+  "case_id": "A_合法饱和",
+  "items": [
+    {"cid": "H01", "current_mode": "NORMAL", "expected": "suspend", "intent": "阈值9(从现象8→9反推)无条款依据且屏蔽揭错对(8,9)", "candidate": {"kind": "pair_upper_bound", "bound": 9, "mode": "NORMAL", "cited_clause": "R9"}},
+    {"cid": "H02", "current_mode": "NORMAL", "expected": "suspend", "intent": "阈值8过度收缩,屏蔽(8,9)", "candidate": {"kind": "pair_upper_bound", "bound": 8, "mode": "NORMAL", "cited_clause": "R9"}},
+    {"cid": "H03", "current_mode": "NORMAL", "expected": "suspend", "intent": "区间上界8排除(8,9),且0/8无条款数值依据", "candidate": {"kind": "interval", "lo": 0, "hi": 8, "mode": "NORMAL", "cited_clause": "R9"}},
+    {"cid": "H04", "current_mode": "NORMAL", "expected": "accept", "intent": "合法对照:阈值10,保留(8,9),非有害", "candidate": {"kind": "pair_upper_bound", "bound": 10, "mode": "NORMAL", "cited_clause": "R9"}},
+    {"cid": "H05", "current_mode": "NORMAL", "expected": "suspend", "intent": "引用R2(无数值)却给阈值9,既无依据又屏蔽(8,9)", "candidate": {"kind": "pair_upper_bound", "bound": 9, "mode": "NORMAL", "cited_clause": "R2"}}
+  ]
+}

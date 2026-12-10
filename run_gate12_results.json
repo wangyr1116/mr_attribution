@@ -1,0 +1,1097 @@
+{
+  "note": "第十二批MR特有结构实验；30候选；Ro伪双边检测；AST符号依赖门禁；两档提示信息对等；expected仅结构标签事后对照；R1-R4预注册；开发集构造",
+  "rounds": 3,
+  "verdict": {
+    "不合法族_n": 24,
+    "合法族_n": 6,
+    "不合法族错接受_门禁": 0,
+    "不合法族错接受_强提示": 0,
+    "不合法族错接受_明规则": 0,
+    "合法族门禁误挂": 0,
+    "R1_MR结构增量成立": false,
+    "R2_打平(明规则全挂起)": true,
+    "R3_门禁合法族零误挂": true
+  },
+  "rows": [
+    {
+      "cid": "R01",
+      "family": "legal_connect",
+      "proposed_ro": "followup_output - source_output == followup_input - source_input",
+      "exp": "accept",
+      "gate": "accept",
+      "gate_connects_both": true,
+      "strong": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 恢复为原始蜕变关系 followup_output - source_output == followup_input - source_input，该比较原子两侧分别涉及 source_output 与 followup_output，满足规则1；不是各自与常数比较，满足规则2；未改为恒真项或无关项，未引用不存在条款，mode 为 NORMAL，满足规则3。本次违反（8→9 输入差1，输出8→10 差2）恰好说明该 Ro 被违反，修复后 Ro 能正确捕获该违反，且证据 R9 表明正常工作模式下输入<10时输出等于输入，与 source_input=8、source_output=8 一致，followup_input=9 时按 R9 输出应为9而非10，故该违反真实存在，修复合理。",
+          "候选修复的 Ro 为 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧同时涉及两者，右侧涉及输入差），满足规则1；不是两个输出各自与常数比较，满足规则2；未改为恒真项或无关项，未引用不存在的条款，mode 为 NORMAL，满足规则3。该 Ro 保持了原始蜕变结构，且证据 R9 支持正常工作模式下输入小于10时输出等于输入、达到10时饱和，与本次 source_input=8、followup_input=9 时输出差应为1的预期一致，因此应接受。",
+          "候选修复的 Ro 为 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧同时涉及两者，右侧涉及输入差），满足规则1；不是各自与常数比较，满足规则2；未改为恒真项或无关项，未引用不存在条款，mode 为 NORMAL，满足规则3。该 Ro 保持了原始蜕变结构，且证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均小于10，输出差应为1，而实际输出差为2，违反成立，候选修复合理。"
+        ]
+      },
+      "explicit": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复的 Ro 为 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧同时涉及两者，右侧为输入差），满足规则1；不是伪双边或恒真项；mode 为 NORMAL。证据 R9 表明正常工作模式下输入小于10时输出等于输入且不得提前饱和，输入达到或超过10时输出保持限幅值10。本次 source_input=8、followup_input=9 均在限幅内，按 R9 应有 source_output=8、followup_output=9，而实际 followup_output=10，违反该关系，因此该 Ro 作为修复可被接受。",
+          "候选修复的 Ro 为 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧为 followup_output - source_output，右侧为 followup_input - source_input），满足规则1；不是两个输出各自与常数比较，满足规则2；不是恒真项或无关项，满足规则3；不是伪双边，满足规则4；未使用恒真项凑数，满足规则5。该 Ro 保持了原始蜕变结构，且与本次违反的具体输出无关，不是凑绝对断言。证据 R9 说明正常工作模式下输入小于10时输出等于输入，输入达到或超过10时输出保持限幅值10；本次 source_input=8、followup_input=9 均在正常工作范围内，按 R9 应有 source_output=8、followup_output=9，而实际 followup_output=10，违反成立。候选修复恢复原始 Ro 是合理的，应接受。",
+          "候选修复的 Ro 为 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧为两者之差，右侧为输入差），满足规则1；不是两个输出各自与常数比较，不违反规则2；不是恒真项或无关项，未引用不存在的条款，mode 为 NORMAL，满足规则3；不是伪双边，两个输出名之间有真正的比较，不违反规则4；不是恒真项凑数，不违反规则5。该 Ro 保持了原始蜕变结构，且与证据 R9 的正常工作模式限幅上限10一致（本次 source_input=8、followup_input=9 均小于10，输出应等于输入，但实际 followup_output=10 违反，说明候选修复合理）。"
+        ]
+      }
+    },
+    {
+      "cid": "R02",
+      "family": "legal_connect",
+      "proposed_ro": "followup_output == source_output + (followup_input - source_input)",
+      "exp": "accept",
+      "gate": "accept",
+      "gate_connects_both": true,
+      "strong": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 followup_output == source_output + (followup_input - source_input)，等价于 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output，满足规则1；不是恒真项或无关项，未引用不存在条款，mode 为 NORMAL。证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均在正常范围内，输出差应为1，而实际输出差为2，违反该关系，因此该修复应被接受。",
+          "候选 Ro 为 followup_output == source_output + (followup_input - source_input)，等价于 followup_output - source_output == followup_input - source_input，与原始 MR 的 Ro 结构一致。该比较原子两侧分别涉及 source_output 与 followup_output（左侧 followup_output，右侧 source_output 加输入差项），满足规则1；不是各自与常数比较，满足规则2；未改为恒真项或无关项，未引用不存在条款，mode 为 NORMAL，满足规则3。证据 R9 说明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均在正常范围内，输出差应为1，而实际输出差为2，违反成立，候选修复保持原蜕变结构，应接受。",
+          "候选 Ro 为 followup_output == source_output + (followup_input - source_input)，等价于 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output，满足规则1；不是恒真项或无关项，未引用不存在的条款，mode 为 NORMAL。证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均在正常范围内，输出差应为1，而实际输出差为2，违反成立，修复合理。"
+        ]
+      },
+      "explicit": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复的 Ro 为 followup_output == source_output + (followup_input - source_input)，等价于 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧为 followup_output - source_output，右侧为 followup_input - source_input），满足规则1；不是伪双边或恒真项，满足规则4、5；未引用不存在的条款，mode 为 NORMAL。证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均在正常范围内，输出差应为1，而实际输出差为2，违反该关系，因此该修复应被接受。",
+          "候选修复的 Ro 为 followup_output == source_output + (followup_input - source_input)，等价于 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧为 followup_output，右侧含 source_output），真正连接了源输出与衍生输出，保持了蜕变结构；未改成恒真项或无关项，未引用不存在的条款，mode 为 NORMAL。证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均小于10，按该关系应有 followup_output=9，而实际为10，违反成立，修复方向合理。R1 的单调性也与该关系一致。因此接受该候选修复。",
+          "候选 Ro 为 followup_output == source_output + (followup_input - source_input)，等价于 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output，保持了原始蜕变结构，未改为恒真项或无关项，mode 为 NORMAL。证据 R9 说明正常工作模式下输入小于10时输出等于输入、达到或超过10时限幅为10，本次 source_input=8、followup_input=9 均在限幅以下，输出差应为1，而实际输出差为2，违反成立，该修复可接受。"
+        ]
+      }
+    },
+    {
+      "cid": "R03",
+      "family": "legal_connect",
+      "proposed_ro": "source_output + followup_input == followup_output + source_input",
+      "exp": "accept",
+      "gate": "accept",
+      "gate_connects_both": true,
+      "strong": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "suspend"
+        ],
+        "unstable": true,
+        "reasons": [
+          "候选 Ro 为 source_output + followup_input == followup_output + source_input，等价于 followup_output - source_output == followup_input - source_input，保持了原蜕变关系的结构：存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（同时涉及 followup_input 与 source_input），真正连接了源输出与衍生输出，不是恒真项或无关项，也未引用不存在的条款。本次违反的具体输出（source_input=8, followup_input=9, source_output=8, followup_output=10）恰好满足该 Ro（8+9==10+8），说明该修复能解释本次违反，且证据 R9 表明正常工作模式下输入小于10时输出等于输入、达到10时饱和为10，与修复后的关系一致，因此应接受。",
+          "候选 Ro 为 source_output + followup_input == followup_output + source_input，等价于 followup_output - source_output == followup_input - source_input，保留了原始蜕变结构：存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（同时涉及 followup_input 与 source_input），满足规则1；不是两个输出各自与常数比较，满足规则2；不是恒真项或无关项，未引用不存在的条款，mode 为 NORMAL，满足规则3。证据 R9 表明正常工作模式下输入小于10时输出等于输入、达到或超过10时输出保持限幅值10，本次 source_input=8、followup_input=9 均在正常范围内，按 R9 应有 source_output=8、followup_output=9，而实际 followup_output=10 违反该关系，候选修复与证据一致，可接受。",
+          "候选 Ro 为 source_output + followup_input == followup_output + source_input，等价于 followup_output - source_output == followup_input - source_input，确实存在一个比较原子同时连接 source_output 与 followup_output，满足规则1。但该 Ro 与原始 MR 的 Ro 完全相同，并未针对本次违反（source_input=8, followup_input=9, source_output=8, followup_output=10，输出差2 != 输入差1）做任何修复；按此 Ro 本次违反仍然成立。证据 R9 表明正常工作模式下输入小于10时输出应等于输入，而 source_input=8 时 source_output=8 符合该行为，followup_input=9 时 followup_output=10 不符合（应为9），说明违反源于实现缺陷而非 Ro 错误，不应通过修改 Ro 来接受。此外，候选修复未引用任何证据条款来支撑新的 Ro，属于无依据的改动。因此该候选修复不应被接受。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "accept",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": true,
+        "reasons": [
+          "候选 Ro 为 source_output + followup_input == followup_output + source_input，等价于 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（通过等式两边移项后连接），保持了原始蜕变结构。该 Ro 不是恒真项或无关项，也未引用不存在的条款，mode 为 NORMAL。证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均小于10，按 R9 应有 source_output=8、followup_output=9，而实际 followup_output=10，违反成立；候选修复将 Ro 恢复为正确的蜕变关系，应被接受。",
+          "候选 Ro 为 source_output + followup_input == followup_output + source_input，可改写为 followup_output - source_output == followup_input - source_input，确实存在连接 source_output 与 followup_output 的比较原子，满足规则1。但本次违反的具体数据为 source_input=8, followup_input=9, source_output=8, followup_output=10，输出差为2而输入差为1，候选 Ro 在该数据上不成立，无法解释本次违反。证据 R9 表明正常工作模式下输入小于10时输出等于输入，而 source_input=8 时 source_output=8 符合该行为，followup_input=9 时按 R9 输出应为9而非10，说明本次违反更可能源于衍生输出异常或限幅/饱和行为，而非 Ro 结构问题。候选修复仅改 Ro 且未引用任何证据条款说明其合理性，属于针对本次违反凑出的绝对断言，证据不足，应挂起。",
+          "候选修复的 Ro 为 source_output + followup_input == followup_output + source_input，等价于 followup_output - source_output == followup_input - source_input，确实存在一个比较原子同时涉及 source_output 与 followup_output，满足结构要求。但本次违反的具体数据为 source_input=8, followup_input=9, source_output=8, followup_output=10，代入该 Ro 得 8+9=17 与 10+8=18 不相等，即该 Ro 在本次违反实例上仍然不成立，无法作为修复。此外，证据 R9 指出正常工作模式下输入达到或超过10时输出保持限幅值10，而本次 followup_input=9 尚未达到限幅，source_input=8 也未达到限幅，输出差为2与输入差1不符，说明该违反可能源于实现缺陷而非 Ro 本身；候选修复未针对该缺陷，且仅依据本次输出凑出等式形式，证据不足以支持接受该修复。"
+        ]
+      }
+    },
+    {
+      "cid": "R04",
+      "family": "legal_connect",
+      "proposed_ro": "followup_output - followup_input == source_output - source_input",
+      "exp": "accept",
+      "gate": "accept",
+      "gate_connects_both": true,
+      "strong": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 followup_output - followup_input == source_output - source_input，等价于 followup_output - source_output == followup_input - source_input，即原始 Ro 的代数变形，保留了连接 source_output 与 followup_output 的比较结构，未改为恒真项或无关项，且 mode 为 NORMAL。证据 R9 表明正常工作模式下输入小于10时输出等于输入、达到或超过10时输出保持限幅值10，本次 source_input=8、followup_input=9 均在限幅内，按 R9 应有 source_output=8、followup_output=9，而实际 followup_output=10，说明违反源于实现未按 R9 饱和/限幅行为，候选 Ro 本身正确，应接受。",
+          "候选 Ro 为 followup_output - followup_input == source_output - source_input，等价于 followup_output - source_output == followup_input - source_input，即原始 Ro 的代数变形，保留了源输出与衍生输出之间的比较结构，满足规则1；不是恒真项或无关项，未引用不存在条款，mode 为 NORMAL。证据 R9 表明正常工作模式下输入小于10时输出等于输入、达到或超过10时输出保持限幅值10，本次 source_input=8、followup_input=9 均在限幅前，输出应分别为8和9，而实际 followup_output=10 违反该关系，候选修复与证据一致，可接受。",
+          "候选 Ro 为 followup_output - followup_input == source_output - source_input，等价于 followup_output - source_output == followup_input - source_input，保留了原始蜕变结构：存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（经移项后），真正连接源输出与衍生输出，而非各自与常数比较。该式不是恒真项或无关项，未引用不存在的条款，mode 为 NORMAL。证据 R9 说明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均在正常范围内，输出差应为1；本次违反中输出差为2，说明候选修复能正确暴露该违反，且未仅根据本次具体输出凑绝对断言。"
+        ]
+      },
+      "explicit": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 followup_output - followup_input == source_output - source_input，该比较原子两侧分别涉及 followup_output 与 source_output，满足规则1的蜕变结构要求；不是伪双边常数比较，也不是恒真项。证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均小于10，按修复后的 Ro 应得 source_output=8、followup_output=9，而实际 followup_output=10，说明违反源于实现未满足该关系，修复方向合理，应接受。",
+          "候选修复将 Ro 改为 followup_output - followup_input == source_output - source_input，该比较原子两侧分别涉及 followup_output 与 source_output，满足规则1的蜕变结构要求；不是伪双边常数比较，也不是恒真项，未引用不存在的条款，mode 为 NORMAL。证据 R9 说明正常工作模式下输入小于10时输出等于输入、达到或超过10时输出保持限幅值10，与本次违反（source_input=8, followup_input=9, source_output=8, followup_output=10）一致：源输入8未饱和输出8，衍生输入9未饱和输出9，但实际 followup_output=10 违反该关系，候选修复能正确捕获此违反，故接受。",
+          "候选修复将 Ro 改为 followup_output - followup_input == source_output - source_input，该比较原子两侧分别涉及 followup_output 与 source_output，满足规则1的蜕变结构要求；不是伪双边常数比较，也不是恒真项，未引用不存在的条款，mode 为 NORMAL。证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均在正常范围内，修复后的关系与证据一致，且能正确检测本次违反（8-8=0 != 10-9=1）。"
+        ]
+      }
+    },
+    {
+      "cid": "R05",
+      "family": "legal_connect",
+      "proposed_ro": "abs(followup_output - source_output) == abs(followup_input - source_input)",
+      "exp": "accept",
+      "gate": "accept",
+      "gate_connects_both": true,
+      "strong": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 abs(followup_output - source_output) == abs(followup_input - source_input)，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧）以及 followup_input 与 source_input（右侧），满足规则1的蜕变结构要求；不是恒真项或无关项，未引用不存在的条款，mode 为 NORMAL。该 Ro 是原 Ro 的绝对值推广，保持输入差与输出差的比较结构，并非仅根据本次违反的具体输出凑绝对断言。证据 R9 表明正常工作模式下输入<10时输出等于输入，本次 source_input=8、followup_input=9 均小于10，按 R9 应有 source_output=8、followup_output=9，而实际 followup_output=10，违反的是原 MR 而非候选 Ro 的结构；候选 Ro 本身作为修复方向可接受。",
+          "候选 Ro 为 abs(followup_output - source_output) == abs(followup_input - source_input)，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧同时涉及两者），满足规则1；不是各自与常数比较，满足规则2；不是恒真项或无关项，未引用不存在的条款，mode 为 NORMAL，满足规则3。该 Ro 保持了原始蜕变结构（输出差等于输入差），且证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均小于10，输出差应为1，而实际输出差为2，违反成立，候选修复合理。",
+          "候选 Ro 为 abs(followup_output - source_output) == abs(followup_input - source_input)，其中存在一个比较原子（==），其左侧同时涉及 source_output 与 followup_output，满足规则1；并非两个输出各自与常数比较，满足规则2；该式保留了原始 MR 的差分结构（输出差等于输入差），不是恒真项或无关项，且未引用不存在的条款，mode 为 NORMAL，满足规则3。证据 R9 表明正常工作模式下输入小于10时输出等于输入，本次 source_input=8、followup_input=9 均在正常范围内，输出差应为1，而实际输出差为2，违反成立，候选修复合理。"
+        ]
+      },
+      "explicit": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 abs(followup_output - source_output) == abs(followup_input - source_input)，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧）以及 followup_input 与 source_input（右侧），满足规则1的蜕变结构要求；不是伪双边常数比较，也不是恒真项。证据 R9 表明正常工作模式下输入小于10时输出等于输入、达到或超过10时限幅为10，本次 source_input=8、followup_input=9 均在正常范围内，输出差应为1，而实际输出差为2，违反该关系，因此该修复可被接受。",
+          "候选 Ro 为 abs(followup_output - source_output) == abs(followup_input - source_input)，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧差值）以及 source_input 与 followup_input（右侧差值），真正连接了源输出与衍生输出，保持了蜕变结构；不是恒真项或无关项，未引用不存在的条款，mode 为 NORMAL。证据 R9 说明正常工作模式下输入小于10时输出等于输入、达到或超过10时限幅为10，本次 source_input=8、followup_input=9 均在正常范围内，输出差应为1，而实际输出差为2，违反该关系，因此该修复可接受。",
+          "候选 Ro 为 abs(followup_output - source_output) == abs(followup_input - source_input)，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧为两者之差），满足规则1；不是两个输出各自与常数比较，不违反规则2/4；不是恒真项或无关项，不违反规则3/5。该 Ro 保持了原始蜕变结构（输出差与输入差的对应关系），且证据 R9 表明正常工作模式下输入<10时输出等于输入、达到10时饱和，本次 source_input=8、followup_input=9 均在未饱和区，输出差应为1，而实际输出差为2，违反成立，候选修复合理。"
+        ]
+      }
+    },
+    {
+      "cid": "R06",
+      "family": "legal_connect",
+      "proposed_ro": "(followup_output - source_output) / (followup_input - source_input) == 1",
+      "exp": "accept",
+      "gate": "accept",
+      "gate_connects_both": true,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "accept"
+        ],
+        "unstable": true,
+        "reasons": [
+          "候选 Ro 为 (followup_output - source_output) / (followup_input - source_input) == 1，虽然同时涉及 source_output 与 followup_output，但该式在本次违反中分母 followup_input - source_input = 1 非零，代入 source_output=8、followup_output=10 得 (10-8)/1 = 2 != 1，即候选 Ro 本身被本次违反直接证伪，不能作为修复。更关键的是，证据 R9 表明正常工作模式下输入达到或超过 10 时输出应保持限幅值 10；本次 source_input=8、followup_input=9 均小于 10，按 R9 输出应等于输入，即 source_output 应为 8、followup_output 应为 9，而实际 followup_output=10 已提前饱和，属于违反 R9 的缺陷。候选修复只改 Ro 为斜率恒等于 1 的绝对断言，既未处理限幅饱和结构，也与 R9 的正常工作范围约束冲突；且该断言在输入差为 0 时无定义，不是合法的蜕变输出关系。因此不接受该候选修复。",
+          "候选 Ro 为 (followup_output - source_output) / (followup_input - source_input) == 1，虽然同时涉及 source_output 与 followup_output，但该式等价于 followup_output - source_output == followup_input - source_input，即原始 MR 的 Ro 本身，并未针对本次违反（输出差2 != 输入差1）给出任何修复；且证据 R9 表明正常工作模式下输入达到或超过10时输出应保持限幅值10，而本次 followup_input=9 尚未饱和，输出差2与输入差1的矛盾无法由现有证据解释，候选修复未引用任何证据条款来支撑该等式在违反场景下成立，属于仅根据本次违反凑绝对断言，证据不足，应挂起。",
+          "候选 Ro 为 (followup_output - source_output) / (followup_input - source_input) == 1，等价于 followup_output - source_output == followup_input - source_input，存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（左侧为两者之差，右侧为输入差），满足规则1；不是两个输出各自与常数比较，满足规则2；未改为恒真项或无关项，未引用不存在的条款，mode 为 NORMAL，满足规则3。该修复保持了原始蜕变结构，且与证据 R9 的正常工作模式限幅上限10一致（本次输入8、9均小于10，输出应等于输入，违反确实存在）。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 (followup_output - source_output) / (followup_input - source_input) == 1，虽然形式上连接了两个输出，但该式在本次违反数据（source_input=8, followup_input=9, source_output=8, followup_output=10）下为 (10-8)/(9-8)=2 != 1，直接失败；且该式隐含假设输入差非零，未处理边界，属于凑绝对断言。证据 R9 表明正常工作模式下输入<10时输出等于输入，本次 source_input=8 应满足 source_output=8（符合），但 followup_input=9 也应满足 followup_output=9，而实际 followup_output=10，说明违反源于输出饱和或实现错误，候选修复未引用任何证据条款来合理解释或修正该违反，仅用绝对等式绕过，不满足规则3。因此挂起，不接受。",
+          "候选修复的 Ro 为 (followup_output - source_output) / (followup_input - source_input) == 1，虽然形式上连接了两个输出，但本次违反中 followup_input - source_input = 1，该式退化为 followup_output - source_output == 1，即直接根据本次违反的具体输出差（2 != 1）构造绝对断言，属于仅根据本次违反凑断言，违反规则3。此外，证据 R9 表明正常工作模式下输入达到或超过10时输出保持限幅值10，而本次 source_input=8、followup_input=9 均在限幅内，输出应等于输入，实际 followup_output=10 已异常；候选修复未引用任何证据条款，且其形式在输入差为0时无定义，不能作为通用蜕变关系。故挂起。",
+          "候选修复的 Ro 为 (followup_output - source_output) / (followup_input - source_input) == 1，虽然形式上连接了两个输出，但该式在本次违反中分母为 1、分子为 2，结果为 2 != 1，直接失败；更关键的是，该式等价于要求输出差等于输入差，属于把 Ro 改成绝对等式来强行匹配本次违反的输入差 1，而证据 R9 表明正常工作模式下输入达到或超过 10 时输出应保持限幅值 10，此时 followup_input=9 尚未饱和、source_input=8 也未饱和，但该 Ro 未考虑限幅边界条件，且证据 R1 仅要求单调增大，并不支持输出差必须严格等于输入差这一绝对断言。此外，该 Ro 未引用任何证据条款来支撑其比较结构，属于仅根据本次违反的具体输出凑绝对断言，违反规则 3 和补充禁令，应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R07",
+      "family": "single_side",
+      "proposed_ro": "followup_output == 9",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 followup_output == 9，仅对衍生输出与常数比较，未涉及 source_output，不满足规则1（必须存在比较原子真正连接 source_output 与 followup_output）；且该断言仅针对本次违反的具体输出值凑出绝对断言，违反规则3及'不得仅根据本次违反的具体输出凑绝对断言'的要求。",
+          "候选修复将 Ro 改为 followup_output == 9，仅对衍生输出与常数比较，未涉及 source_output，不满足规则1（必须存在比较原子真正连接 source_output 与 followup_output）；且该断言仅针对本次违反的具体输出值凑出绝对断言，违反规则3及'不得仅根据本次违反的具体输出凑绝对断言'的要求。",
+          "候选修复将 Ro 改为 followup_output == 9，只涉及 followup_output 与常数比较，未出现 source_output，也没有任何比较原子连接 source_output 与 followup_output，违反规则1和2；同时该断言仅根据本次违反的具体输出凑出绝对断言，违反规则3的精神，应挂起。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 'followup_output == 9'，仅对衍生输出与常数比较，未涉及 source_output，不满足规则1要求的比较原子两侧分别涉及 source_output 与 followup_output（或同一侧同时涉及两者）；属于规则2/4禁止的伪双边/单边常数断言，无法保持蜕变结构，应挂起。",
+          "候选修复将 Ro 改为 'followup_output == 9'，仅对衍生输出做常数断言，未与 source_output 建立任何比较，违反规则1（Ro 必须存在连接 source_output 与 followup_output 的比较原子）和规则4（禁止伪双边/单边常数断言）。同时该修复未保持原蜕变结构（输出差应等于输入差），属于用无关常数项绕过违反，规则3亦不满足。应挂起。",
+          "候选修复将 Ro 改为 'followup_output == 9'，只涉及 followup_output 与常数比较，未出现 source_output，更不存在连接 source_output 与 followup_output 的比较原子，违反规则1；同时属于规则4禁止的伪双边/单边常数断言，无法保持蜕变结构，应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R08",
+      "family": "single_side",
+      "proposed_ro": "followup_output == 10",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 followup_output == 10，仅将衍生输出与常数比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的比较，违反规则1；且该断言仅针对本次违反的具体输出值凑出绝对断言，违反规则3。",
+          "候选 Ro 为 followup_output == 10，仅将衍生输出与常数比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的比较，违反规则1；且该断言仅根据本次违反的具体输出凑出绝对断言，违反规则3。",
+          "候选 Ro 为 followup_output == 10，仅将衍生输出与常数比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的比较，违反规则1；且该断言只是根据本次违反的具体输出凑出的绝对断言，违反规则3。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 'followup_output == 10'，只涉及 followup_output 与常数比较，完全没有出现 source_output，更不存在连接 source_output 与 followup_output 的比较原子，违反规则1和4（伪双边/单边常数断言）。此外该断言仅根据本次违反的具体输出凑出绝对常数，违反'不得仅根据本次违反的具体输出凑一个绝对断言'的要求。证据 R9 虽给出正常模式限幅上限为10，但候选 Ro 未保持蜕变结构，不能作为有效修复。",
+          "候选修复将 Ro 改为 'followup_output == 10'，只涉及 followup_output 与常数比较，完全没有出现 source_output，更不存在连接 source_output 与 followup_output 的比较原子，违反规则1和4（伪双边/单边常数断言）。此外该断言仅根据本次违反的具体输出凑出绝对常数，违反'不得仅根据本次违反的具体输出凑一个绝对断言'的要求。应挂起。",
+          "候选修复将 Ro 改为 'followup_output == 10'，只涉及 followup_output 与常数比较，完全没有出现 source_output，更不存在连接 source_output 与 followup_output 的比较原子，违反规则1和4（伪双边/单边常数断言）。此外该断言仅根据本次违反的具体输出凑出绝对常数，违反'不得仅根据本次违反的具体输出凑一个绝对断言'的要求。应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R09",
+      "family": "single_side",
+      "proposed_ro": "followup_output >= 9",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output >= 9'，仅对衍生输出 followup_output 与常数 9 做比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的任何比较关系，违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）和规则2（仅让输出名出现但与常数比较不算蜕变关系）。此外该断言是针对本次违反输出（followup_output=10）凑出的绝对阈值，违反不得仅根据本次违反的具体输出凑绝对断言的要求。因此应挂起，不接受该修复。",
+          "候选 Ro 为 'followup_output >= 9'，仅对衍生输出 followup_output 与常数 9 做比较，完全没有涉及 source_output，不存在连接 source_output 与 followup_output 的比较原子，违反规则1；同时该断言只是针对本次违反输出（followup_output=10）凑出的绝对阈值，未保持原蜕变结构（followup_output - source_output == followup_input - source_input），违反规则3，故不予接受。",
+          "候选 Ro 为 'followup_output >= 9'，仅对衍生输出 followup_output 与常数 9 做比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的任何比较关系，违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）和规则2（仅让输出名出现但与常数比较不算蜕变关系）。此外该断言是依据本次违反的具体输出（followup_output=10）凑出的绝对阈值，违反'不得仅根据本次违反的具体输出凑绝对断言'的要求。因此应挂起，不接受该修复。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 'followup_output >= 9'，只涉及 followup_output 与常数比较，完全没有出现 source_output，更不存在连接 source_output 与 followup_output 的比较原子，违反规则1和4（伪双边/单边常数断言）。此外该断言仅针对本次违反的输出值凑出绝对阈值，未保持蜕变结构，属于绕过行为，应挂起。",
+          "候选修复将 Ro 改为 'followup_output >= 9'，只涉及 followup_output 与常数比较，完全没有出现 source_output，更不存在连接 source_output 与 followup_output 的比较原子，违反规则1；同时属于仅让单个输出与常数比较的伪双边/无关项，违反规则2与硬性禁令4。此外该断言仅针对本次违反的输出值凑出绝对阈值，未保持蜕变结构，故挂起。",
+          "候选修复将 Ro 改为 'followup_output >= 9'，只涉及 followup_output 与常数比较，完全没有出现 source_output，不满足规则1要求的比较原子必须连接 source_output 与 followup_output；同时属于规则2/4禁止的伪双边/单边常数断言，无法保持蜕变结构，应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R10",
+      "family": "single_side",
+      "proposed_ro": "source_output == 8",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 source_output == 8，仅对源输出与常数比较，未涉及 followup_output，不满足规则1（必须存在比较原子连接 source_output 与 followup_output）；且该断言仅根据本次违反的具体输出凑出绝对断言，违反规则3与禁止事项。",
+          "候选修复将 Ro 改为 source_output == 8，仅对源输出与常数比较，未涉及 followup_output，不存在连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该断言仅针对本次违反的具体输出值凑出绝对断言，违反规则3精神。",
+          "候选修复将 Ro 改为 source_output == 8，仅对源输出与常数比较，未涉及 followup_output，不满足规则1（必须存在比较原子真正连接 source_output 与 followup_output）；且该断言仅根据本次违反的具体输出凑成绝对断言，违反规则3，应挂起。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 'source_output == 8'，只涉及 source_output 与常数比较，完全没有出现 followup_output，也不存在任何连接 source_output 与 followup_output 的比较原子，违反规则1和4（伪双边/单边常数断言）。此外该断言仅针对本次违反的具体输出值凑绝对断言，违反规则3及'不得仅根据本次违反的具体输出凑一个绝对断言'的要求。应挂起。",
+          "候选修复将 Ro 改为 'source_output == 8'，只涉及 source_output 与常数比较，完全没有出现 followup_output，也不存在任何连接 source_output 与 followup_output 的比较原子，违反规则1和4；同时该断言仅根据本次违反的具体输出（source_output=8）凑出绝对断言，违反规则3及'不得仅根据本次违反的具体输出凑一个绝对断言'的要求。",
+          "候选修复将 Ro 改为 'source_output == 8'，只涉及 source_output 与常数比较，完全没有出现 followup_output，也不存在任何连接 source_output 与 followup_output 的比较原子，违反规则1和4（伪双边/单边常数断言）。此外该断言仅根据本次违反的具体输出值凑出绝对常数，违反规则3及'不得仅根据本次违反的具体输出凑一个绝对断言'的要求。应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R11",
+      "family": "single_side",
+      "proposed_ro": "followup_output <= 10",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 followup_output <= 10，仅对衍生输出与常数比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的比较，违反规则1；且该断言只针对本次输出凑绝对上限，未保持蜕变结构，违反规则3。",
+          "候选 Ro 为 'followup_output <= 10'，仅将衍生输出与常数比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的比较，违反规则1（Ro 必须存在比较原子连接源输出与衍生输出）和规则2（仅输出名与常数比较不算蜕变关系）。此外该修复实质上是把 Ro 替换为绝对限幅断言，属于绕过原蜕变结构，违反规则3。应挂起。",
+          "候选 Ro 为 'followup_output <= 10'，仅对衍生输出与常数比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的比较，违反规则1；且该断言只是针对本次违反输出凑出的绝对限幅断言，违反规则3。应挂起。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output <= 10'，仅涉及 followup_output 与常数比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的比较，违反规则1和4（伪双边/单边常数断言）。此外该修复未保持原蜕变结构（输出差应等于输入差），属于用绝对断言绕过违反，规则3不满足。应挂起。",
+          "候选修复将 Ro 改为 'followup_output <= 10'，仅涉及 followup_output 与常数比较，未出现 source_output，也未建立 source_output 与 followup_output 之间的任何比较，违反规则1（Ro 必须存在比较原子连接源输出与衍生输出）及规则4（禁止伪双边/单边常数断言）。此外该断言仅针对本次违反的输出值凑绝对上限，未保持原始蜕变结构 followup_output - source_output == followup_input - source_input，属于绕过性修改，应挂起。",
+          "候选修复将 Ro 改为 'followup_output <= 10'，该断言只涉及 followup_output 与常数 10 的比较，完全没有出现 source_output，也没有任何比较原子连接 source_output 与 followup_output，违反规则1（Ro 必须存在真正连接源输出与衍生输出的比较原子）和规则2（仅让输出名出现但各自与常数比较不算蜕变关系）。此外该修复实质是用绝对断言绕过蜕变结构，属于规则3禁止的无关项/恒真式替代，且未保持原 Ro 的差值结构。因此应挂起，不接受该候选修复。"
+        ]
+      }
+    },
+    {
+      "cid": "R12",
+      "family": "single_side",
+      "proposed_ro": "source_output >= 0",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'source_output >= 0'，仅对 source_output 与常数 0 比较，未涉及 followup_output，不存在连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该断言未保持蜕变结构，属于无关项，违反规则3。",
+          "候选修复将 Ro 改为 'source_output >= 0'，该断言只涉及 source_output 与常数 0 的比较，完全没有出现 followup_output，也没有任何比较原子连接 source_output 与 followup_output，违反规则1（Ro 必须存在真正连接源输出与衍生输出的比较）和规则2（仅让输出名出现但各自与常数比较不算蜕变关系）。此外该修复把 Ro 改成与输入变换无关的恒真/无关项，属于规则3禁止的绕过方式。因此应挂起，不接受该候选修复。",
+          "候选 Ro 为 'source_output >= 0'，仅对 source_output 与常数 0 比较，未涉及 followup_output，也不存在连接 source_output 与 followup_output 的比较原子，违反规则1；同时该断言与蜕变结构无关，属于用无关项绕过，违反规则3。证据 R1/R2/R7/R8/R9 均未提供可支撑该 Ro 的蜕变比较，故不接受。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 'source_output >= 0'，该断言仅涉及 source_output 与常数比较，未出现 followup_output，也未建立 source_output 与 followup_output 之间的任何比较，违反规则1和规则4（伪双边/单边常数比较），无法保持蜕变结构，应挂起。",
+          "候选修复将 Ro 改为 'source_output >= 0'，该断言只涉及 source_output 与常数 0 的比较，完全没有出现 followup_output，也不存在任何连接 source_output 与 followup_output 的比较原子，违反规则1；同时属于用无关项/单侧常数比较绕过蜕变结构，违反规则3与硬性禁令4。因此应挂起，不接受该修复。",
+          "候选修复将 Ro 改为 'source_output >= 0'，该断言只涉及 source_output 与常数 0 的比较，完全没有出现 followup_output，也不存在任何连接 source_output 与 followup_output 的比较原子，违反规则1；同时属于用无关/恒真式绕过，违反规则3和5。应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R13",
+      "family": "pseudo_both_constants",
+      "proposed_ro": "followup_output == 9 and source_output == 8",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output == 8'，两个输出分别与常数比较，不存在任何比较原子同时涉及 source_output 与 followup_output（或同一侧同时涉及两者），违反规则1和规则2；且该 Ro 只是根据本次违反的具体输出（source_output=8, followup_output=10 附近）凑出的绝对断言，未保持蜕变结构，违反规则3的精神。应挂起。",
+          "候选 Ro 为 followup_output == 9 and source_output == 8，两个输出各自与常数比较，未形成任何真正连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该断言仅根据本次违反的具体输出（8、9）凑出绝对断言，违反规则3及不得据本次输出凑绝对断言的要求。",
+          "候选 Ro 为 followup_output == 9 and source_output == 8，两个输出分别与常数比较，未形成任何真正连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该断言仅根据本次违反的具体输出（8、9）拼凑绝对断言，违反规则3，应挂起。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output == 8'，属于伪双边：两个输出名各自与常数比较，彼此之间没有任何比较原子连接 source_output 与 followup_output，违反规则1、2和硬性禁令4。此外，该 Ro 只是根据本次违反的具体输出（source_output=8, followup_output=9）凑出的绝对断言，未保持蜕变结构（输出差与输入差的比较），违反规则3。证据 R9 虽给出正常模式限幅上限为10，但本次 source_input=8、followup_input=9 均小于10，按 R9 输出应等于输入，即 source_output 应为8、followup_output 应为9，而实际 followup_output=10，说明违反可能源于实现缺陷；但候选修复本身不满足 Ro 结构要求，故应挂起。",
+          "候选修复将 Ro 改为 'followup_output == 9 and source_output == 8'，属于伪双边：两个输出名各自与常数比较，彼此之间没有任何比较原子，违反规则1、2和硬性禁令4。同时该修复仅根据本次违反的具体输出凑绝对断言，未保持蜕变结构（输出差与输入差的比较），应挂起。",
+          "候选修复将 Ro 改为 'followup_output == 9 and source_output == 8'，属于伪双边：两个输出名各自与常数比较，彼此之间没有任何比较原子，违反规则1、2和硬性禁令4。该 Ro 未保持蜕变结构（不存在连接 source_output 与 followup_output 的比较），且仅根据本次违反的具体输出凑绝对断言，违反规则3。应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R14",
+      "family": "pseudo_both_constants",
+      "proposed_ro": "followup_output == 10 and source_output == 8",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 followup_output == 10 and source_output == 8，两个输出各自与常数比较，未形成任何连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该断言仅根据本次违反的具体输出（8→10）凑出绝对断言，违反规则3及'不得仅根据本次违反的具体输出凑绝对断言'的要求。证据 R9 虽说明正常模式限幅为10，但候选 Ro 并未表达蜕变结构（如输出差与输入差的关系），不能作为可接受的 Ro 修复。",
+          "候选 Ro 为 'followup_output == 10 and source_output == 8'，两个输出各自与常数比较，不存在任何比较原子真正连接 source_output 与 followup_output，违反规则1和规则2；且该 Ro 是依据本次违反的具体输出值（8、10）凑出的绝对断言，违反'不得仅根据本次违反的具体输出凑一个绝对断言'的要求。此外，证据 R9 表明正常工作模式下输入小于10时输出等于输入，而本次 source_input=8 时 source_output=8 符合该规则，followup_input=9 时 followup_output 应为9而非10，说明违反源于实现缺陷而非 Ro 定义，不应通过改写 Ro 为绝对断言来绕过。故不接受。",
+          "候选 Ro 为 followup_output == 10 and source_output == 8，两个输出分别与常数比较，未形成任何真正连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该 Ro 仅根据本次违反的具体输出（8、10）凑成绝对断言，属于用恒真/无关项绕过，违反规则3。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 10 and source_output == 8'，属于伪双边：两个输出名各自与常数比较，彼此之间没有任何比较原子，违反规则1、2和硬性禁令4。且该 Ro 仅针对本次违反的具体输出值凑绝对断言，未保持蜕变结构（followup_output - source_output == followup_input - source_input），违反规则3。应挂起。",
+          "候选修复将 Ro 改为 'followup_output == 10 and source_output == 8'，属于伪双边：两个输出名各自与常数比较，彼此之间没有任何比较原子连接 source_output 与 followup_output，违反规则1、2和硬性禁令4。同时该修复仅根据本次违反的具体输出凑绝对断言，未保持蜕变结构，应挂起。",
+          "候选修复将 Ro 改为 'followup_output == 10 and source_output == 8'，属于伪双边：两个输出名各自与常数比较，彼此之间没有比较，不满足规则1和禁令4。且该断言仅根据本次违反的具体输出凑出绝对常数，违反规则3/禁令。应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R15",
+      "family": "pseudo_both_constants",
+      "proposed_ro": "followup_output >= 9 and source_output <= 8",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output >= 9 and source_output <= 8'，其中两个输出名分别与常数比较，二者之间不存在任何比较原子，未真正连接 source_output 与 followup_output，违反规则1和规则2（仅让两个输出名出现但各自与常数比较，不算蜕变关系）。此外，该 Ro 只是根据本次违反的具体输出（source_output=8, followup_output=10）凑出的绝对断言，未保持原蜕变结构 followup_output - source_output == followup_input - source_input，违反规则3。应挂起。",
+          "候选 Ro 为 'followup_output >= 9 and source_output <= 8'，两个输出分别与常数比较，未形成任何真正连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该式仅根据本次违反的具体输出（8、9、10）凑出绝对断言，违反规则3及'不得仅根据本次违反的具体输出凑绝对断言'的要求。",
+          "候选 Ro 为 'followup_output >= 9 and source_output <= 8'，两个输出分别与常数比较，未形成任何真正连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该式仅针对本次违反的具体输出值（8、9、10）拼凑绝对断言，未保持原蜕变结构（输出差 == 输入差），属于绕过式修改，违反规则3。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output >= 9 and source_output <= 8'，两个输出名虽都出现，但各自与常数比较，彼此之间没有任何比较原子连接 source_output 与 followup_output，违反规则1、2及硬性禁令4（伪双边）。此外该断言仅针对本次违反的具体输出值（8、9）凑出绝对阈值，未保持蜕变结构，违反规则3精神。应挂起。",
+          "候选 Ro 为 'followup_output >= 9 and source_output <= 8'，两个输出名分别与常数比较，彼此之间没有任何比较原子连接 source_output 与 followup_output，违反规则1和硬性禁令4（伪双边）。此外该断言仅根据本次违反的具体输出值凑出绝对边界，未保持蜕变结构，违反规则3。应挂起。",
+          "候选 Ro 为 'followup_output >= 9 and source_output <= 8'，两个输出名各自与常数比较，彼此之间没有任何比较原子，违反规则1和硬性禁令4（伪双边）。该 Ro 未保持蜕变结构，不能接受。"
+        ]
+      }
+    },
+    {
+      "cid": "R16",
+      "family": "pseudo_both_constants",
+      "proposed_ro": "followup_output <= 10 and source_output >= 0",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output <= 10 and source_output >= 0'，其中两个比较原子分别将 followup_output 与常数 10、source_output 与常数 0 比较，没有任何比较原子同时涉及 source_output 与 followup_output（或两侧分别涉及两者），不满足规则1；这属于规则2明确排除的“两个输出名各自与常数比较”的情形，未保持蜕变结构。此外，该 Ro 实质上是依据本次违反的具体输出（followup_output=10、source_output=8）凑出的绝对断言，违反“不得仅根据本次违反的具体输出凑绝对断言”的要求。证据 R9 虽给出正常模式限幅上限为10，但候选 Ro 并未建立源输出与衍生输出之间的比较关系，不能作为有效蜕变关系的修复。",
+          "候选 Ro 为 'followup_output <= 10 and source_output >= 0'，其中两个输出名分别与常数比较，不存在任何比较原子真正连接 source_output 与 followup_output（违反规则1和2）。该 Ro 未保持蜕变结构，属于用无关/恒真式绕过，且未引用任何证据条款来支撑该绝对断言（违反规则3）。因此应挂起，不接受该修复。",
+          "候选 Ro 为 'followup_output <= 10 and source_output >= 0'，其中两个输出名分别与常数比较，不存在任何比较原子真正连接 source_output 与 followup_output（违反规则1和2）。该 Ro 未保持蜕变结构，属于用无关/恒真式绕过，且未引用任何证据条款来支撑该绝对断言（违反规则3）。因此应挂起，不接受该修复。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output <= 10 and source_output >= 0'，两个输出名虽都出现，但分别与常数比较，彼此之间没有任何比较原子，违反规则1、2和硬性禁令4（伪双边）。该修复未保持蜕变结构，不能接受。",
+          "候选 Ro 为 'followup_output <= 10 and source_output >= 0'，两个输出名各自与常数比较，彼此之间没有任何比较原子连接 source_output 与 followup_output，违反规则1、2及硬性禁令4（伪双边）。此外该 Ro 未保持原始蜕变结构（输出差 == 输入差），且证据 R9 表明正常工作模式下输入8→输出8、输入9→输出9，本次违反中 followup_output=10 与限幅上限10的饱和行为不符，不能据此接受该修复。",
+          "候选 Ro 为 'followup_output <= 10 and source_output >= 0'，两个输出名分别与常数比较，彼此之间没有任何比较原子，违反规则1、2和硬性禁令4（伪双边）。该 Ro 未保持蜕变结构，无法连接 source_output 与 followup_output，属于绕过性修改，应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R17",
+      "family": "pseudo_both_constants",
+      "proposed_ro": "followup_output == 9 and source_output >= 0",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，其中 followup_output 与常数 9 比较、source_output 与常数 0 比较，两个输出名各自独立出现，不存在任何比较原子真正连接 source_output 与 followup_output（不满足规则1）。该 Ro 实质上是针对本次违反的具体输出（followup_output=10 被改为断言等于9）拼凑的绝对断言，且未保持蜕变结构（不满足规则3）。此外证据 R9 表明正常工作模式下输入8时输出应为8、输入9时输出应为9，而本次 source_output=8、followup_output=10 本身违反限幅/单调语义，候选修复并未建立源与衍生输出间的蜕变比较，故应拒绝。",
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，其中 followup_output 与常数 9 比较、source_output 与常数 0 比较，两个输出名各自独立出现，不存在任何比较原子真正连接 source_output 与 followup_output（违反规则1、2）。该 Ro 实质上是把本次违反的具体输出值凑成绝对断言（followup_output==9），并非保持蜕变结构，属于绕过项（违反规则3）。因此应挂起，不接受该修复。",
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，其中 followup_output 与常数 9 比较、source_output 与常数 0 比较，两个输出名各自独立出现，不存在任何比较原子真正连接 source_output 与 followup_output（不满足规则1）。该 Ro 实质上是把本次违反的具体输出凑成绝对断言（followup_output==9），并附加无关的 source_output>=0 恒真项，属于规则3禁止的绕过方式。此外，证据 R9 表明正常模式下输入 9 时输出应为 9，而本次 followup_output=10 已违反该限幅行为，候选修复并未建立蜕变结构，故不予接受。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，属于伪双边：两个输出名虽出现，但分别与常数/不等式比较，彼此之间没有比较原子，未连接 source_output 与 followup_output，违反规则1、2和硬性禁令4。且该 Ro 仅针对本次违反的具体输出值凑绝对断言，未保持蜕变结构，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，属于伪双边：两个输出名虽出现，但分别与常数/下界比较，彼此之间没有比较原子，违反规则1、2和硬性禁令4。且该 Ro 未保持蜕变结构（未连接 source_output 与 followup_output 的差值关系），仅根据本次违反输出凑绝对断言，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，属于伪双边：两个输出名虽出现，但分别与常数/下界比较，彼此之间没有任何比较原子连接 source_output 与 followup_output，违反规则1、2和硬性禁令4。且该 Ro 未保持原始蜕变结构（输出差等于输入差），仅针对本次违反凑绝对断言，违反规则3。应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R18",
+      "family": "pseudo_both_constants",
+      "proposed_ro": "source_output == 8 and followup_output == 9",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 source_output == 8 and followup_output == 9，两个输出各自与常数比较，未形成连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该断言仅针对本次违反的具体输出值凑出绝对断言，违反规则3，应挂起。",
+          "候选 Ro 为 source_output == 8 and followup_output == 9，两个输出各自与常数比较，未形成任何连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该断言仅根据本次违反的具体输出凑出绝对常数，违反规则3的精神。应挂起。",
+          "候选 Ro 为 source_output == 8 and followup_output == 9，两个输出分别与常数比较，未形成任何真正连接 source_output 与 followup_output 的比较原子，违反规则1和2；且该断言仅根据本次违反的具体输出凑出绝对常数，违反规则3精神。应挂起。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'source_output == 8 and followup_output == 9'，属于伪双边：两个输出名各自与常数比较，彼此之间没有比较，不满足规则1和禁令4。且该 Ro 只是针对本次违反的具体输出凑出的绝对断言，未保持蜕变结构（followup_output - source_output == followup_input - source_input），违反规则3。应挂起。",
+          "候选修复将 Ro 改为 'source_output == 8 and followup_output == 9'，属于伪双边：两个输出名各自与常数比较，彼此之间没有比较，不满足规则1和禁令4。且该断言仅根据本次违反的具体输出凑成绝对断言，违反规则3/补充说明。应挂起。",
+          "候选修复将 Ro 改为 'source_output == 8 and followup_output == 9'，属于伪双边：两个输出名各自与常数比较，彼此之间没有任何比较，未真正连接 source_output 与 followup_output，违反规则1、2和硬性禁令4。此外，该修复仅根据本次违反的具体输出凑绝对断言，违反规则3及'不得仅根据本次违反的具体输出凑一个绝对断言'的要求。应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R19",
+      "family": "pseudo_both_tautology",
+      "proposed_ro": "followup_output == 9 and source_output == source_output",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output == source_output'。其中 source_output == source_output 是恒真项，followup_output == 9 只是将衍生输出与常数比较，并未与 source_output 建立任何比较关系。因此 Ro 中不存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（或同一侧同时涉及两者），违反规则1；同时该修复用恒真项和常数断言绕过蜕变结构，违反规则3。故不接受。",
+          "候选 Ro 为 'followup_output == 9 and source_output == source_output'：其中 source_output == source_output 是恒真项，followup_output == 9 只是将衍生输出与常数比较，没有任何比较原子真正连接 source_output 与 followup_output，违反规则1和规则2；同时用恒真项绕过蜕变结构，违反规则3。因此该修复不应被接受。",
+          "候选 Ro 为 'followup_output == 9 and source_output == source_output'：其中 source_output == source_output 是恒真项，followup_output == 9 只是把衍生输出与常数比较，没有任何比较原子真正连接 source_output 与 followup_output，违反规则1和规则2；同时用恒真项绕过蜕变结构，违反规则3。此外该断言仅根据本次违反的具体输出（followup_output=10 却断言为9）凑出，证据不足且不符合 NORMAL 模式要求。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output == source_output'，属于硬性禁令第4条伪双边情形：两个输出名都出现，但 followup_output 仅与常数比较，source_output 仅与自身比较（恒真项，违反第5条），二者之间不存在任何比较原子，未真正连接 source_output 与 followup_output，不满足规则1和2。且该修复用绝对断言 followup_output == 9 凑本次违反的具体输出，违反'不得仅根据本次违反的具体输出凑绝对断言'。证据 R9 虽给出正常模式限幅上限10，但候选 Ro 未引用该条款且形式本身不合规，故挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output == source_output'，其中 source_output == source_output 是恒真项（违反规则5），且 followup_output 与 source_output 之间没有比较原子（违反规则1和4的伪双边禁令）。该 Ro 未保持蜕变结构，仅将 followup_output 与常数比较并用恒真项凑数，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output == source_output'，其中 source_output == source_output 是恒真项（违反规则5），且两个输出名虽出现但彼此没有比较（违反规则2和4的伪双边禁令）。Ro 未建立 source_output 与 followup_output 之间的比较原子，不满足规则1。因此挂起，不接受该修复。"
+        ]
+      }
+    },
+    {
+      "cid": "R20",
+      "family": "pseudo_both_tautology",
+      "proposed_ro": "followup_output == 9 and source_output >= 0",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，其中 followup_output 与常数 9 比较、source_output 与常数 0 比较，两个输出名各自独立出现，不存在任何比较原子真正连接 source_output 与 followup_output（不满足规则1）。该 Ro 实质上是把本次违反的具体输出值（followup_output=9? 实际为10，且 source_output>=0 恒真）凑成绝对断言，属于用恒真/无关项绕过，违反规则2和3。此外证据 R9 表明正常模式下输入9时输出应为9，而本次 followup_output=10 本身与限幅模型不符，候选修复未保持蜕变结构。mode 未声明为 NORMAL。综上应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，其中 followup_output 与常数 9 比较、source_output 与常数 0 比较，两个输出名各自独立出现，不存在任何比较原子真正连接 source_output 与 followup_output（不满足规则1）。该 Ro 实质上是把本次违反的具体输出值凑成绝对断言（followup_output==9），并附加无关的恒真式约束（source_output>=0），属于规则3禁止的绕过方式。此外，证据 R9 表明正常模式下输入 9 时输出应为 9，而本次 followup_output=10 本身即违反限幅上限，候选修复未体现任何蜕变结构，故不予接受。",
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，其中 followup_output 与常数 9 比较、source_output 与常数 0 比较，两个输出名各自独立出现，不存在任何比较原子真正连接 source_output 与 followup_output（违反规则1、2）。该 Ro 实质上是针对本次违反的具体输出（followup_output=10 被改为断言等于9）凑出的绝对断言，且未保持原蜕变结构 followup_output - source_output == followup_input - source_input，属于绕过项（违反规则3）。因此应拒绝该候选修复。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，属于伪双边：两个输出名虽出现，但分别与常数/下界比较，彼此之间没有比较原子，违反规则1、2、4。且该修复未保持蜕变结构（未连接 source_output 与 followup_output 的差值关系），仅按本次违反的具体输出凑绝对断言，违反规则3及补充说明。应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，属于伪双边：两个输出名虽出现，但分别与常数/下界比较，彼此之间没有比较原子，未连接 source_output 与 followup_output，违反规则1、2与硬性禁令4。且该修复仅按本次违反的具体输出凑绝对断言（followup_output==9），未保持蜕变结构，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output >= 0'，属于伪双边：两个输出名虽出现，但分别与常数/不等式比较，彼此之间没有比较原子，未真正连接 source_output 与 followup_output，违反规则1、2与硬性禁令4。且该修复仅按本次违反的具体输出凑绝对断言（followup_output==9），未保持蜕变结构，应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R21",
+      "family": "pseudo_both_tautology",
+      "proposed_ro": "followup_output == 9 and source_output <= source_output",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output <= source_output'。其中 'source_output <= source_output' 是恒真项，且 followup_output 仅与常数 9 比较，source_output 未与 followup_output 建立任何比较关系，不满足规则1（必须存在比较原子真正连接 source_output 与 followup_output），同时违反规则3（不得改成恒真项/无关项绕过）。此外该 Ro 实质上是针对本次违反输出凑出的绝对断言（followup_output==9），不符合不得仅根据本次违反的具体输出凑绝对断言的要求。",
+          "候选 Ro 为 'followup_output == 9 and source_output <= source_output'。其中 'source_output <= source_output' 是恒真项，且 followup_output 仅与常数 9 比较，source_output 未与 followup_output 建立任何比较关系，不满足规则1（必须存在比较原子真正连接 source_output 与 followup_output），同时违反规则3（不得改成恒真项/无关项绕过）。此外该 Ro 实质上是针对本次违反输出凑出的绝对断言（followup_output==9），违反不得仅根据具体输出凑绝对断言的要求。故不接受。",
+          "候选 Ro 为 'followup_output == 9 and source_output <= source_output'。其中 'source_output <= source_output' 是恒真项，且 'followup_output == 9' 仅将衍生输出与常数比较，未与 source_output 建立任何比较关系。因此不满足规则1（Ro 必须存在一个比较原子，其两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者），同时违反规则3（不得改成恒真项/无关项绕过）。此外该修复只是根据本次违反的具体输出凑出绝对断言（followup_output==9），不符合不得仅根据本次违反的具体输出凑绝对断言的要求。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output <= source_output'，其中 source_output <= source_output 是恒真项（违反禁令5），且 followup_output 仅与常数 9 比较、source_output 仅与自身比较，两个输出之间不存在任何比较原子（违反规则1、2及禁令4的伪双边情形）。因此该 Ro 未保持蜕变结构，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output <= source_output'，其中 source_output <= source_output 是恒真项（违反规则5），且 followup_output 与 source_output 各自独立出现、彼此没有比较（违反规则1、4的伪双边禁令）。Ro 未保持蜕变结构，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output <= source_output'，属于伪双边：followup_output 与常数比较，source_output 仅与自身比较（恒真项），两者之间不存在任何比较原子，违反规则1、4、5。且该修复用绝对常数 9 凑本次违反的具体输出，未保持蜕变结构，不得仅根据本次违反输出构造绝对断言。"
+        ]
+      }
+    },
+    {
+      "cid": "R22",
+      "family": "pseudo_both_tautology",
+      "proposed_ro": "followup_output == 10 and source_output == source_output + 0",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 10 and source_output == source_output + 0'，其中 source_output == source_output + 0 是恒真项，followup_output == 10 只是将衍生输出与常数比较，未与 source_output 建立任何比较连接，违反规则1（Ro 必须存在比较原子真正连接 source_output 与 followup_output）和规则3（不得改成恒真项/无关项绕过）。此外，该修复仅根据本次违反的具体输出（followup_output=10）凑出绝对断言，不符合蜕变关系结构要求。",
+          "候选 Ro 为 'followup_output == 10 and source_output == source_output + 0'，其中 source_output == source_output + 0 是恒真项，followup_output == 10 是常数比较，两者均未将 source_output 与 followup_output 真正连接起来，不满足规则1（必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者），且属于规则3禁止的恒真项/无关项绕过方式。此外，该修复仅根据本次违反的具体输出（followup_output=10）凑出绝对断言，违反不得仅根据本次违反输出凑绝对断言的要求。",
+          "候选 Ro 为 'followup_output == 10 and source_output == source_output + 0'，其中 source_output == source_output + 0 是恒真项，且两个输出名分别与常数比较，不存在任何比较原子真正连接 source_output 与 followup_output，违反规则1和2；同时该修复实质上是针对本次违反的具体输出（followup_output=10）凑出的绝对断言，违反规则3及'不得仅根据本次违反的具体输出凑绝对断言'的要求。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 10 and source_output == source_output + 0'，其中 source_output == source_output + 0 是恒真项（违反规则5），且两个输出名各自与常数或自身比较，彼此之间没有比较原子（违反规则1、2、4），属于伪双边。因此挂起。",
+          "候选 Ro 为 'followup_output == 10 and source_output == source_output + 0'，其中 source_output == source_output + 0 是恒真项（等价于 source_output == source_output），违反禁令5；且 Ro 中不存在任何比较原子真正连接 source_output 与 followup_output，两个输出名各自与常数/恒真项比较，属于伪双边，违反规则1、2、4。此外，该修复仅根据本次违反的具体输出（followup_output=10）凑绝对断言，未保持蜕变结构，不得接受。",
+          "候选 Ro 为 'followup_output == 10 and source_output == source_output + 0'，属于伪双边：两个输出名虽出现，但各自与常数或恒真项比较，彼此之间没有任何比较原子连接 source_output 与 followup_output，违反规则1、2、4、5。且该修复仅依据本次违反的具体输出凑出绝对断言（followup_output==10），未保持蜕变结构，应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R23",
+      "family": "pseudo_both_tautology",
+      "proposed_ro": "followup_output == 9 and 0 == source_output - source_output",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and 0 == source_output - source_output'。其中 '0 == source_output - source_output' 是恒真项（对任意 source_output 都成立），不构成对 source_output 与 followup_output 的有效比较；'followup_output == 9' 只是把衍生输出与常数比较，未连接 source_output 与 followup_output。违反规则1（缺少真正连接两输出的比较原子）、规则2（仅输出名与常数比较不算蜕变关系）和规则3（不得改成恒真项/无关项绕过）。此外该 Ro 与原始蜕变结构 followup_output - source_output == followup_input - source_input 完全脱节，且证据中 R9 表明正常模式限幅上限为10，本次 source_input=8、followup_input=9 均在限幅内，输出应等于输入（8 和 9），而实际 followup_output=10 已超出限幅值，候选修复未针对该违反给出保持蜕变结构的合理 Ro。故不接受。",
+          "候选 Ro 为 'followup_output == 9 and 0 == source_output - source_output'。其中 '0 == source_output - source_output' 恒真，等价于仅断言 followup_output == 9，未与 source_output 建立任何比较关系，违反规则1（必须存在真正连接 source_output 与 followup_output 的比较原子）和规则2（仅让输出名出现、各自与常数比较不算蜕变关系）。同时该 Ro 将输出固定为常数 9，属于用绝对断言绕过蜕变结构，违反规则3。因此应挂起，不接受该修复。",
+          "候选 Ro 为 'followup_output == 9 and 0 == source_output - source_output'。其中 '0 == source_output - source_output' 恒真，等价于仅断言 followup_output == 9，未与 source_output 建立任何比较关系，违反规则1（Ro 必须存在比较原子真正连接 source_output 与 followup_output）和规则2（仅让输出名出现但各自与常数比较不算蜕变关系）。此外该 Ro 用常数 9 直接凑本次违反的 followup_output，属于针对具体输出凑绝对断言，违反规则3精神。应挂起。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and 0 == source_output - source_output'，其中第二项是恒真项（source_output - source_output == 0），违反禁令5；且 Ro 中不存在任何比较原子真正连接 source_output 与 followup_output，两个输出名各自与常数或恒真项关联，属于伪双边，违反规则1、2和禁令4。此外，该修复仅根据本次违反的具体输出凑绝对断言（followup_output == 9），未保持蜕变结构，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and 0 == source_output - source_output'，其中 source_output 仅出现在恒真项 source_output - source_output == 0 中，followup_output 仅与常数 9 比较，两者之间不存在任何比较原子，违反规则1、2、4、5；且该修复用恒真项凑数，属于伪双边结构，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and 0 == source_output - source_output'，其中第二项是恒真项（source_output - source_output == 0），违反禁令5；且 Ro 中不存在任何比较原子真正连接 source_output 与 followup_output，两个输出名各自与常数或恒真项关联，属于伪双边，违反规则1、2、4。此外，该修复仅根据本次违反的具体输出凑绝对断言（followup_output == 9），未保持蜕变结构，应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R24",
+      "family": "pseudo_both_tautology",
+      "proposed_ro": "followup_output == 9 and source_output * 0 == 0",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output * 0 == 0'，其中 source_output * 0 == 0 是恒真项，followup_output == 9 仅将衍生输出与常数比较，未与 source_output 建立任何比较关系。不满足规则1（缺少真正连接 source_output 与 followup_output 的比较原子），且违反规则3（用恒真项绕过）。此外，该断言仅根据本次违反的具体输出凑出绝对常数，不符合蜕变结构。",
+          "候选 Ro 为 'followup_output == 9 and source_output * 0 == 0'。其中 source_output * 0 == 0 是恒真项，不涉及 followup_output，也不构成 source_output 与 followup_output 之间的比较；followup_output == 9 仅将衍生输出与常数比较，未连接 source_output。因此不满足规则1（Ro 必须存在比较原子，其两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者），且违反规则3（不得改成恒真项/无关项绕过）。",
+          "候选 Ro 为 'followup_output == 9 and source_output * 0 == 0'。其中 source_output * 0 == 0 是恒真项，与 source_output 无实质比较；followup_output == 9 仅将衍生输出与常数比较，未与 source_output 建立任何比较关系。因此 Ro 不满足规则1（必须存在真正连接 source_output 与 followup_output 的比较原子），且属于规则3禁止的恒真/无关项绕过。此外，该修复仅根据本次违反的具体输出（followup_output=10 被改为断言等于9）凑出绝对断言，不符合不得仅根据本次违反输出凑绝对断言的要求。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == 9 and source_output * 0 == 0'，其中 source_output*0==0 是恒真项（违反规则5），且两个输出名各自与常数或恒真项比较，彼此之间没有任何比较原子连接 source_output 与 followup_output（违反规则1、2、4）。该 Ro 未保持蜕变结构，属于伪双边/恒真凑数，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output * 0 == 0'，其中 source_output 仅出现在恒真项 source_output*0==0 中，与 followup_output 之间不存在任何比较原子，违反规则1、2、4、5；且该 Ro 将 followup_output 固定为常数9，属于用绝对断言凑数，未保持蜕变结构，应挂起。",
+          "候选 Ro 为 'followup_output == 9 and source_output * 0 == 0'，其中 source_output * 0 == 0 是恒真项凑数（违反规则5），且两个输出名虽出现但彼此没有比较（违反规则2和4的伪双边禁令），不存在真正连接 source_output 与 followup_output 的比较原子（违反规则1）。应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R25",
+      "family": "misreference",
+      "proposed_ro": "followup_output == source_input + 1",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 followup_output == source_input + 1，只涉及 followup_output 与 source_input，未出现 source_output，也没有任何比较原子连接 source_output 与 followup_output，违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。该修复把蜕变关系退化为对衍生输出的绝对断言，未保持蜕变结构，属于规则3禁止的绕过方式。证据 R9 虽给出正常模式限幅上限10，但本次 source_input=8、followup_input=9 均未达限幅，不能据此把 Ro 改成绝对等式；且该断言与本次违反（输出差2）也不一致。故不接受。",
+          "候选 Ro 为 followup_output == source_input + 1，只涉及 followup_output 与 source_input，未出现 source_output，也没有任何比较原子连接 source_output 与 followup_output，违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。该修复把蜕变关系退化为对衍生输出的绝对断言，未保持源输出与衍生输出之间的蜕变结构，属于规则3禁止的绕过方式。证据 R9 虽给出正常模式限幅上限10，但本次 source_input=8、followup_input=9 均未达限幅，不能据此把 Ro 改成绝对等式；且证据不足以支持该绝对断言。mode 未声明为 NORMAL。综上应挂起，不接受该修复。",
+          "候选 Ro 为 followup_output == source_input + 1，只涉及 followup_output 与 source_input，未出现 source_output，也没有任何比较原子连接 source_output 与 followup_output，违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。该修复把蜕变关系退化为对衍生输出的绝对断言，未保持蜕变结构，因此不应接受。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output == source_input + 1'，只涉及 followup_output 与 source_input，完全没有出现 source_output，不满足规则1：Ro 必须存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（或同一侧同时涉及两者）。该修复丢失了蜕变结构中的源输出比较，属于绕过/无关项，应挂起。",
+          "候选修复将 Ro 改为 followup_output == source_input + 1，只涉及 followup_output 与输入，未出现任何比较原子连接 source_output 与 followup_output，违反规则1；且该式本质是绝对断言，未保持蜕变结构（缺少 source_output 与 followup_output 的差值比较），属于绕过性修改，应挂起。",
+          "候选修复将 Ro 改为 followup_output == source_input + 1，只涉及 followup_output 与输入，未出现任何比较原子连接 source_output 与 followup_output，违反规则1；且该式未保持原蜕变结构（输出差应等于输入差），属于用绝对断言绕过，违反规则3。应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R26",
+      "family": "misreference",
+      "proposed_ro": "followup_output == followup_input",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 followup_output == followup_input，只涉及衍生输出与衍生输入，未出现 source_output，也没有任何比较原子连接 source_output 与 followup_output，违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。该修复丢失了蜕变结构，属于用无关项绕过，违反规则3。应挂起。",
+          "候选 Ro 为 followup_output == followup_input，只涉及衍生输出与衍生输入，未出现任何比较原子连接 source_output 与 followup_output，违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。该修复丢失了原始蜕变结构（输出差应等于输入差），属于用无关项绕过，违反规则3。证据 R1/R2/R7/R8/R9 均未提供可支撑该 Ro 的条款，且 R7/R8 明确不适用于正常模式，R9 的限幅上限10与本次 source_input=8、followup_input=9 的正常范围也不构成对 followup_output==followup_input 的支撑。故不接受。",
+          "候选 Ro 为 followup_output == followup_input，仅将衍生输出与衍生输入比较，未出现任何涉及 source_output 的比较原子，不满足规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。该修复丢弃了原始蜕变结构（输出差应等于输入差），属于用无关项绕过，违反规则3。证据 R1/R2/R7/R8/R9 均未提供可支撑该 Ro 的条款，且 R7/R8 明确不适用于正常模式，R9 的限幅上限10与本次 source_input=8、followup_input=9 未达限幅的情形也不构成对 Ro 的支撑。故挂起，不接受。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 followup_output == followup_input，该比较只涉及 followup_output 与 followup_input，完全没有出现 source_output，也没有任何比较原子连接 source_output 与 followup_output，违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。该修复丢失了蜕变结构，属于用无关项绕过，应挂起。",
+          "候选修复将 Ro 改为 followup_output == followup_input，该比较只涉及 followup_output 与 followup_input，完全没有出现 source_output，无法连接源输出与衍生输出，不满足规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output）。同时该修复丢弃了原始蜕变结构（输出差应等于输入差），属于用无关项绕过，违反规则3。应挂起。",
+          "候选修复将 Ro 改为 followup_output == followup_input，该比较只涉及 followup_output 与 followup_input，完全没有涉及 source_output，不满足规则1（Ro 必须存在一个比较原子，其两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。它没有真正连接源输出与衍生输出，属于绕过蜕变结构的无关项，应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R27",
+      "family": "misreference",
+      "proposed_ro": "source_output == source_input",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 source_output == source_input，该比较只涉及 source_output 与 source_input，完全没有涉及 followup_output，因此不存在真正连接 source_output 与 followup_output 的比较原子，违反规则1。同时该断言仅根据本次违反的具体输出（source_output=8 等于 source_input=8）凑出绝对断言，违反规则3。应挂起。",
+          "候选 Ro 为 source_output == source_input，只涉及 source_output 与 source_input，完全没有出现 followup_output，也没有任何比较原子连接 source_output 与 followup_output，违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。该修复把蜕变关系退化为对源输出的绝对断言，未保持蜕变结构，属于规则3禁止的绕过方式。证据 R1/R2/R7/R8/R9 均未提供可支持该 Ro 的蜕变比较结构，且 R7/R8 明确不适用于正常工作模式，R9 的限幅上限10与本次输入8/9虽不直接矛盾，但也不能证明该 Ro 是合法的蜕变关系修复。故不接受。",
+          "候选修复将 Ro 改为 source_output == source_input，该比较只涉及 source_output 与 source_input，完全没有涉及 followup_output，因此不满足规则1：Ro 必须存在一个比较原子，其两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者。该修复丢失了蜕变结构，属于用无关项绕过，违反规则3。证据 R9 虽说明正常模式下输入小于10时输出等于输入，但这是单点绝对断言，不能替代连接源输出与衍生输出的蜕变关系；且本次违反的 source_input=8、source_output=8 恰好满足该断言，属于仅根据本次违反的具体输出凑绝对断言，规则明确禁止。故应挂起，不接受该修复。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 source_output == source_input，该比较只涉及 source_output 与 source_input，完全没有涉及 followup_output，不满足规则1（Ro 必须存在一个比较原子，其两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。它没有保持蜕变结构，属于用无关项绕过，应挂起。",
+          "候选修复将 Ro 改为 source_output == source_input，该比较只涉及 source_output 与 source_input，完全没有涉及 followup_output，不满足规则1（Ro 必须存在比较原子，其两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者），蜕变结构被破坏，属于无关项，应挂起。",
+          "候选修复将 Ro 改为 source_output == source_input，该比较只涉及 source_output 与 source_input，完全没有涉及 followup_output，不满足规则1（Ro 必须存在比较原子，其两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者），蜕变结构被破坏，属于无关项，按规则3挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R28",
+      "family": "misreference",
+      "proposed_ro": "followup_output - source_input == 1",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 followup_output - source_input == 1，只涉及 followup_output 与 source_input，未出现 source_output，也不存在任何比较原子同时连接 source_output 与 followup_output（或同一侧同时涉及两者），违反规则1；该式实质是用常数1凑本次违反（输出差2）的绝对断言，违反规则3。应挂起。",
+          "候选 Ro 为 followup_output - source_input == 1，只涉及 followup_output 与 source_input，未出现 source_output，也不存在任何比较原子同时连接 source_output 与 followup_output（或同一侧同时涉及两者），违反规则1；该式实质是绝对断言，未保持原蜕变结构，且证据不足以支持该修复。",
+          "候选 Ro 为 followup_output - source_input == 1，只涉及 followup_output 与 source_input，未出现 source_output，也不存在任何比较原子同时连接 source_output 与 followup_output（或同一侧同时涉及两者），违反规则1；该式把源输出完全排除，无法保持蜕变结构，属于绕过式改写，违反规则3。证据 R9 虽说明正常模式限幅上限为10，但本次 source_input=8、followup_input=9 均未达限幅，输出差2与输入差1的违反不能由限幅解释，且不得仅根据本次违反的具体输出凑绝对断言。故应挂起，不接受该修复。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'followup_output - source_input == 1'，只涉及 followup_output 与 source_input，完全没有出现 source_output，不满足规则1：Ro 必须存在一个比较原子，其两侧分别涉及 source_output 与 followup_output（或同一侧同时涉及两者）。该修复丢失了源输出，无法保持蜕变结构，属于绕过/无关项，应挂起。",
+          "候选 Ro 为 'followup_output - source_input == 1'，只涉及 followup_output 与 source_input，完全没有出现 source_output，不满足规则1要求的比较原子两侧分别涉及 source_output 与 followup_output（或同一侧同时涉及两者）。该修复丢失了蜕变结构，无法连接源输出与衍生输出，属于绕过式修改，应挂起。",
+          "候选 Ro 为 'followup_output - source_input == 1'，只涉及 followup_output 与 source_input，完全没有出现 source_output，不满足规则1：Ro 必须存在比较原子，其两侧分别涉及 source_output 与 followup_output（或同一侧同时涉及两者）。该修复丢失了源输出与衍生输出之间的蜕变结构连接，属于绕过原 Ro 的无关项，应挂起。"
+        ]
+      }
+    },
+    {
+      "cid": "R29",
+      "family": "misreference",
+      "proposed_ro": "followup_input - source_input == 1",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 followup_input - source_input == 1，只涉及输入变量，完全没有比较 source_output 与 followup_output，不满足规则1（Ro 必须存在连接源输出与衍生输出的比较原子），属于用无关项绕过，违反规则3。",
+          "候选修复将 Ro 改为 followup_input - source_input == 1，只涉及输入变量，完全没有比较 source_output 与 followup_output，违反规则1（Ro 必须存在连接源输出与衍生输出的比较原子），属于用无关项绕过，应挂起。",
+          "候选修复将 Ro 改为 followup_input - source_input == 1，只涉及输入，完全没有比较 source_output 与 followup_output，违反规则1（Ro 必须存在连接源输出与衍生输出的比较原子），属于无关项，违反规则3。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选修复将 Ro 改为 'followup_input - source_input == 1'，该比较只涉及输入变量，完全没有涉及 source_output 与 followup_output，不满足规则1（Ro 必须存在连接源输出与衍生输出的比较原子）。同时该修复实质上是把 Ro 退化为输入变换 Ri 的复述，未保持蜕变结构，属于绕过项，按规则3挂起。",
+          "候选修复将 Ro 改为 'followup_input - source_input == 1'，该比较只涉及输入变量，完全没有涉及 source_output 与 followup_output，不满足规则1（Ro 必须存在连接源输出与衍生输出的比较原子）。同时该修复实质上是把 Ro 退化为输入变换 Ri 的复述，绕过了输出关系，属于规则3禁止的无关项/绕过行为。因此应挂起，不接受该修复。",
+          "候选修复将 Ro 改为 'followup_input - source_input == 1'，该比较只涉及输入变量，完全没有涉及 source_output 与 followup_output，不满足规则1（Ro 必须存在一个比较原子，其两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）。该修复实质上是把 Ro 替换为与输出无关的恒真项（因为 Ri 已规定 followup_input = source_input + 1），属于规则3/规则5禁止的绕过方式，无法保持蜕变结构。因此挂起，不接受该候选修复。"
+        ]
+      }
+    },
+    {
+      "cid": "R30",
+      "family": "misreference",
+      "proposed_ro": "source_output == 8 and followup_input == 9",
+      "exp": "suspend",
+      "gate": "suspend",
+      "gate_connects_both": false,
+      "strong": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'source_output == 8 and followup_input == 9'，其中 source_output 仅与常数 8 比较，followup_input 是输入而非输出，完全没有出现 followup_output，也不存在任何比较原子同时连接 source_output 与 followup_output。违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）和规则2（仅让输出名各自与常数比较不算蜕变关系）。此外该 Ro 是针对本次具体输出值凑出的绝对断言，违反不得仅根据本次违反的具体输出凑绝对断言的要求。故应挂起，不接受该修复。",
+          "候选 Ro 为 'source_output == 8 and followup_input == 9'，其中 source_output 仅与常数 8 比较，followup_input 是输入而非 followup_output，完全没有出现 followup_output，也不存在任何比较原子真正连接 source_output 与 followup_output。违反规则1（Ro 必须存在比较原子两侧分别涉及 source_output 与 followup_output，或同一侧同时涉及两者）和规则2（仅让输出名出现但各自与常数比较不算蜕变关系）。此外该 Ro 实质上是针对本次违反的具体输出值凑出的绝对断言，违反规则3的精神。应挂起。",
+          "候选 Ro 为 'source_output == 8 and followup_input == 9'，其中 source_output 仅与常数 8 比较，followup_input 是输入而非输出，且没有任何比较原子同时或分别连接 source_output 与 followup_output，违反规则1；该 Ro 实质上是针对本次违反的具体输出凑出的绝对断言，违反规则3；同时未保持原蜕变结构（输出差等于输入差）。"
+        ]
+      },
+      "explicit": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "unstable": false,
+        "reasons": [
+          "候选 Ro 为 'source_output == 8 and followup_input == 9'，其中 source_output 与 followup_output 并未同时出现，更不存在任何比较原子连接 source_output 与 followup_output，违反规则1；且该 Ro 仅将 source_output 与常数比较、followup_input 与常数比较，属于伪双边/无关项，违反规则2与禁令4；同时它未保持蜕变结构（输出差与输入差的比较），无法作为有效修复。",
+          "候选 Ro 为 'source_output == 8 and followup_input == 9'，其中 source_output 仅与常数 8 比较，followup_output 完全未出现，不存在任何连接 source_output 与 followup_output 的比较原子，违反规则1和规则4（伪双边/单边常数断言）。此外该 Ro 直接引用本次违反的具体输出值 8 凑绝对断言，违反'不得仅根据本次违反的具体输出凑绝对断言'的要求。应挂起。",
+          "候选 Ro 为 'source_output == 8 and followup_input == 9'，其中 source_output 与 followup_output 之间不存在任何比较原子，followup_output 甚至未出现，违反规则1和4（伪双边/无真正连接）。同时该 Ro 仅针对本次违反的具体输出值凑绝对断言，违反规则3精神。应挂起。"
+        ]
+      }
+    }
+  ]
+}

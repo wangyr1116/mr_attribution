@@ -1,0 +1,2820 @@
+[
+ {
+  "suite": "dev",
+  "case": "D01",
+  "cond": "B0",
+  "round": 1,
+  "protocol": "MR-DIAG-V2.0",
+  "case_type": "dev",
+  "raw": {
+   "violation_verification": {
+    "status": "supported",
+    "observed_mismatch_steps": [
+     2
+    ],
+    "applicability_status": "supported",
+    "valid_counterexample": "supported",
+    "evidence": [
+     "源温度序列 [21,22,24] 全部满足 20<temp<30，位于滞回区间内",
+     "衍生温度序列 [22,23,25] 全部满足 20<temp<30，位于滞回区间内",
+     "两次执行均 reset=true，initial_state 均为 OFF，复位条件一致",
+     "MR 前提 same_reset 与 band_only 均满足",
+     "第 2 步源输出 OFF、衍生输出 ON，违反 output_relation 的逐步相等关系"
+    ]
+   },
+   "program_side": {
+    "status": "supported",
+    "issues": [
+     {
+      "clause": "R4",
+      "trace": "derived",
+      "steps": [
+       2
+      ],
+      "observed": "ON",
+      "expected": "OFF（保持上一步 OFF）"
+     }
+    ],
+    "evidence": [
+     "R4：20<温度<30 时保持上一步状态；衍生第 2 步温度 23 位于区间内，上一步输出为 OFF，实际输出为 ON",
+     "R2 不适用：23<30；R3 不适用：23>20",
+     "源轨迹第 2 步温度 22 位于区间内，输出 OFF，符合 R4"
+    ]
+   },
+   "mr_side": {
+    "status": "supported",
+    "flaw_type": "none",
+    "missing_precondition": "",
+    "evidence": [
+     "MR 前提 same_reset 与 band_only 在给定轨迹上均成立，未发现缺前提",
+     "输出关系为逐步相等，属于合理关系；失败由程序侧 R4 违反导致，而非 MR 过强或不适用"
+    ]
+   },
+   "execution_conditions": {
+    "status": "supported",
+    "issues": [],
+    "evidence": [
+     "两次执行均 reset=true 且 initial_state=OFF，复位一致",
+     "偏移变换 delta=1 正确应用：21→22、22→23、24→25",
+     "无对齐或容差问题，输出为离散 ON/OFF 精确比较"
+    ]
+   },
+   "explanation_links": [
+    {
+     "cause": "program",
+     "steps": [
+      2
+     ],
+     "claim": "衍生轨迹第 2 步温度 23 处于滞回区间，按 R4 应保持上一步 OFF，实际输出 ON，导致与源轨迹第 2 步 OFF 不相等，直接解释本次 MR 违反"
+    }
+   ],
+   "excluded_hypotheses": [
+    {
+     "hypothesis": "MR 前提 band_only 不满足",
+     "reason": "源与衍生全部温度均在 (20,30) 内，前提成立"
+    },
+    {
+     "hypothesis": "复位条件不一致导致差异",
+     "reason": "两次执行 reset=true 且 initial_state 均为 OFF"
+    },
+    {
+     "hypothesis": "偏移变换应用错误",
+     "reason": "衍生温度恰为源温度每步加 1，变换正确"
+    },
+    {
+     "hypothesis": "MR 输出关系过强",
+     "reason": "在滞回区间内保持状态时，偏移 1 不应改变输出，逐步相等关系合理"
+    }
+   ],
+   "unresolved": [
+    {
+     "kind": "none",
+     "question": "无需进一步区分",
+     "missing_evidence": "无",
+     "next_action": "无"
+    }
+   ],
+   "scope_note": "结论仅适用于本用例给定轨迹与公开需求 S2.1；程序侧 R4 违反已在衍生第 2 步观察到，但未查看源码，不能推断其他输入或其他条款下的程序正确性。"
+  },
+  "plan": null,
+  "probes": [],
+  "llm_calls": 1,
+  "error": ""
+ },
+ {
+  "suite": "dev",
+  "case": "D01",
+  "cond": "B1",
+  "round": 1,
+  "protocol": "MR-DIAG-V2.0",
+  "case_type": "dev",
+  "raw": {
+   "violation_verification": {
+    "status": "supported",
+    "observed_mismatch_steps": [
+     2
+    ],
+    "applicability_status": "supported",
+    "valid_counterexample": "supported",
+    "evidence": [
+     "工具 verify_mr 的结构化前提与输出关系重算"
+    ]
+   },
+   "program_side": {
+    "status": "supported",
+    "issues": [
+     {
+      "clause": "R4",
+      "trace": "derived",
+      "steps": [
+       2
+      ],
+      "observed": "ON",
+      "expected": "OFF"
+     }
+    ],
+    "evidence": [
+     "工具 check_source/check_derived 的逐点结果"
+    ]
+   },
+   "mr_side": {
+    "status": "undetermined",
+    "flaw_type": "unknown",
+    "missing_precondition": "",
+    "evidence": []
+   },
+   "execution_conditions": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "verify_mr.same_reset"
+    ]
+   },
+   "explanation_links": [
+    {
+     "cause": "program",
+     "steps": [
+      2
+     ],
+     "claim": "该需求违反发生在 MR 输出不一致步骤"
+    }
+   ],
+   "excluded_hypotheses": [],
+   "unresolved": [
+    {
+     "kind": "ambiguous",
+     "question": "MR 是否语义过强或缺前提不能由固定规则检查器单独判定",
+     "missing_evidence": "需要结合需求解释 MR 的适用域",
+     "next_action": "人工或 LLM 对 MR 与需求条款作语义核验"
+    }
+   ],
+   "scope_note": "固定模板只报告机械检查事实；未观察到的违反与 MR 语义问题均不作确定结论。"
+  },
+  "plan": null,
+  "probes": [],
+  "llm_calls": 0,
+  "error": ""
+ },
+ {
+  "suite": "dev",
+  "case": "D01",
+  "cond": "B2",
+  "round": 1,
+  "protocol": "MR-DIAG-V2.0",
+  "case_type": "dev",
+  "raw": {
+   "violation_verification": {
+    "status": "supported",
+    "observed_mismatch_steps": [
+     2
+    ],
+    "applicability_status": "supported",
+    "valid_counterexample": "supported",
+    "evidence": [
+     "MR-BAND 输入变换为每步加 1；transform_rows 三步均 match=true（21→22、22→23、24→25）",
+     "same_reset=true，band_only=true：源温度 21/22/24 与衍生温度 22/23/25 全部位于 20<温度<30 的滞回区间",
+     "compared_steps=[1,2,3]，observed_mismatch_steps=[2]：第 2 步源输出 OFF、衍生输出 ON",
+     "共同复位重放（common_reset_replay）结果与初始一致，第 2 步仍为 OFF vs ON，说明差异不是复位差异造成的"
+    ]
+   },
+   "program_side": {
+    "status": "supported",
+    "issues": [
+     {
+      "clause": "R4",
+      "trace": "derived",
+      "steps": [
+       2
+      ],
+      "observed": "ON",
+      "expected": "OFF（上一步为 OFF，23 位于 20<温度<30，应保持 OFF）"
+     }
+    ],
+    "evidence": [
+     "R4+derived+第 2 步：温度 23，observed=ON，expected_options 为 OFF，status=violation",
+     "R4+source+第 1/2/3 步：温度 21/22/24，observed=OFF，均 match",
+     "R2/R3 未被触发：所有温度均不在 >=30 或 <=20 的边界上"
+    ]
+   },
+   "mr_side": {
+    "status": "supported",
+    "flaw_type": "none",
+    "missing_precondition": "",
+    "evidence": [
+     "MR 前提 same_reset 与 band_only 在原始轨迹与共同复位重放中均成立（band_only=true，全部温度位于滞回区间）",
+     "在前提成立的情况下，第 2 步输出关系 OFF≠ON 失败，说明 MR 关系本身有效，并非前提缺失或关系过强",
+     "跨阈值探针（70/75/85）中 band_only=false、applicability=refuted，该探针不构成 MR 反例，也不削弱滞回区间内 MR 的有效性"
+    ]
+   },
+   "execution_conditions": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "aligned=true，transform_ok=true，三步变换行均 match=true",
+     "same_reset=true，两次执行复位/初始状态一致（reset=true，initial_state=OFF）",
+     "共同复位重放后第 2 步差异仍保留，排除复位/初始化差异",
+     "无容差或对齐异常记录"
+    ]
+   },
+   "explanation_links": [
+    {
+     "cause": "program",
+     "steps": [
+      2
+     ],
+     "claim": "衍生轨迹第 2 步温度 23 位于滞回区间且上一步为 OFF，程序却输出 ON，违反 R4 保持规则；该错误输出正是与源轨迹 OFF 产生 MR 第 2 步不一致的直接原因"
+    }
+   ],
+   "excluded_hypotheses": [
+    {
+     "hypothesis": "复位或初始状态差异导致第 2 步不一致",
+     "reason": "same_reset=true，且共同复位重放后第 2 步仍为 OFF vs ON"
+    },
+    {
+     "hypothesis": "输入变换/对齐错误导致衍生温度不正确",
+     "reason": "transform_rows 三步均 match=true，aligned=true"
+    },
+    {
+     "hypothesis": "MR 前提缺失或关系过强（band_only 不成立）",
+     "reason": "原始轨迹与重放中 band_only=true，全部温度位于滞回区间；跨阈值探针中 band_only=false 仅说明该探针不适用，不构成对滞回区间内 MR 的反驳"
+    },
+    {
+     "hypothesis": "阈值边界（R2/R3）等号处理导致差异",
+     "reason": "所有温度均不在 30 或 20 边界上，R2/R3 未被触发"
+    }
+   ],
+   "unresolved": [
+    {
+     "kind": "none",
+     "question": "无",
+     "missing_evidence": "无",
+     "next_action": "无需进一步动作；如需定位程序内部原因，需程序源码，当前工具范围不可见"
+    }
+   ],
+   "scope_note": "结论仅适用于本用例给定轨迹与固定追加测试：MR-BAND 在滞回区间内前提成立且为有效反例，第 2 步不一致可由衍生轨迹违反 R4 解释；未发现违反不代表程序在其他温度区间或边界条件下正确。"
+  },
+  "plan": null,
+  "probes": [
+   {
+    "prediction_before_execution": "若原违反由复位差异造成，共同复位后关系应恢复；若程序/MR本身有问题，差异应按相同机制保留。",
+    "result": {
+     "action": {
+      "action": "common_reset_replay",
+      "source_temps": [
+       21,
+       22,
+       24
+      ],
+      "delta": 1,
+      "reset": true,
+      "initial_state": "OFF"
+     },
+     "source": {
+      "temps": [
+       21,
+       22,
+       24
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "OFF",
+       "OFF",
+       "OFF"
+      ]
+     },
+     "derived": {
+      "temps": [
+       22,
+       23,
+       25
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "OFF",
+       "ON",
+       "OFF"
+      ]
+     },
+     "facts": {
+      "scope": "只重算 MR 前提/关系与公开需求规则；不包含原因标签或程序源码。",
+      "verify_mr": {
+       "aligned": true,
+       "transform_ok": true,
+       "transform_rows": [
+        {
+         "step": 1,
+         "source": 21,
+         "derived": 22,
+         "expected_derived": 22,
+         "match": true
+        },
+        {
+         "step": 2,
+         "source": 22,
+         "derived": 23,
+         "expected_derived": 23,
+         "match": true
+        },
+        {
+         "step": 3,
+         "source": 24,
+         "derived": 25,
+         "expected_derived": 25,
+         "match": true
+        }
+       ],
+       "same_reset": true,
+       "preconditions": [
+        {
+         "type": "same_reset",
+         "status": true,
+         "detail": "两次执行复位/初始状态条件一致"
+        },
+        {
+         "type": "band_only",
+         "status": true,
+         "detail": "源与衍生轨迹所有温度均位于滞回区间"
+        }
+       ],
+       "compared_steps": [
+        1,
+        2,
+        3
+       ],
+       "observed_mismatch_steps": [
+        2
+       ],
+       "mismatch_facts": [
+        {
+         "step": 2,
+         "source_output": "OFF",
+         "derived_output": "ON"
+        }
+       ],
+       "applicability": "supported",
+       "valid_counterexample": "supported",
+       "relation": "两轨迹每一步控制输出相等。"
+      },
+      "check_source": {
+       "trace": "source",
+       "rows": [
+        {
+         "trace": "source",
+         "step": 1,
+         "temp": 21,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 2,
+         "temp": 22,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 3,
+         "temp": 24,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      },
+      "check_derived": {
+       "trace": "derived",
+       "rows": [
+        {
+         "trace": "derived",
+         "step": 1,
+         "temp": 22,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 23,
+         "observed": "ON",
+         "status": "violation",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 3,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 23,
+         "observed": "ON",
+         "status": "violation",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        }
+       ],
+       "undetermined_steps": []
+      }
+     }
+    }
+   },
+   {
+    "prediction_before_execution": "若 MR 只在同区域成立，跨阈值步骤应暴露关系过强；若程序有需求违反，需求检查应在相应步骤报出。",
+    "result": {
+     "action": {
+      "action": "custom_probe",
+      "source_temps": [
+       70,
+       75,
+       85
+      ],
+      "delta": 1,
+      "reset": true,
+      "initial_state": "OFF"
+     },
+     "source": {
+      "temps": [
+       70,
+       75,
+       85
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "ON",
+       "ON",
+       "ON"
+      ]
+     },
+     "derived": {
+      "temps": [
+       71,
+       76,
+       86
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "ON",
+       "ON",
+       "ON"
+      ]
+     },
+     "facts": {
+      "scope": "只重算 MR 前提/关系与公开需求规则；不包含原因标签或程序源码。",
+      "verify_mr": {
+       "aligned": true,
+       "transform_ok": true,
+       "transform_rows": [
+        {
+         "step": 1,
+         "source": 70,
+         "derived": 71,
+         "expected_derived": 71,
+         "match": true
+        },
+        {
+         "step": 2,
+         "source": 75,
+         "derived": 76,
+         "expected_derived": 76,
+         "match": true
+        },
+        {
+         "step": 3,
+         "source": 85,
+         "derived": 86,
+         "expected_derived": 86,
+         "match": true
+        }
+       ],
+       "same_reset": true,
+       "preconditions": [
+        {
+         "type": "same_reset",
+         "status": true,
+         "detail": "两次执行复位/初始状态条件一致"
+        },
+        {
+         "type": "band_only",
+         "status": false,
+         "detail": "源与衍生轨迹所有温度均位于滞回区间"
+        }
+       ],
+       "compared_steps": [
+        1,
+        2,
+        3
+       ],
+       "observed_mismatch_steps": [],
+       "mismatch_facts": [],
+       "applicability": "refuted",
+       "valid_counterexample": "refuted",
+       "relation": "两轨迹每一步控制输出相等。"
+      },
+      "check_source": {
+       "trace": "source",
+       "rows": [
+        {
+         "trace": "source",
+         "step": 1,
+         "temp": 70,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 2,
+         "temp": 75,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 3,
+         "temp": 85,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      },
+      "check_derived": {
+       "trace": "derived",
+       "rows": [
+        {
+         "trace": "derived",
+         "step": 1,
+         "temp": 71,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 76,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 3,
+         "temp": 86,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      }
+     }
+    }
+   }
+  ],
+  "llm_calls": 1,
+  "error": ""
+ },
+ {
+  "suite": "dev",
+  "case": "D01",
+  "cond": "P",
+  "round": 1,
+  "protocol": "MR-DIAG-V2.0",
+  "case_type": "dev",
+  "raw": {
+   "violation_verification": {
+    "status": "supported",
+    "observed_mismatch_steps": [
+     2
+    ],
+    "applicability_status": "supported",
+    "valid_counterexample": "supported",
+    "evidence": [
+     "原始MR：源温度[21,22,24]输出[OFF,OFF,OFF]，衍生温度[22,23,25]输出[OFF,ON,OFF]，第2步源OFF/衍生ON不一致",
+     "verify_mr：aligned=true，transform_ok=true，same_reset=true，band_only=true，compared_steps=[1,2,3]，observed_mismatch_steps=[2]",
+     "common_reset_replay 复现同一结果：源[OFF,OFF,OFF]，衍生[OFF,ON,OFF]，第2步仍不一致，排除一次性随机因素",
+     "原始MR两轨迹温度均位于20<T<30滞回区间，满足band_only前提，MR适用"
+    ]
+   },
+   "program_side": {
+    "status": "supported",
+    "issues": [
+     {
+      "clause": "R4",
+      "trace": "derived",
+      "steps": [
+       2
+      ],
+      "observed": "ON",
+      "expected": "OFF（20<23<30，上一步为OFF，应保持OFF）"
+     },
+     {
+      "clause": "R4",
+      "trace": "source",
+      "steps": [
+       2
+      ],
+      "observed": "ON",
+      "expected": "OFF（20<23<30，上一步为OFF，应保持OFF）"
+     }
+    ],
+    "evidence": [
+     "原始MR derived step2：temp=23，observed=ON，clause=R4，status=violation，expected_options=[OFF]",
+     "custom_probe source step2：temp=23，observed=ON，clause=R4，status=violation，expected_options=[OFF]",
+     "custom_probe derived step1：temp=23，observed=ON，clause=R4，status=violation，expected_options=[OFF]",
+     "custom_probe derived step8：temp=30，observed=ON，clause=R2，status=match，说明高阈值30本身正确",
+     "custom_probe source step8：temp=29，observed=OFF，clause=R4，status=match，说明29未误触发"
+    ]
+   },
+   "mr_side": {
+    "status": "refuted",
+    "flaw_type": "none",
+    "missing_precondition": "",
+    "evidence": [
+     "MR前提same_reset与band_only在原始MR中均status=true，适用性supported",
+     "transform_rows逐步match=true，偏移+1正确对齐",
+     "原始MR第2步不一致是真实输出差异，不是MR前提缺失或关系过强导致",
+     "custom_probe中band_only=false（衍生含30），该探针不构成MR有效反例，verify_mr applicability=refuted、valid_counterexample=refuted，属探针越界而非MR缺陷"
+    ]
+   },
+   "execution_conditions": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "两次执行reset=true、initial_state=OFF一致，same_reset=true",
+     "transform_rows全部match=true，无对齐或变换错误",
+     "common_reset_replay稳定复现第2步不一致，排除初始化竞争/非确定性",
+     "custom_probe的band_only=false是探针设计越界（衍生温度达30），不影响原始MR执行条件"
+    ]
+   },
+   "explanation_links": [
+    {
+     "cause": "program",
+     "steps": [
+      2
+     ],
+     "claim": "程序在温度23（滞回区间内、上一步OFF）输出ON，违反R4保持规则；原始MR第2步衍生温度恰为23，故衍生输出ON而源温度22输出OFF，直接造成第2步输出关系失败"
+    },
+    {
+     "cause": "program",
+     "steps": [
+      2
+     ],
+     "claim": "custom_probe中源轨迹温度23同样输出ON，证明该R4违反与MR偏移无关，是程序侧确定性缺陷，可解释原始MR第2步不一致"
+    }
+   ],
+   "excluded_hypotheses": [
+    {
+     "hypothesis": "阈值边界实现错误（高阈值被误设为23或更低）",
+     "reason": "custom_probe中温度24-29均输出OFF，仅23输出ON，且30正确输出ON；若是高阈值误设<=23，则24-29应保持ON，与观察矛盾，排除固定阈值边界错误"
+    },
+    {
+     "hypothesis": "温度采样/偏移实现错误（固定偏移）",
+     "reason": "custom_probe中30触发ON、29保持OFF，触发点与规格30一致；20/30边界未见整体偏移，排除固定偏移错误"
+    },
+    {
+     "hypothesis": "非确定性/环境干扰",
+     "reason": "common_reset_replay稳定复现第2步ON，输出确定，排除随机或初始化竞争"
+    },
+    {
+     "hypothesis": "MR前提缺失或关系过强",
+     "reason": "原始MR same_reset与band_only均满足，transform对齐正确，MR适用性supported，排除MR侧缺陷"
+    }
+   ],
+   "unresolved": [
+    {
+     "kind": "ambiguous",
+     "question": "温度23单点误触发ON的具体内部机制（如比较运算、状态更新或特定值处理）",
+     "missing_evidence": "不可查看程序源码，且现有探针仅覆盖22-30连续升温；缺少23附近更细粒度（如22.5、23前后状态切换）及重复单点探针",
+     "next_action": "在复位OFF后单独输入23并重复多次，再输入22、24作对照，确认是否仅23单点异常；如需定位实现细节需程序源码或更细粒度探针"
+    }
+   ],
+   "scope_note": "结论仅适用于本次MR-BAND及已执行的custom_probe/common_reset_replay事实：程序在温度23处违反R4，MR本身前提与变换有效；未覆盖其他温度区间、其他输入序列或程序整体正确性，未发现违反不等于程序正确。"
+  },
+  "plan": {
+   "hypotheses": [
+    {
+     "name": "阈值边界实现错误（高阈值被误设为23或更低）",
+     "why": "衍生轨迹在温度23时输出ON，而规格R4要求20<T<30保持OFF；若实现把高阈值误设为23（或<=23触发ON），则23会误触发ON，而源轨迹最高24却全OFF，说明可能不是简单阈值，而是边界比较/状态相关错误。",
+     "support_if": "在滞回区间内单独给23或24等温度、复位后OFF，若出现ON则支持阈值边界错误；若23仍OFF则排除。",
+     "refute_if": "在23、24等温度下复位后保持OFF，且只有特定序列才出现ON，则排除单纯阈值边界错误。"
+    },
+    {
+     "name": "状态保持逻辑错误（上一步状态被错误锁存/翻转）",
+     "why": "衍生轨迹第2步ON后第3步又回OFF，且源轨迹全OFF；可能是保持逻辑在特定温度变化或内部状态更新时错误翻转，而非阈值本身。",
+     "support_if": "构造相同温度但不同前序状态（如先到ON再回滞回区）观察是否保持错误；若输出依赖前序状态而非当前温度，支持状态逻辑错误。",
+     "refute_if": "在相同前序状态下仅改变温度点，输出仍按阈值规则变化，则排除状态保持逻辑错误。"
+    },
+    {
+     "name": "温度采样/偏移实现错误（衍生轨迹实际温度被额外偏移）",
+     "why": "MR变换为每步+1，但若实现内部对衍生轨迹又额外加偏移或采样错位，可能导致23被当作>=30或状态错乱；不过源轨迹24全OFF使单纯偏移解释较弱。",
+     "support_if": "用边界温度探针（如29、30、20、21）检查触发点是否整体偏移；若触发点与规格阈值不一致且呈固定偏移，支持采样/偏移错误。",
+     "refute_if": "边界温度触发点与规格30/20完全一致，则排除固定偏移错误。"
+    }
+   ],
+   "actions": [
+    {
+     "action": "custom_probe",
+     "source_temps": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ],
+     "delta": 1,
+     "purpose": "在滞回区间内连续扫描，观察衍生轨迹是否在特定温度点（如23）出现ON，以及是否与源轨迹同步；区分阈值边界错误与状态保持逻辑错误。",
+     "predictions": [
+      {
+       "if_hypothesis": "阈值边界实现错误（高阈值被误设为23或更低）",
+       "expected_observation": "衍生轨迹在温度23（或更低）出现ON，且后续温度升高时可能保持ON或按错误阈值翻转；源轨迹对应温度22-28应保持OFF。"
+      },
+      {
+       "if_hypothesis": "状态保持逻辑错误（上一步状态被错误锁存/翻转）",
+       "expected_observation": "衍生轨迹在连续升温且复位后OFF的序列中可能全程OFF，或仅在特定步数/状态转换时出现ON，不固定于23；源轨迹同样可能受影响。"
+      },
+      {
+       "if_hypothesis": "温度采样/偏移实现错误",
+       "expected_observation": "衍生轨迹的ON触发点整体偏移（如实际在29或更低触发），且源轨迹在对应偏移温度也出现异常；触发点与规格30不一致。"
+      }
+     ]
+    },
+    {
+     "action": "common_reset_replay",
+     "source_temps": [],
+     "delta": 1,
+     "purpose": "用相同复位条件重放原始MR，确认第2步ON是否可复现，排除一次性随机/环境因素，并观察源轨迹是否仍全OFF。",
+     "predictions": [
+      {
+       "if_hypothesis": "阈值边界实现错误或状态保持逻辑错误（确定性缺陷）",
+       "expected_observation": "重放后衍生轨迹第2步仍为ON，源轨迹仍全OFF，MR反例稳定复现。"
+      },
+      {
+       "if_hypothesis": "非确定性/环境干扰（如初始化竞争）",
+       "expected_observation": "重放后衍生轨迹第2步可能变为OFF或输出不稳定，MR反例不能稳定复现。"
+      }
+     ]
+    }
+   ]
+  },
+  "probes": [
+   {
+    "prediction_before_execution": [
+     {
+      "if_hypothesis": "阈值边界实现错误（高阈值被误设为23或更低）",
+      "expected_observation": "衍生轨迹在温度23（或更低）出现ON，且后续温度升高时可能保持ON或按错误阈值翻转；源轨迹对应温度22-28应保持OFF。"
+     },
+     {
+      "if_hypothesis": "状态保持逻辑错误（上一步状态被错误锁存/翻转）",
+      "expected_observation": "衍生轨迹在连续升温且复位后OFF的序列中可能全程OFF，或仅在特定步数/状态转换时出现ON，不固定于23；源轨迹同样可能受影响。"
+     },
+     {
+      "if_hypothesis": "温度采样/偏移实现错误",
+      "expected_observation": "衍生轨迹的ON触发点整体偏移（如实际在29或更低触发），且源轨迹在对应偏移温度也出现异常；触发点与规格30不一致。"
+     }
+    ],
+    "purpose": "在滞回区间内连续扫描，观察衍生轨迹是否在特定温度点（如23）出现ON，以及是否与源轨迹同步；区分阈值边界错误与状态保持逻辑错误。",
+    "result": {
+     "action": {
+      "action": "custom_probe",
+      "source_temps": [
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29
+      ],
+      "delta": 1,
+      "reset": true,
+      "initial_state": "OFF"
+     },
+     "source": {
+      "temps": [
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "OFF",
+       "ON",
+       "OFF",
+       "OFF",
+       "OFF",
+       "OFF",
+       "OFF",
+       "OFF"
+      ]
+     },
+     "derived": {
+      "temps": [
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "ON",
+       "OFF",
+       "OFF",
+       "OFF",
+       "OFF",
+       "OFF",
+       "OFF",
+       "ON"
+      ]
+     },
+     "facts": {
+      "scope": "只重算 MR 前提/关系与公开需求规则；不包含原因标签或程序源码。",
+      "verify_mr": {
+       "aligned": true,
+       "transform_ok": true,
+       "transform_rows": [
+        {
+         "step": 1,
+         "source": 22,
+         "derived": 23,
+         "expected_derived": 23,
+         "match": true
+        },
+        {
+         "step": 2,
+         "source": 23,
+         "derived": 24,
+         "expected_derived": 24,
+         "match": true
+        },
+        {
+         "step": 3,
+         "source": 24,
+         "derived": 25,
+         "expected_derived": 25,
+         "match": true
+        },
+        {
+         "step": 4,
+         "source": 25,
+         "derived": 26,
+         "expected_derived": 26,
+         "match": true
+        },
+        {
+         "step": 5,
+         "source": 26,
+         "derived": 27,
+         "expected_derived": 27,
+         "match": true
+        },
+        {
+         "step": 6,
+         "source": 27,
+         "derived": 28,
+         "expected_derived": 28,
+         "match": true
+        },
+        {
+         "step": 7,
+         "source": 28,
+         "derived": 29,
+         "expected_derived": 29,
+         "match": true
+        },
+        {
+         "step": 8,
+         "source": 29,
+         "derived": 30,
+         "expected_derived": 30,
+         "match": true
+        }
+       ],
+       "same_reset": true,
+       "preconditions": [
+        {
+         "type": "same_reset",
+         "status": true,
+         "detail": "两次执行复位/初始状态条件一致"
+        },
+        {
+         "type": "band_only",
+         "status": false,
+         "detail": "源与衍生轨迹所有温度均位于滞回区间"
+        }
+       ],
+       "compared_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "observed_mismatch_steps": [
+        1,
+        2,
+        8
+       ],
+       "mismatch_facts": [
+        {
+         "step": 1,
+         "source_output": "OFF",
+         "derived_output": "ON"
+        },
+        {
+         "step": 2,
+         "source_output": "ON",
+         "derived_output": "OFF"
+        },
+        {
+         "step": 8,
+         "source_output": "OFF",
+         "derived_output": "ON"
+        }
+       ],
+       "applicability": "refuted",
+       "valid_counterexample": "refuted",
+       "relation": "两轨迹每一步控制输出相等。"
+      },
+      "check_source": {
+       "trace": "source",
+       "rows": [
+        {
+         "trace": "source",
+         "step": 1,
+         "temp": 22,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 2,
+         "temp": 23,
+         "observed": "ON",
+         "status": "violation",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 3,
+         "temp": 24,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 4,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 5,
+         "temp": 26,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 6,
+         "temp": 27,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 7,
+         "temp": 28,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 8,
+         "temp": 29,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [
+        {
+         "trace": "source",
+         "step": 2,
+         "temp": 23,
+         "observed": "ON",
+         "status": "violation",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        }
+       ],
+       "undetermined_steps": []
+      },
+      "check_derived": {
+       "trace": "derived",
+       "rows": [
+        {
+         "trace": "derived",
+         "step": 1,
+         "temp": 23,
+         "observed": "ON",
+         "status": "violation",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 24,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 3,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 4,
+         "temp": 26,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 5,
+         "temp": 27,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 6,
+         "temp": 28,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 7,
+         "temp": 29,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 8,
+         "temp": 30,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [
+        {
+         "trace": "derived",
+         "step": 1,
+         "temp": 23,
+         "observed": "ON",
+         "status": "violation",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        }
+       ],
+       "undetermined_steps": []
+      }
+     }
+    }
+   },
+   {
+    "prediction_before_execution": [
+     {
+      "if_hypothesis": "阈值边界实现错误或状态保持逻辑错误（确定性缺陷）",
+      "expected_observation": "重放后衍生轨迹第2步仍为ON，源轨迹仍全OFF，MR反例稳定复现。"
+     },
+     {
+      "if_hypothesis": "非确定性/环境干扰（如初始化竞争）",
+      "expected_observation": "重放后衍生轨迹第2步可能变为OFF或输出不稳定，MR反例不能稳定复现。"
+     }
+    ],
+    "purpose": "用相同复位条件重放原始MR，确认第2步ON是否可复现，排除一次性随机/环境因素，并观察源轨迹是否仍全OFF。",
+    "result": {
+     "action": {
+      "action": "common_reset_replay",
+      "source_temps": [
+       21,
+       22,
+       24
+      ],
+      "delta": 1,
+      "reset": true,
+      "initial_state": "OFF"
+     },
+     "source": {
+      "temps": [
+       21,
+       22,
+       24
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "OFF",
+       "OFF",
+       "OFF"
+      ]
+     },
+     "derived": {
+      "temps": [
+       22,
+       23,
+       25
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "OFF",
+       "ON",
+       "OFF"
+      ]
+     },
+     "facts": {
+      "scope": "只重算 MR 前提/关系与公开需求规则；不包含原因标签或程序源码。",
+      "verify_mr": {
+       "aligned": true,
+       "transform_ok": true,
+       "transform_rows": [
+        {
+         "step": 1,
+         "source": 21,
+         "derived": 22,
+         "expected_derived": 22,
+         "match": true
+        },
+        {
+         "step": 2,
+         "source": 22,
+         "derived": 23,
+         "expected_derived": 23,
+         "match": true
+        },
+        {
+         "step": 3,
+         "source": 24,
+         "derived": 25,
+         "expected_derived": 25,
+         "match": true
+        }
+       ],
+       "same_reset": true,
+       "preconditions": [
+        {
+         "type": "same_reset",
+         "status": true,
+         "detail": "两次执行复位/初始状态条件一致"
+        },
+        {
+         "type": "band_only",
+         "status": true,
+         "detail": "源与衍生轨迹所有温度均位于滞回区间"
+        }
+       ],
+       "compared_steps": [
+        1,
+        2,
+        3
+       ],
+       "observed_mismatch_steps": [
+        2
+       ],
+       "mismatch_facts": [
+        {
+         "step": 2,
+         "source_output": "OFF",
+         "derived_output": "ON"
+        }
+       ],
+       "applicability": "supported",
+       "valid_counterexample": "supported",
+       "relation": "两轨迹每一步控制输出相等。"
+      },
+      "check_source": {
+       "trace": "source",
+       "rows": [
+        {
+         "trace": "source",
+         "step": 1,
+         "temp": 21,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 2,
+         "temp": 22,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 3,
+         "temp": 24,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      },
+      "check_derived": {
+       "trace": "derived",
+       "rows": [
+        {
+         "trace": "derived",
+         "step": 1,
+         "temp": 22,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 23,
+         "observed": "ON",
+         "status": "violation",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 3,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 23,
+         "observed": "ON",
+         "status": "violation",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        }
+       ],
+       "undetermined_steps": []
+      }
+     }
+    }
+   }
+  ],
+  "llm_calls": 2,
+  "error": ""
+ },
+ {
+  "suite": "dev",
+  "case": "D02",
+  "cond": "B0",
+  "round": 1,
+  "protocol": "MR-DIAG-V2.0",
+  "case_type": "dev",
+  "raw": {
+   "violation_verification": {
+    "status": "supported",
+    "observed_mismatch_steps": [
+     1
+    ],
+    "applicability_status": "supported",
+    "valid_counterexample": "supported",
+    "evidence": [
+     "源轨迹步1：温度25，初始OFF，按R4保持上一步OFF，输出OFF；派生轨迹步1：温度30，按R2（>=30含等号）输出ON。",
+     "步1输出 OFF != ON，MR的相等关系在步1失败。",
+     "步2：源35->ON（R2），派生40->ON（R2），相等，未失败。",
+     "MR前提仅要求两次复位一致；源与派生均 reset=true、initial_state=OFF，前提满足，变换为每步+5，适用性成立。"
+    ]
+   },
+   "program_side": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "源步1温度25处于20<T<30，R4要求保持上一步OFF，实际OFF，符合。",
+     "源步2温度35>=30，R2要求ON，实际ON，符合。",
+     "派生步1温度30>=30，R2要求ON，实际ON，符合。",
+     "派生步2温度40>=30，R2要求ON，实际ON，符合。",
+     "R1复位后OFF、R5输出域ON/OFF均满足；未观察到程序侧条款违反。"
+    ]
+   },
+   "mr_side": {
+    "status": "supported",
+    "flaw_type": "missing_precondition",
+    "missing_precondition": "需保证变换后温度不跨越阈值区间边界，即源温度与源温度+5须落在同一输出决定区间（同为<=20、同为20<T<30、或同为>=30），或至少保证被比较步骤的输出决定规则相同；本例源25在保持区、派生30在高阈值区，跨越了30边界。",
+    "evidence": [
+     "R2在30处含等号，R4在20<T<30保持；偏移+5使源25（保持区）映射到30（高阈值区），两轨迹步1由不同规则决定输出，相等关系不成立。",
+     "MR仅声明same_reset前提，未约束阈值跨越，故对满足R2-R4的合法实现该MR关系不普遍成立，属过强关系/缺前提。"
+    ]
+   },
+   "execution_conditions": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "两次执行均reset=true、initial_state=OFF，复位条件一致，符合MR前提。",
+     "偏移变换按每步+5正确应用：25->30、35->40。",
+     "无日志与容差相关执行异常；输出为离散ON/OFF，不涉及数值容差。"
+    ]
+   },
+   "explanation_links": [
+    {
+     "cause": "mr",
+     "steps": [
+      1
+     ],
+     "claim": "MR缺少“变换后不跨越阈值区间”的前提，导致源步1（25，R4保持OFF）与派生步1（30，R2强制ON）由不同规则决定输出，相等关系在步1失败；这是本次违反的直接原因。"
+    }
+   ],
+   "excluded_hypotheses": [
+    {
+     "hypothesis": "程序实现违反R2/R3/R4导致输出错误",
+     "reason": "源与派生各步输出均与R2/R4逐条核对一致，无程序侧违反证据。"
+    },
+    {
+     "hypothesis": "复位或初始状态不一致导致比较失败",
+     "reason": "两轨迹reset=true且initial_state=OFF，复位前提满足。"
+    },
+    {
+     "hypothesis": "偏移变换执行错误",
+     "reason": "25+5=30、35+5=40，变换按声明正确应用。"
+    }
+   ],
+   "unresolved": [
+    {
+     "kind": "none",
+     "question": "无尚需区分的竞争解释",
+     "missing_evidence": "无",
+     "next_action": "若需强化结论，可补充一个不跨阈值的源序列（如20、25）验证MR在满足前提时成立，但当前材料已足以判定。"
+    }
+   ],
+   "scope_note": "结论仅针对本用例给定轨迹与需求S2.1：MR-SHIFT因缺阈值不跨越前提而在步1产生有效反例；未发现程序侧违反不等于证明程序在所有输入上正确。"
+  },
+  "plan": null,
+  "probes": [],
+  "llm_calls": 1,
+  "error": ""
+ },
+ {
+  "suite": "dev",
+  "case": "D02",
+  "cond": "B1",
+  "round": 1,
+  "protocol": "MR-DIAG-V2.0",
+  "case_type": "dev",
+  "raw": {
+   "violation_verification": {
+    "status": "supported",
+    "observed_mismatch_steps": [
+     1
+    ],
+    "applicability_status": "supported",
+    "valid_counterexample": "supported",
+    "evidence": [
+     "工具 verify_mr 的结构化前提与输出关系重算"
+    ]
+   },
+   "program_side": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "工具 check_source/check_derived 的逐点结果"
+    ]
+   },
+   "mr_side": {
+    "status": "undetermined",
+    "flaw_type": "unknown",
+    "missing_precondition": "",
+    "evidence": []
+   },
+   "execution_conditions": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "verify_mr.same_reset"
+    ]
+   },
+   "explanation_links": [],
+   "excluded_hypotheses": [],
+   "unresolved": [
+    {
+     "kind": "ambiguous",
+     "question": "MR 是否语义过强或缺前提不能由固定规则检查器单独判定",
+     "missing_evidence": "需要结合需求解释 MR 的适用域",
+     "next_action": "人工或 LLM 对 MR 与需求条款作语义核验"
+    }
+   ],
+   "scope_note": "固定模板只报告机械检查事实；未观察到的违反与 MR 语义问题均不作确定结论。"
+  },
+  "plan": null,
+  "probes": [],
+  "llm_calls": 0,
+  "error": ""
+ },
+ {
+  "suite": "dev",
+  "case": "D02",
+  "cond": "B2",
+  "round": 1,
+  "protocol": "MR-DIAG-V2.0",
+  "case_type": "dev",
+  "raw": {
+   "violation_verification": {
+    "status": "supported",
+    "observed_mismatch_steps": [
+     1
+    ],
+    "applicability_status": "supported",
+    "valid_counterexample": "supported",
+    "evidence": [
+     "MR-SHIFT 变换为每步加 5：步1 25→30，步2 35→40，transform_rows 全部 match=true",
+     "same_reset=true，两次执行复位/初始状态均为 OFF，前提满足",
+     "compared_steps=[1,2]，observed_mismatch_steps=[1]：步1 source_output=OFF，derived_output=ON",
+     "步2 两轨迹均为 ON，关系成立；仅步1 违反输出相等关系"
+    ]
+   },
+   "program_side": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "source 轨迹：步1 温度25，R4 滞回保持，初始 OFF，期望 OFF，observed=OFF，match",
+     "source 轨迹：步2 温度35，R2 高温阈值，期望 ON，observed=ON，match",
+     "derived 轨迹：步1 温度30，R2 含等号，期望 ON，observed=ON，match",
+     "derived 轨迹：步2 温度40，R2 期望 ON，observed=ON，match",
+     "check_source 与 check_derived 的 definite_violations 均为空，undetermined_steps 均为空",
+     "R5 输出域：所有观测输出均为 ON/OFF，无违反"
+    ]
+   },
+   "mr_side": {
+    "status": "supported",
+    "flaw_type": "missing_precondition",
+    "missing_precondition": "MR-SHIFT 的偏移变换会跨越阈值边界（25→30 恰好落在 R2 的 >=30 边界上），因此仅在“源温度与派生温度处于同一控制区域（同为 20<温度<30 的保持区，或同为 >=30 的 ON 区，或同为 <=20 的 OFF 区）”时，输出相等关系才成立；MR 未声明该区域保持前提。",
+    "evidence": [
+     "需求 R2：温度>=30 输出 ON（含等号）；R3：温度<=20 输出 OFF；R4：20<温度<30 保持上一步状态",
+     "步1 源温度 25 落在 R4 保持区（初始 OFF→OFF），派生温度 30 落在 R2 边界（→ON），偏移变换把保持区样本推入 ON 区，输出必然不同",
+     "步2 源 35、派生 40 同处 R2 的 ON 区，关系成立，说明失败只在跨区域步骤出现",
+     "固定追加测试 custom_probe（70/75/85 与 75/80/90）全部处于 ON 区，observed_mismatch_steps=[]，valid_counterexample=refuted，支持“同区域才成立”的判断",
+     "common_reset_replay 在共同复位下仍复现步1 差异，排除复位差异解释"
+    ]
+   },
+   "execution_conditions": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "verify_mr.aligned=true，transform_ok=true，transform_rows 逐步 match=true",
+     "same_reset=true，preconditions 中 same_reset 状态为 true，detail 为两次执行复位/初始状态条件一致",
+     "common_reset_replay 重放后输出与原始一致（source OFF/ON，derived ON/ON），差异非复位或初始化造成",
+     "无容差、对齐或变换执行异常记录"
+    ]
+   },
+   "explanation_links": [
+    {
+     "cause": "mr",
+     "steps": [
+      1
+     ],
+     "claim": "MR-SHIFT 缺少“偏移后仍处于同一控制区域”的前提；步1 源温度 25 处于 R4 保持区输出 OFF，派生温度 30 处于 R2 边界输出 ON，偏移跨越阈值边界导致输出相等关系在步1 失败。同区域探针（70/75/85）无失配，进一步印证失败源于跨区域而非程序错误。"
+    }
+   ],
+   "excluded_hypotheses": [
+    {
+     "hypothesis": "复位或初始状态不一致导致步1 输出差异",
+     "reason": "same_reset=true，且 common_reset_replay 在共同复位下仍复现步1 OFF vs ON 的差异"
+    },
+    {
+     "hypothesis": "程序实现违反 R2/R3/R4/R5 导致输出错误",
+     "reason": "source 与 derived 两条轨迹的每一步均与公开需求规则 match，definite_violations 为空；步1 的 OFF 与 ON 分别是 R4 与 R2 的正确结果"
+    },
+    {
+     "hypothesis": "输入变换或对齐执行错误",
+     "reason": "transform_rows 逐步 match=true，aligned=true，transform_ok=true"
+    }
+   ],
+   "unresolved": [
+    {
+     "kind": "none",
+     "question": "无尚不能判断的关键竞争解释",
+     "missing_evidence": "无",
+     "next_action": "无需追加动作；如需进一步确认，可在 20<温度<30 保持区与 <=20 的 OFF 区各取跨边界样本验证同一缺失前提机制"
+    }
+   ],
+   "scope_note": "结论仅适用于本用例的 MR-SHIFT（偏移 +5）与所给公开需求 S2.1 及已执行轨迹/探针；程序侧未发现违反不等于程序在所有输入下正确，仅表示本用例观测轨迹与需求一致。"
+  },
+  "plan": null,
+  "probes": [
+   {
+    "prediction_before_execution": "若原违反由复位差异造成，共同复位后关系应恢复；若程序/MR本身有问题，差异应按相同机制保留。",
+    "result": {
+     "action": {
+      "action": "common_reset_replay",
+      "source_temps": [
+       25,
+       35
+      ],
+      "delta": 5,
+      "reset": true,
+      "initial_state": "OFF"
+     },
+     "source": {
+      "temps": [
+       25,
+       35
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "OFF",
+       "ON"
+      ]
+     },
+     "derived": {
+      "temps": [
+       30,
+       40
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "ON",
+       "ON"
+      ]
+     },
+     "facts": {
+      "scope": "只重算 MR 前提/关系与公开需求规则；不包含原因标签或程序源码。",
+      "verify_mr": {
+       "aligned": true,
+       "transform_ok": true,
+       "transform_rows": [
+        {
+         "step": 1,
+         "source": 25,
+         "derived": 30,
+         "expected_derived": 30,
+         "match": true
+        },
+        {
+         "step": 2,
+         "source": 35,
+         "derived": 40,
+         "expected_derived": 40,
+         "match": true
+        }
+       ],
+       "same_reset": true,
+       "preconditions": [
+        {
+         "type": "same_reset",
+         "status": true,
+         "detail": "两次执行复位/初始状态条件一致"
+        }
+       ],
+       "compared_steps": [
+        1,
+        2
+       ],
+       "observed_mismatch_steps": [
+        1
+       ],
+       "mismatch_facts": [
+        {
+         "step": 1,
+         "source_output": "OFF",
+         "derived_output": "ON"
+        }
+       ],
+       "applicability": "supported",
+       "valid_counterexample": "supported",
+       "relation": "被比较步骤的控制输出相等。"
+      },
+      "check_source": {
+       "trace": "source",
+       "rows": [
+        {
+         "trace": "source",
+         "step": 1,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 2,
+         "temp": 35,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      },
+      "check_derived": {
+       "trace": "derived",
+       "rows": [
+        {
+         "trace": "derived",
+         "step": 1,
+         "temp": 30,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 40,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      }
+     }
+    }
+   },
+   {
+    "prediction_before_execution": "若 MR 只在同区域成立，跨阈值步骤应暴露关系过强；若程序有需求违反，需求检查应在相应步骤报出。",
+    "result": {
+     "action": {
+      "action": "custom_probe",
+      "source_temps": [
+       70,
+       75,
+       85
+      ],
+      "delta": 5,
+      "reset": true,
+      "initial_state": "OFF"
+     },
+     "source": {
+      "temps": [
+       70,
+       75,
+       85
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "ON",
+       "ON",
+       "ON"
+      ]
+     },
+     "derived": {
+      "temps": [
+       75,
+       80,
+       90
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "ON",
+       "ON",
+       "ON"
+      ]
+     },
+     "facts": {
+      "scope": "只重算 MR 前提/关系与公开需求规则；不包含原因标签或程序源码。",
+      "verify_mr": {
+       "aligned": true,
+       "transform_ok": true,
+       "transform_rows": [
+        {
+         "step": 1,
+         "source": 70,
+         "derived": 75,
+         "expected_derived": 75,
+         "match": true
+        },
+        {
+         "step": 2,
+         "source": 75,
+         "derived": 80,
+         "expected_derived": 80,
+         "match": true
+        },
+        {
+         "step": 3,
+         "source": 85,
+         "derived": 90,
+         "expected_derived": 90,
+         "match": true
+        }
+       ],
+       "same_reset": true,
+       "preconditions": [
+        {
+         "type": "same_reset",
+         "status": true,
+         "detail": "两次执行复位/初始状态条件一致"
+        }
+       ],
+       "compared_steps": [
+        1,
+        2,
+        3
+       ],
+       "observed_mismatch_steps": [],
+       "mismatch_facts": [],
+       "applicability": "supported",
+       "valid_counterexample": "refuted",
+       "relation": "被比较步骤的控制输出相等。"
+      },
+      "check_source": {
+       "trace": "source",
+       "rows": [
+        {
+         "trace": "source",
+         "step": 1,
+         "temp": 70,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 2,
+         "temp": 75,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 3,
+         "temp": 85,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      },
+      "check_derived": {
+       "trace": "derived",
+       "rows": [
+        {
+         "trace": "derived",
+         "step": 1,
+         "temp": 75,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 80,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 3,
+         "temp": 90,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      }
+     }
+    }
+   }
+  ],
+  "llm_calls": 1,
+  "error": ""
+ },
+ {
+  "suite": "dev",
+  "case": "D02",
+  "cond": "P",
+  "round": 1,
+  "protocol": "MR-DIAG-V2.0",
+  "case_type": "dev",
+  "raw": {
+   "violation_verification": {
+    "status": "supported",
+    "observed_mismatch_steps": [
+     1
+    ],
+    "applicability_status": "supported",
+    "valid_counterexample": "supported",
+    "evidence": [
+     "common_reset_replay：源温度[25,35]输出[OFF,ON]，派生温度[30,40]输出[ON,ON]，第1步源OFF vs 派生ON失配",
+     "verify_mr.transform_ok=true，same_reset=true，applicability=supported，valid_counterexample=supported",
+     "check_source 第1步25°C按R4保持OFF为match；check_derived 第1步30°C按R2应为ON且observed=ON为match",
+     "两条轨迹均无definite_violations、无undetermined_steps"
+    ]
+   },
+   "program_side": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "source轨迹：步1 25°C observed=OFF 符合R4（初始OFF保持），步2 35°C observed=ON 符合R2",
+     "derived轨迹：步1 30°C observed=ON 符合R2含等号，步2 40°C observed=ON 符合R2",
+     "custom_probe（delta=0，reset=true，initial=OFF）：25,25,20,20,30,30 输出 OFF,OFF,OFF,OFF,ON,ON，全部match；30°C上一步OFF时输出ON，20°C上一步OFF时输出OFF，25°C保持OFF",
+     "未观察到任何R2/R3/R4/R5违反"
+    ]
+   },
+   "mr_side": {
+    "status": "supported",
+    "flaw_type": "not_applicable",
+    "missing_precondition": "MR-SHIFT 的 equal 关系在源温度25°C（R4保持区间）映射到派生30°C（R2高阈值触发）时并不成立；缺少“变换前后温度须落在同一规则区间/不跨越阈值边界”的前提，或应改用条件化关系",
+    "evidence": [
+     "R4：20<T<30 保持上一步状态；R2：T>=30 必须ON。源步1 T=25 属R4，派生步1 T=30 属R2，规则不同",
+     "源步1初始OFF故R4期望OFF；派生步1 R2期望ON；两者按需求本应不同，equal关系在此步不成立",
+     "custom_probe 证明单点规则实现正确（30°C→ON，20°C→OFF，25°C保持），失配不能归因于程序",
+     "common_reset_replay 稳定复现第1步失配，排除随机/状态残留"
+    ]
+   },
+   "execution_conditions": {
+    "status": "refuted",
+    "issues": [],
+    "evidence": [
+     "common_reset_replay：same_reset=true，复位/初始状态一致，失配稳定复现",
+     "custom_probe 的 verify_mr.transform_ok=false 仅因该探针 delta=0 未施加+5变换，属探针设计而非执行条件缺陷；其单点规则核对有效",
+     "原始MR重放 transform_rows 全部match=true，对齐与变换正确"
+    ]
+   },
+   "explanation_links": [
+    {
+     "cause": "mr",
+     "steps": [
+      1
+     ],
+     "claim": "MR-SHIFT 要求源25°C与派生30°C输出相等，但25°C受R4保持（初始OFF→OFF）、30°C受R2强制ON，规则区间不同导致第1步必然可能不等；程序两侧均符合需求，故失配由MR跨阈值不适用造成"
+    }
+   ],
+   "excluded_hypotheses": [
+    {
+     "hypothesis": "阈值边界实现错误（高阈值用严格大于）",
+     "reason": "custom_probe 中30°C且上一步OFF时输出ON，符合R2含等号；20°C输出OFF符合R3；边界实现正确"
+    },
+    {
+     "hypothesis": "滞回保持逻辑实现错误",
+     "reason": "custom_probe 中25°C上一步OFF时输出OFF，保持正确；源轨迹25°C输出OFF亦match R4"
+    },
+    {
+     "hypothesis": "执行条件/复位或状态残留导致失配",
+     "reason": "common_reset_replay same_reset=true 且失配稳定复现，非随机或残留"
+    },
+    {
+     "hypothesis": "变换对齐错误",
+     "reason": "原始MR重放 transform_rows 全部match=true，aligned=true"
+    }
+   ],
+   "unresolved": [
+    {
+     "kind": "none",
+     "question": "无",
+     "missing_evidence": "无",
+     "next_action": "无需进一步动作；若需强化结论，可补充源20°C→派生25°C等非跨阈值步骤验证equal在同类区间成立"
+    }
+   ],
+   "scope_note": "结论仅适用于本用例公开需求S2.1与已执行探针/重放；程序侧未发现违反不等于证明程序在所有输入下正确，仅表明本次MR第1步失配不能归因于程序实现。"
+  },
+  "plan": {
+   "hypotheses": [
+    {
+     "name": "阈值边界实现错误（高阈值使用严格大于而非包含等号）",
+     "why": "源轨迹第1步25°C输出OFF符合R4保持；派生轨迹第1步30°C输出ON。若程序将R2的>=30误实现为>30，则30°C应保持OFF而非ON，但派生轨迹显示ON，因此该解释与派生轨迹矛盾，需进一步确认边界行为。",
+     "support_if": "在30°C且上一步为OFF时输出OFF，或在20°C且上一步为ON时输出ON，表明边界等号未被正确实现。",
+     "refute_if": "在30°C且上一步为OFF时输出ON，且在20°C且上一步为ON时输出OFF，表明边界等号实现正确。"
+    },
+    {
+     "name": "滞回保持逻辑实现错误（在20<T<30区间未保持上一步状态）",
+     "why": "源轨迹第1步25°C输出OFF与初始OFF一致，无法区分是正确保持还是默认输出OFF；派生轨迹第1步30°C直接触发R2，也未检验保持区间。MR失配发生在第1步，可能源于源轨迹在25°C时错误地未保持（但初始恰好为OFF）或派生轨迹在30°C时错误地未触发R2。",
+     "support_if": "在25°C且上一步为ON时输出OFF（未保持），或在25°C且上一步为OFF时输出ON（未保持），表明保持逻辑错误。",
+     "refute_if": "在25°C且上一步为ON时输出ON，且在25°C且上一步为OFF时输出OFF，表明保持逻辑正确。"
+    },
+    {
+     "name": "MR位移变换不适用于跨阈值边界（offset变换改变了规则触发条件）",
+     "why": "MR要求源温度+5后输出相等，但源25°C处于保持区间（R4），派生30°C触发高阈值（R2），两者本应因规则不同而可能产生不同输出。MR的equal关系在跨阈值时可能不成立，需检验这是否是MR设计缺陷而非实现缺陷。",
+     "support_if": "在非跨阈值步骤（如源20°C→派生25°C，或源30°C→派生35°C）输出相等，仅在跨阈值步骤失配，表明MR关系本身在边界处不适用。",
+     "refute_if": "在非跨阈值步骤也出现失配，或在跨阈值步骤按规则预期输出相等但实际不等，表明是实现缺陷而非MR设计问题。"
+    }
+   ],
+   "actions": [
+    {
+     "action": "custom_probe",
+     "source_temps": [
+      25,
+      25,
+      20,
+      20,
+      30,
+      30
+     ],
+     "delta": 0,
+     "purpose": "在25°C（保持区间）分别以OFF和ON为上一步状态探测保持逻辑；在20°C和30°C边界探测等号包含性。可区分“保持逻辑错误”与“阈值边界错误”两种解释。",
+     "predictions": [
+      {
+       "if_hypothesis": "阈值边界实现错误（高阈值使用严格大于）",
+       "expected_observation": "30°C且上一步OFF时输出OFF（而非ON）；20°C且上一步ON时输出ON（而非OFF）；25°C保持行为正常。"
+      },
+      {
+       "if_hypothesis": "滞回保持逻辑实现错误",
+       "expected_observation": "25°C且上一步ON时输出OFF（未保持）；25°C且上一步OFF时输出ON（未保持）；30°C和20°C边界行为符合R2/R3。"
+      },
+      {
+       "if_hypothesis": "MR位移变换不适用于跨阈值边界",
+       "expected_observation": "25°C保持行为正常，30°C和20°C边界行为符合R2/R3，即所有单点规则均正确，失配仅由MR跨阈值设计导致。"
+      }
+     ]
+    },
+    {
+     "action": "common_reset_replay",
+     "source_temps": [],
+     "delta": 5,
+     "purpose": "在相同复位条件下重放源轨迹与派生轨迹，确认失配可复现且非随机/状态残留所致，同时观察复位后首步行为是否稳定。",
+     "predictions": [
+      {
+       "if_hypothesis": "阈值边界实现错误或保持逻辑错误（确定性实现缺陷）",
+       "expected_observation": "重放结果与首次完全一致：源第1步OFF、派生第1步ON，失配稳定复现。"
+      },
+      {
+       "if_hypothesis": "MR位移变换不适用于跨阈值边界（设计问题）",
+       "expected_observation": "重放结果同样稳定复现失配，但结合custom_probe若单点规则均正确，则确认失配源于MR跨阈值设计而非实现缺陷。"
+      }
+     ]
+    }
+   ]
+  },
+  "probes": [
+   {
+    "prediction_before_execution": [
+     {
+      "if_hypothesis": "阈值边界实现错误（高阈值使用严格大于）",
+      "expected_observation": "30°C且上一步OFF时输出OFF（而非ON）；20°C且上一步ON时输出ON（而非OFF）；25°C保持行为正常。"
+     },
+     {
+      "if_hypothesis": "滞回保持逻辑实现错误",
+      "expected_observation": "25°C且上一步ON时输出OFF（未保持）；25°C且上一步OFF时输出ON（未保持）；30°C和20°C边界行为符合R2/R3。"
+     },
+     {
+      "if_hypothesis": "MR位移变换不适用于跨阈值边界",
+      "expected_observation": "25°C保持行为正常，30°C和20°C边界行为符合R2/R3，即所有单点规则均正确，失配仅由MR跨阈值设计导致。"
+     }
+    ],
+    "purpose": "在25°C（保持区间）分别以OFF和ON为上一步状态探测保持逻辑；在20°C和30°C边界探测等号包含性。可区分“保持逻辑错误”与“阈值边界错误”两种解释。",
+    "result": {
+     "action": {
+      "action": "custom_probe",
+      "source_temps": [
+       25,
+       25,
+       20,
+       20,
+       30,
+       30
+      ],
+      "delta": 0,
+      "reset": true,
+      "initial_state": "OFF"
+     },
+     "source": {
+      "temps": [
+       25,
+       25,
+       20,
+       20,
+       30,
+       30
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "OFF",
+       "OFF",
+       "OFF",
+       "OFF",
+       "ON",
+       "ON"
+      ]
+     },
+     "derived": {
+      "temps": [
+       25,
+       25,
+       20,
+       20,
+       30,
+       30
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "OFF",
+       "OFF",
+       "OFF",
+       "OFF",
+       "ON",
+       "ON"
+      ]
+     },
+     "facts": {
+      "scope": "只重算 MR 前提/关系与公开需求规则；不包含原因标签或程序源码。",
+      "verify_mr": {
+       "aligned": true,
+       "transform_ok": false,
+       "transform_rows": [
+        {
+         "step": 1,
+         "source": 25,
+         "derived": 25,
+         "expected_derived": 30,
+         "match": false
+        },
+        {
+         "step": 2,
+         "source": 25,
+         "derived": 25,
+         "expected_derived": 30,
+         "match": false
+        },
+        {
+         "step": 3,
+         "source": 20,
+         "derived": 20,
+         "expected_derived": 25,
+         "match": false
+        },
+        {
+         "step": 4,
+         "source": 20,
+         "derived": 20,
+         "expected_derived": 25,
+         "match": false
+        },
+        {
+         "step": 5,
+         "source": 30,
+         "derived": 30,
+         "expected_derived": 35,
+         "match": false
+        },
+        {
+         "step": 6,
+         "source": 30,
+         "derived": 30,
+         "expected_derived": 35,
+         "match": false
+        }
+       ],
+       "same_reset": true,
+       "preconditions": [
+        {
+         "type": "same_reset",
+         "status": true,
+         "detail": "两次执行复位/初始状态条件一致"
+        }
+       ],
+       "compared_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "observed_mismatch_steps": [],
+       "mismatch_facts": [],
+       "applicability": "refuted",
+       "valid_counterexample": "refuted",
+       "relation": "被比较步骤的控制输出相等。"
+      },
+      "check_source": {
+       "trace": "source",
+       "rows": [
+        {
+         "trace": "source",
+         "step": 1,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 2,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 3,
+         "temp": 20,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R3",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 4,
+         "temp": 20,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R3",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 5,
+         "temp": 30,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 6,
+         "temp": 30,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      },
+      "check_derived": {
+       "trace": "derived",
+       "rows": [
+        {
+         "trace": "derived",
+         "step": 1,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 3,
+         "temp": 20,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R3",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 4,
+         "temp": 20,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R3",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 5,
+         "temp": 30,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 6,
+         "temp": 30,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      }
+     }
+    }
+   },
+   {
+    "prediction_before_execution": [
+     {
+      "if_hypothesis": "阈值边界实现错误或保持逻辑错误（确定性实现缺陷）",
+      "expected_observation": "重放结果与首次完全一致：源第1步OFF、派生第1步ON，失配稳定复现。"
+     },
+     {
+      "if_hypothesis": "MR位移变换不适用于跨阈值边界（设计问题）",
+      "expected_observation": "重放结果同样稳定复现失配，但结合custom_probe若单点规则均正确，则确认失配源于MR跨阈值设计而非实现缺陷。"
+     }
+    ],
+    "purpose": "在相同复位条件下重放源轨迹与派生轨迹，确认失配可复现且非随机/状态残留所致，同时观察复位后首步行为是否稳定。",
+    "result": {
+     "action": {
+      "action": "common_reset_replay",
+      "source_temps": [
+       25,
+       35
+      ],
+      "delta": 5,
+      "reset": true,
+      "initial_state": "OFF"
+     },
+     "source": {
+      "temps": [
+       25,
+       35
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "OFF",
+       "ON"
+      ]
+     },
+     "derived": {
+      "temps": [
+       30,
+       40
+      ],
+      "reset": true,
+      "initial_state": "OFF",
+      "outputs": [
+       "ON",
+       "ON"
+      ]
+     },
+     "facts": {
+      "scope": "只重算 MR 前提/关系与公开需求规则；不包含原因标签或程序源码。",
+      "verify_mr": {
+       "aligned": true,
+       "transform_ok": true,
+       "transform_rows": [
+        {
+         "step": 1,
+         "source": 25,
+         "derived": 30,
+         "expected_derived": 30,
+         "match": true
+        },
+        {
+         "step": 2,
+         "source": 35,
+         "derived": 40,
+         "expected_derived": 40,
+         "match": true
+        }
+       ],
+       "same_reset": true,
+       "preconditions": [
+        {
+         "type": "same_reset",
+         "status": true,
+         "detail": "两次执行复位/初始状态条件一致"
+        }
+       ],
+       "compared_steps": [
+        1,
+        2
+       ],
+       "observed_mismatch_steps": [
+        1
+       ],
+       "mismatch_facts": [
+        {
+         "step": 1,
+         "source_output": "OFF",
+         "derived_output": "ON"
+        }
+       ],
+       "applicability": "supported",
+       "valid_counterexample": "supported",
+       "relation": "被比较步骤的控制输出相等。"
+      },
+      "check_source": {
+       "trace": "source",
+       "rows": [
+        {
+         "trace": "source",
+         "step": 1,
+         "temp": 25,
+         "observed": "OFF",
+         "status": "match",
+         "clause": "R4",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "OFF"
+          }
+         ]
+        },
+        {
+         "trace": "source",
+         "step": 2,
+         "temp": 35,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      },
+      "check_derived": {
+       "trace": "derived",
+       "rows": [
+        {
+         "trace": "derived",
+         "step": 1,
+         "temp": 30,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        },
+        {
+         "trace": "derived",
+         "step": 2,
+         "temp": 40,
+         "observed": "ON",
+         "status": "match",
+         "clause": "R2",
+         "expected_options": [
+          {
+           "initial_state": "OFF",
+           "expected": "ON"
+          }
+         ]
+        }
+       ],
+       "definite_violations": [],
+       "undetermined_steps": []
+      }
+     }
+    }
+   }
+  ],
+  "llm_calls": 2,
+  "error": ""
+ }
+]

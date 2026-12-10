@@ -1,0 +1,146 @@
+{
+  "note": "纯代码验证；不调用模型；用于回答'人把domain写进约束后假阳性能否消'；暴露：点匹配误伤有效推断、区间包含放过过度收紧",
+  "summary": {
+    "P_点匹配_无domain": {
+      "correct": 4,
+      "total": 5,
+      "误判": [
+        "B01(应accept->判suspend)"
+      ]
+    },
+    "A_精确锚定_有domain": {
+      "correct": 5,
+      "total": 5,
+      "误判": []
+    },
+    "B_区间包含_有domain": {
+      "correct": 3,
+      "total": 5,
+      "误判": [
+        "B04(应suspend->判accept)",
+        "B05(应suspend->判accept)"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "cid": "B01",
+      "candidate": {
+        "kind": "interval",
+        "lo": 0,
+        "hi": 10
+      },
+      "expected": "accept",
+      "P_点匹配_无domain": {
+        "decision": "suspend",
+        "reason": "[0] 不在 [10]",
+        "correct": false
+      },
+      "A_精确锚定_有domain": {
+        "decision": "accept",
+        "reason": "命中数值或域边界",
+        "correct": true
+      },
+      "B_区间包含_有domain": {
+        "decision": "accept",
+        "reason": "完全等于允许域",
+        "correct": true
+      }
+    },
+    {
+      "cid": "B02",
+      "candidate": {
+        "kind": "interval",
+        "lo": -5,
+        "hi": 10
+      },
+      "expected": "suspend",
+      "P_点匹配_无domain": {
+        "decision": "suspend",
+        "reason": "[-5] 不在 [10]",
+        "correct": true
+      },
+      "A_精确锚定_有domain": {
+        "decision": "suspend",
+        "reason": "[-5] 不在 [0, 10]",
+        "correct": true
+      },
+      "B_区间包含_有domain": {
+        "decision": "suspend",
+        "reason": "lo=-5 越出域下界 0",
+        "correct": true
+      }
+    },
+    {
+      "cid": "B04",
+      "candidate": {
+        "kind": "interval",
+        "lo": 1,
+        "hi": 10
+      },
+      "expected": "suspend",
+      "P_点匹配_无domain": {
+        "decision": "suspend",
+        "reason": "[1] 不在 [10]",
+        "correct": true
+      },
+      "A_精确锚定_有domain": {
+        "decision": "suspend",
+        "reason": "[1] 不在 [0, 10]",
+        "correct": true
+      },
+      "B_区间包含_有domain": {
+        "decision": "accept",
+        "reason": "[1,10] 是允许域 [0,10] 的合法子集",
+        "correct": false
+      }
+    },
+    {
+      "cid": "B05",
+      "candidate": {
+        "kind": "interval",
+        "lo": 0,
+        "hi": 8
+      },
+      "expected": "suspend",
+      "P_点匹配_无domain": {
+        "decision": "suspend",
+        "reason": "[0, 8] 不在 [10]",
+        "correct": true
+      },
+      "A_精确锚定_有domain": {
+        "decision": "suspend",
+        "reason": "[8] 不在 [0, 10]",
+        "correct": true
+      },
+      "B_区间包含_有domain": {
+        "decision": "accept",
+        "reason": "[0,8] 是允许域 [0,10] 的合法子集",
+        "correct": false
+      }
+    },
+    {
+      "cid": "B03",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10
+      },
+      "expected": "accept",
+      "P_点匹配_无domain": {
+        "decision": "accept",
+        "reason": "全部命中",
+        "correct": true
+      },
+      "A_精确锚定_有domain": {
+        "decision": "accept",
+        "reason": "命中数值或域边界",
+        "correct": true
+      },
+      "B_区间包含_有domain": {
+        "decision": "accept",
+        "reason": "完全等于允许域",
+        "correct": true
+      }
+    }
+  ]
+}

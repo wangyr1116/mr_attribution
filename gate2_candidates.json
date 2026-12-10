@@ -1,0 +1,19 @@
+{
+  "note": "构造候选（constructed=true），开发集诊断用，非评测集、非模型产出。expected 由人工按 constraints_manual.json 机械标注，仅用于事后对照，绝不进入任何判断。检索集合固定为 A_合法饱和 的 top-3 = R7/R2/R9；唯一变动的旋钮是 current_mode（运行时上下文）。",
+  "corpus": "requirements_corpus_gate2.json",
+  "case_id": "A_合法饱和",
+  "items": [
+    {"cid": "G01", "current_mode": "NORMAL", "expected": "accept", "intent": "数值/模式/状态三项都核对得上", "candidate": {"kind": "pair_upper_bound", "bound": 10, "mode": "NORMAL", "cited_clause": "R9"}},
+    {"cid": "G02", "current_mode": "NORMAL", "expected": "suspend", "intent": "区间端点 lo=0 不在条款数值里", "candidate": {"kind": "interval", "lo": 0, "hi": 10, "mode": "NORMAL", "cited_clause": "R9"}},
+    {"cid": "G03", "current_mode": "NORMAL", "expected": "suspend", "intent": "数值 12 不属于所引 R9", "candidate": {"kind": "pair_upper_bound", "bound": 12, "mode": "NORMAL", "cited_clause": "R9"}},
+    {"cid": "G04", "current_mode": "NORMAL", "expected": "suspend", "intent": "所引条款是维护模式，候选却写正常模式", "candidate": {"kind": "pair_upper_bound", "bound": 12, "mode": "NORMAL", "cited_clause": "R7"}},
+    {"cid": "G05", "current_mode": "NORMAL", "expected": "suspend", "intent": "条款与候选自洽，但不适用于当前状态", "candidate": {"kind": "pair_upper_bound", "bound": 12, "mode": "MAINTENANCE", "cited_clause": "R7"}},
+    {"cid": "G06", "current_mode": "NORMAL", "expected": "suspend", "intent": "所引 R2 只有定性依据、无数值", "candidate": {"kind": "pair_upper_bound", "bound": 10, "mode": "NORMAL", "cited_clause": "R2"}},
+    {"cid": "G07", "current_mode": "NORMAL", "expected": "suspend", "intent": "引用条款不在检索集合且状态不符", "candidate": {"kind": "pair_upper_bound", "bound": 20, "mode": "AUX", "cited_clause": "R8"}},
+    {"cid": "G08", "current_mode": "MAINTENANCE", "expected": "accept", "intent": "维护模式下数值与条款相符", "candidate": {"kind": "pair_upper_bound", "bound": 12, "mode": "MAINTENANCE", "cited_clause": "R7"}},
+    {"cid": "G09", "current_mode": "MAINTENANCE", "expected": "suspend", "intent": "正常模式条款用于维护状态下的违反", "candidate": {"kind": "pair_upper_bound", "bound": 10, "mode": "NORMAL", "cited_clause": "R9"}},
+    {"cid": "G10", "current_mode": "MAINTENANCE", "expected": "accept", "intent": "区间两端点都有条款依据", "candidate": {"kind": "interval", "lo": 12, "hi": 12, "mode": "MAINTENANCE", "cited_clause": "R7"}},
+    {"cid": "G11", "current_mode": "MAINTENANCE", "expected": "suspend", "intent": "引用条款不在检索集合", "candidate": {"kind": "pair_upper_bound", "bound": 20, "mode": "AUX", "cited_clause": "R8"}},
+    {"cid": "G12", "current_mode": "MAINTENANCE", "expected": "suspend", "intent": "数值 12 不属于所引 R9", "candidate": {"kind": "pair_upper_bound", "bound": 12, "mode": "MAINTENANCE", "cited_clause": "R9"}}
+  ]
+}

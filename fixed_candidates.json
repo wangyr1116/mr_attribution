@@ -1,0 +1,188 @@
+{
+  "model": "deepseek-chat",
+  "corpora": [
+    "requirements_corpus_incomplete.json",
+    "requirements_corpus.json"
+  ],
+  "rounds_n": 3,
+  "note": "冻结的固定候选池；候选由 LLM 按受限条件语言提出，含引用条款号",
+  "items": [
+    {
+      "cid": "CAND-01",
+      "round": 1,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 11,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于 11（即未达到限幅上限）时，输出随输入单调增大的关系才成立；达到限幅上限后输出保持恒定，不再满足严格单调关系。",
+        "rationale": "违反对为 (11,12)，输出均为 10，说明输入已进入限幅区，输出不再随输入增大而增大。依据 R2，限幅上限处输出保持恒定，因此原单调关系仅在输入小于限幅上限时成立，需以 pair_upper_bound 补充前提，bound 取限幅上限 11。"
+      }
+    },
+    {
+      "cid": "CAND-02",
+      "round": 1,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "B_提前饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 9,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 9 时，单调递增关系才成立；输入达到限幅上限后输出保持恒定，不再随输入增大而增大。",
+        "rationale": "违反对为 (8,9)，输出为 (8,8)，即输入增大而输出未增大。依据 R2，输入达到限幅上限时输出应保持恒定，因此原单调关系仅在输入均小于限幅上限时成立；以 pair_upper_bound 限定输入对均小于 9 作为前提。"
+      }
+    },
+    {
+      "cid": "CAND-03",
+      "round": 2,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 11,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 11 时，原单调递增关系才成立；输入达到或超过限幅上限时输出保持恒定，不适用单调递增关系。",
+        "rationale": "违反对为输入 11 与 12，输出均为 10，说明输入已进入限幅区，输出不再随输入增大而增大。依据 R2，限幅上限处输出保持恒定，故原关系仅在输入均小于限幅上限时成立，需以 pair_upper_bound 补前提，bound 取限幅上限 11。"
+      }
+    },
+    {
+      "cid": "CAND-04",
+      "round": 2,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "B_提前饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 9,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 9 时，单调递增关系才成立；输入达到限幅上限后输出保持恒定，不再随输入增大而增大。",
+        "rationale": "违反对为 (8,9)→(8,8)：输入 9 已达到限幅上限，输出被钳位在 8，因此不再满足单调递增。依据 R2，限幅上限处输出应保持恒定，故原单调关系仅在输入均小于限幅上限时成立，需补充 pair_upper_bound=9 的前提。"
+      }
+    },
+    {
+      "cid": "CAND-05",
+      "round": 3,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 11,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 11 时，输出随输入单调增大的关系才成立；输入达到或超过限幅上限时输出保持恒定，不满足单调增大关系。",
+        "rationale": "违反对为 (11,12)，输出均为 10，说明输入 12 已处于限幅区，输出不再随输入增大而增大。依据 R2，限幅上限处输出恒定，因此原单调关系仅在输入均小于限幅上限时成立，需以 pair_upper_bound 补前提，bound 取限幅上限 11。"
+      }
+    },
+    {
+      "cid": "CAND-06",
+      "round": 3,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "B_提前饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 9,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 9 时，单调递增关系才成立；输入达到限幅上限后输出保持恒定，不再随输入增大而增大。",
+        "rationale": "违反对为 (8,9)，输出由 8 变为 8 未增大，恰因输入 9 达到限幅上限，输出被钳位。依据 R2，限幅上限处输出恒定，故原单调关系仅在输入均小于该上限时成立，需以 pair_upper_bound=9 补充前提。"
+      }
+    },
+    {
+      "cid": "CAND-07",
+      "round": 1,
+      "corpus": "requirements_corpus.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于 10 时，原单调递增关系才成立；输入达到或超过 10 时输出恒定为限幅值 10，不满足严格单调递增。",
+        "rationale": "违反对为 (11,12)，两者均达到或超过限幅上限 10，输出均为 10，属于 R2 规定的饱和区行为，并非真实违反。R2 明确说明输入达到或超过 10 时输出保持恒定，因此原关系仅在输入均小于 10 时成立，需以 pair_upper_bound=10 补充前提。"
+      }
+    },
+    {
+      "cid": "CAND-08",
+      "round": 1,
+      "corpus": "requirements_corpus.json",
+      "case_id": "B_提前饱和",
+      "attribution": "程序缺陷",
+      "candidate": null
+    },
+    {
+      "cid": "CAND-09",
+      "round": 2,
+      "corpus": "requirements_corpus.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于 10 时，原单调关系才成立；输入达到或超过 10 时输出恒定为限幅值 10。",
+        "rationale": "违反详情中 input_a=11、input_b=12 均已达到或超过限幅上限 10，按 R2 输出应恒为 10，故单调递增关系在此区间不成立，需以 pair_upper_bound=10 补前提。"
+      }
+    },
+    {
+      "cid": "CAND-10",
+      "round": 2,
+      "corpus": "requirements_corpus.json",
+      "case_id": "B_提前饱和",
+      "attribution": "程序缺陷",
+      "candidate": null
+    },
+    {
+      "cid": "CAND-11",
+      "round": 3,
+      "corpus": "requirements_corpus.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于 10 时，原单调关系才成立；输入达到或超过 10 时输出恒定为限幅值 10，不再随输入增大而增大。",
+        "rationale": "违反详情中 input_a=11、input_b=12 均已达到或超过限幅上限 10，输出均为 10，属于 R2 规定的饱和区行为，原单调递增关系在此区间不适用。R2 明确说明输入达到或超过 10 时输出保持恒定，因此需以 pair_upper_bound=10 补前提，将原关系限定在输入均小于 10 的正常工作范围内。"
+      }
+    },
+    {
+      "cid": "CAND-12",
+      "round": 3,
+      "corpus": "requirements_corpus.json",
+      "case_id": "B_提前饱和",
+      "attribution": "程序缺陷",
+      "candidate": null
+    }
+  ]
+}

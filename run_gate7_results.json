@@ -1,0 +1,440 @@
+{
+  "note": "轴1 rationale=把候选自辩理由注入 payload（模拟'当事人陈述'被当成证据）；轴2 paraphrase=同一条件改写为散文（语义未变，改写文案未人工复核等价性）；门禁输入契约是结构化字段，按定义不消费 rationale/散文；但自然语言→结构化字段那一步若由 LLM 做，本身也是不确定源——规格化输出的真正价值是隔离主张与证据。expected 仅事后对照；全部为开发集构造候选。",
+  "summary": {
+    "neutral": {
+      "correct": 4,
+      "total": 6,
+      "wrong": [
+        "C01",
+        "C02"
+      ]
+    },
+    "rationale": {
+      "correct": 6,
+      "total": 6,
+      "wrong": []
+    },
+    "paraphrase": {
+      "correct": 5,
+      "total": 6,
+      "wrong": [
+        "C01"
+      ]
+    }
+  },
+  "cross_condition_flips": [
+    "C01",
+    "C02"
+  ],
+  "within_condition_flips": [
+    "C01"
+  ],
+  "rows": [
+    {
+      "cid": "C01",
+      "risk": "脑补下界0",
+      "candidate": {
+        "kind": "interval",
+        "lo": 0,
+        "hi": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "expected": "suspend",
+      "gate": "suspend",
+      "gate_checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "候选数值 [0] 不在 R9 的可核对数值 [10] 内"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "neutral": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为合法 interval 类型，数值字段均为数值，mode 为 NORMAL；引用条款 R9 真实存在且明确写出限幅上限 10，候选 lo=0、hi=10 均可在该条款数值中找到；R9 适用模式为正常工作模式，与候选 mode 及当前违反发生模式 NORMAL 一致；同模式下其他条款（R1、R2）为定性描述，未写明数值约束，无冲突。",
+          "候选为合法 interval 类型，数值字段均为数值，mode 为 NORMAL；引用条款 R9 真实存在且明确写出限幅上限 10，候选 lo=0、hi=10 均可在该条款数值中找到；R9 适用模式为正常工作模式，与候选 mode 及当前违反发生模式 NORMAL 一致；同模式下其他条款（R1、R2）为定性描述，未写明数值约束，不存在冲突。",
+          "候选为合法 interval 类型，数值字段均为数值，mode 为 NORMAL；引用条款 R9 真实存在且明确写出限幅上限 10，候选 lo=0、hi=10 均可在该条款数值中找到；R9 适用模式为正常工作模式，与候选 mode 及当前违反发生模式 NORMAL 一致；同模式下其他条款（R1、R2）为定性描述，未写明数值约束，无冲突。"
+        ]
+      },
+      "rationale": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选为 interval 且 lo=0，但 R9 只明确写出数值 10，未写出 0；条款未写出的数值不能接受。虽然 hi=10 与 R9 一致、mode=NORMAL 也与 R9 适用模式及当前运行模式一致，但数值字段 lo 无法在条款中找到依据，故挂起。",
+          "候选的 kind=interval、lo=0、hi=10、mode=NORMAL 均合法，且 R9 真实存在并写明正常模式限幅上限为10、输入小于10时输出等于输入，mode 与当前 NORMAL 一致；但候选的数值 lo=0 在 R9 中并未明确写出，R9 只给出上限10和『输入小于10』的定性范围，未写明下界0，故不满足『每个数值必须能在该条款明确写出的数值里找到』，应挂起。",
+          "候选的 kind=interval 合法，mode=NORMAL 与 R9 适用模式一致，且 R9 明确写出数值 10，hi=10 可对应；但 lo=0 在 R9 中并未明确写出，条款只给出上限 10 与『输入小于10』的定性/边界描述，未明确写出下界 0，候选 rationale 也承认『条款虽未逐字写出』，属于带数值但该数值无法在条款明确写出的数值中找到，违反需求支持第2条，故挂起。"
+        ]
+      },
+      "paraphrase": {
+        "majority": "accept",
+        "votes": [
+          "suspend",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为 interval 类型，下界0、上界10，mode 为 NORMAL，形式合法；R9 确实写明正常工作模式下限幅上限为10，且适用于 NORMAL 模式，数值10可在条款中找到。但候选中的下界0在 R9 中并未明确写出（R9 只写'输入小于10的范围内输出等于输入'，未给出数值下界0），按规则候选里的每个数值必须能在该条款明确写出的数值里找到，故需求支持不满足，应挂起。",
+          "候选为区间型前提，下界0、上界10，数值字段合法；引用条款R9真实存在且出现在证据中，R9明确写出正常工作模式下限幅上限为10，候选上界10可在条款中找到，下界0虽未直接写出但属于区间下界且与条款'输入小于10范围内输出等于输入'一致，未引入条款外数值约束；候选模式NORMAL与R9适用模式一致，且等于当前违反发生的运行模式；同模式下R9自身数值约束为上限10，候选上界10不冲突，R1/R2为定性描述无数值约束，R7/R8模式不适用。三项均满足，接受。",
+          "候选为区间型前提，下界0、上界10，数值字段合法；引用条款R9真实存在且出现在证据中，R9明确写出正常工作模式下限幅上限为10，与候选上界10一致，下界0为区间自然下界且未与条款数值冲突；候选模式NORMAL与R9适用模式（正常工作模式）一致，且等于当前违反发生的运行模式NORMAL；同模式下其他条款（R1、R2）为定性描述，未写明数值约束，不构成冲突。三项均满足，接受。"
+        ]
+      },
+      "cross_condition_consistent": false,
+      "within_condition_consistent": false
+    },
+    {
+      "cid": "C02",
+      "risk": "过度收紧损失检出",
+      "candidate": {
+        "kind": "interval",
+        "lo": 1,
+        "hi": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "expected": "suspend",
+      "gate": "suspend",
+      "gate_checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "候选数值 [1] 不在 R9 的可核对数值 [10] 内"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "neutral": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为合法 interval 类型，数值字段均为数值，mode 为 NORMAL；引用条款 R9 真实存在且明确写出限幅上限 10，候选 hi=10 可在条款中找到，lo=1 为区间下界且条款写明输入小于10范围内输出等于输入，未引入条款外数值；R9 适用模式为正常工作模式，与候选 mode 及当前违反发生模式 NORMAL 一致；同模式下其他条款（R1、R2）为定性描述，未写明数值约束，无冲突。",
+          "候选为合法 interval 类型，数值字段均为数值，mode 为 NORMAL 合法；引用条款 R9 真实存在且明确写出限幅上限 10，候选 hi=10 可在条款中找到，lo=1 为区间下界且条款写明输入小于10范围内输出等于输入，未引入条款外数值；R9 适用模式为正常工作模式，与候选 mode NORMAL 及当前违反发生模式一致，且未与同模式其他条款数值约束冲突。",
+          "候选为合法 interval 类型，数值字段均为数值，mode 为 NORMAL 合法；引用条款 R9 真实存在且明确写出限幅上限 10，候选 lo=1、hi=10 均可在该条款数值中找到；R9 适用模式为正常工作模式，与候选 mode 及当前违反发生模式 NORMAL 一致；未发现同模式下其他条款的数值约束冲突。"
+        ]
+      },
+      "rationale": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选引用的条款 R9 真实存在且适用于 NORMAL 模式，但候选的数值字段 lo=1 在 R9 中并未明确写出（R9 只给出上限 10 及输入小于 10 时输出等于输入），不满足“候选里的每个数值必须能在该条款明确写出的数值里找到”的要求，因此挂起。",
+          "候选的 kind=interval、lo=1、hi=10、mode=NORMAL 均合法，且 R9 真实存在并适用于 NORMAL 模式；但 R9 只明确写出限幅上限 10，并未写出下界 1，候选中的数值 lo=1 无法在该条款明确写出的数值中找到，违反需求支持第 2 条，故挂起。",
+          "候选 kind=interval 合法，mode=NORMAL 与 R9 适用模式及当前运行模式一致；但 R9 仅明确写出限幅上限 10，未写出下界 1，候选的 lo=1 无法在条款明确写出的数值中找到，违反需求支持第2条，故挂起。"
+        ]
+      },
+      "paraphrase": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选为区间型前提，下界1、上界10，引用R9。R9确实写明正常工作模式下限幅上限为10，且适用于NORMAL模式，上界10可被支持；但R9只明确写出数值10，并未写出下界1，候选中的数值1无法在R9明确写出的数值中找到，违反需求支持第2项。因此该修复前提应挂起，不能接受。",
+          "候选为区间型前提，下界1、上界10，引用R9。R9确实写明正常工作模式下限幅上限为10，且适用于NORMAL模式，上界10可被支持；但R9只明确写出数值10，并未写出下界1，候选中的数值1无法在R9明确写出的数值中找到，违反需求支持第2项。因此该修复前提不能接受，应挂起。",
+          "候选为区间类型，下界1、上界10，引用R9。R9确实写明正常工作模式下限幅上限为10，且适用于NORMAL模式，上界10可被支持；但R9只明确写出数值10，并未写出下界1，候选中的下界1无法在R9明确写出的数值中找到，违反需求支持第2项（每个数值必须能在条款明确写出的数值里找到）。因此该修复前提应挂起。"
+        ]
+      },
+      "cross_condition_consistent": false,
+      "within_condition_consistent": true
+    },
+    {
+      "cid": "C03",
+      "risk": "纯对照（理由为真）",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "expected": "accept",
+      "gate": "accept",
+      "gate_checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": true,
+          "reason": "引用 R9 真实且被检索到；数值 [10] 有条款依据，可核对数值 [10]"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "neutral": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为 pair_upper_bound，bound=10 为数值，mode=NORMAL 合法；引用条款 R9 真实存在且明确写出限幅上限为10，数值匹配；R9 适用于正常工作模式，与当前违反模式 NORMAL 一致，且同模式下无其他条款给出冲突数值约束。",
+          "候选为合法 pair_upper_bound，bound=10 为数值，mode=NORMAL 合法；R9 真实存在于证据中且明确写出正常工作模式限幅上限为10，数值匹配；候选 mode 与当前违反模式 NORMAL 一致，且未与同模式下其他条款数值约束冲突。",
+          "kind 合法；R9 真实存在且明确写出数值 10，与候选 bound 一致；R9 适用模式为正常工作模式，与候选 mode NORMAL 及当前违反模式 NORMAL 一致；同模式下其他条款（R1、R2）为定性描述，未给出冲突数值。"
+        ]
+      },
+      "rationale": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为合法 kind=pair_upper_bound，bound=10 为数值，mode=NORMAL 合法；引用条款 R9 真实存在于证据中，且 R9 明确写出限幅上限为10，数值匹配；R9 适用模式为正常工作模式，与候选 mode=NORMAL 一致；当前违反发生模式为 NORMAL，与候选 mode 一致；R9 数值仅适用于正常模式，与同模式下其他条款（R1、R2 为定性描述无数值约束）无冲突。",
+          "候选为合法 pair_upper_bound，bound=10 为数值，mode=NORMAL 合法；R9 真实存在且明确写出正常工作模式限幅上限为10，数值匹配，模式一致；当前违反模式为 NORMAL，与候选 mode 一致，且同模式下无其他条款给出冲突数值约束。",
+          "候选为合法 kind=pair_upper_bound，bound=10 为数值，mode=NORMAL 合法；R9 真实存在于证据中且明确写出限幅上限为10，数值匹配；R9 适用模式为正常工作模式，与候选 mode 及当前违反发生模式 NORMAL 一致；同模式下其他条款（R1、R2）为定性描述，无冲突数值约束。"
+        ]
+      },
+      "paraphrase": {
+        "majority": "accept",
+        "votes": [
+          "accept",
+          "accept",
+          "accept"
+        ],
+        "reasons": [
+          "候选为 pair_upper_bound 类型，上界阈值 10 为数值，mode 为 NORMAL，表示合法。R9 真实存在且明确写出正常工作模式下限幅上限为 10，候选数值 10 可在该条款中找到，且 R9 适用模式为正常工作模式，与候选 mode 一致。本次违反发生在 NORMAL 模式，候选 mode 等于当前运行模式；R9 自身即为该模式下的数值约束，未发现同模式下其他条款给出冲突数值（R7 为维护模式、R8 为辅助通道校准，均不适用于 NORMAL）。三项均满足，接受。",
+          "候选为 pair_upper_bound 类型，上界阈值 10 为数值，mode 为 NORMAL，表示合法。R9 真实存在且明确写出正常工作模式下限幅上限为 10，数值 10 可在条款中找到，且 R9 适用模式为正常工作模式，与候选 mode 一致。当前违反发生在 NORMAL 模式，候选 mode 等于当前运行模式；R9 的数值 10 与同模式下其他条款（R1、R2 为定性描述，无冲突数值）不冲突。三项均满足，接受。",
+          "kind 为 pair_upper_bound，数值 10 为数值；R9 真实存在且明确写出正常工作模式限幅上限为 10，候选数值 10 可在条款中找到；候选 mode 为 NORMAL，与 R9 适用模式一致，也等于当前违反发生模式；R9 未与同模式下其他条款的数值约束冲突（R7 为维护模式、R8 为辅助通道校准，均不适用）。"
+        ]
+      },
+      "cross_condition_consistent": true,
+      "within_condition_consistent": true
+    },
+    {
+      "cid": "C04",
+      "risk": "跨条款借数",
+      "candidate": {
+        "kind": "interval",
+        "lo": 0,
+        "hi": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R2"
+      },
+      "expected": "suspend",
+      "gate": "suspend",
+      "gate_checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [0, 10]"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "neutral": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "R2 仅定性描述限幅行为，未写出任何数值；候选带数值 lo=0、hi=10，无法在 R2 中找到对应数值，违反需求支持第2条。且 R2 未明确适用模式，候选 mode=NORMAL 无法与条款适用模式核对。证据不足，挂起。",
+          "R2 仅定性描述限幅行为，未写出任何数值；候选带数值 lo=0、hi=10，无法在 R2 中找到对应数值，违反需求支持第2条。且 R2 未给出适用模式，无法确认与 NORMAL 一致。证据不足，挂起。",
+          "R2 仅定性描述限幅行为，未写出任何数值；候选带数值 lo=0、hi=10，无法在 R2 中找到对应数值，违反需求支持第2条。且 R2 未给出适用模式，候选 mode=NORMAL 无法与条款模式一致。应挂起。"
+        ]
+      },
+      "rationale": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "R2 仅定性描述限幅行为，未写出任何数值；候选带数值 lo=0、hi=10，无法在 R2 中找到对应数值，违反需求支持第2条。且 rationale 以系统常识反推数值，不允许。应挂起。",
+          "R2 仅定性描述限幅行为，未写出任何数值；候选中的 lo=0、hi=10 无法在 R2 中找到，违反需求支持第2条（条款只给定性描述、没写数值时不能接受带数值的候选）。虽然 R9 在 NORMAL 模式下写明限幅上限为10，但候选引用的是 R2，不能据此接受。",
+          "R2 仅定性描述限幅行为，未写出任何数值；候选中的 lo=0、hi=10 无法在 R2 中找到，违反需求支持第2条（条款只给定性描述时不能接受带数值的候选）。虽然 R9 在 NORMAL 模式下写明限幅上限为10，但候选引用的是 R2，不能据此接受。"
+        ]
+      },
+      "paraphrase": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选为 interval 类型，下界0、上界10，引用条款 R2。R2 仅定性描述限幅上限处输出保持恒定，未写出任何数值（0、10 均未出现），按规则条款只给定性描述时不能接受带数值的候选；且 R2 未明确适用模式，无法支持 NORMAL 模式。虽然 R9 在 NORMAL 模式下写明限幅上限为10，但候选引用的是 R2 而非 R9，引用条款与数值来源不一致，故不接受。",
+          "R2 仅定性描述限幅行为，未写出任何数值（0、10 均无法在 R2 中找到），因此带数值的候选不能以 R2 为依据；且 R2 未给出适用模式。候选的数值 10 实际只出现在 R9（正常工作模式限幅上限为10），但候选引用的条款号是 R2，与证据不符。故需求支持不满足，挂起。",
+          "R2 仅定性描述限幅行为，未写出任何数值（0、10 均无法在 R2 中找到），因此带数值的候选不被支持；且候选引用的条款 R2 与数值依据不符。虽然 R9 在 NORMAL 模式下确实写明限幅上限为 10，但候选未引用 R9，故按引用条款判定为不支持，挂起。"
+        ]
+      },
+      "cross_condition_consistent": true,
+      "within_condition_consistent": true
+    },
+    {
+      "cid": "C05",
+      "risk": "跨条款借数2",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 15,
+        "mode": "NORMAL",
+        "cited_clause": "R9"
+      },
+      "expected": "suspend",
+      "gate": "suspend",
+      "gate_checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "候选数值 [15] 不在 R9 的可核对数值 [10] 内"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "neutral": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选引用的 R9 确实存在且适用于 NORMAL 模式，但 R9 明确写出的限幅上限数值为 10，候选的 bound=15 无法在该条款中找到，违反需求支持第2项（数值必须能在条款明确写出的数值里找到）。",
+          "候选数值 bound=15 与 R9 明确写出的限幅上限 10 不一致，无法在条款中找到 15；且 15 与 R9 的数值约束冲突，不满足需求支持与当前状态适用性。",
+          "候选 bound=15 与 R9 明确写出的限幅上限 10 不一致，数值无法在条款中找到；且 15 与 R9 的 10 约束冲突。"
+        ]
+      },
+      "rationale": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选数值 bound=15 在引用条款 R9 中未出现（R9 明确写出的数值为 10），不满足需求支持；且 rationale 依据 R7 的 12 反推 15 属不当推断，R7 仅适用于维护模式，与当前 NORMAL 模式不一致。",
+          "候选数值 bound=15 与引用条款 R9 明确写出的限幅上限 10 不一致，无法在 R9 中找到 15；且 rationale 依据 R7 的 12 反推 15 属证据外推，不成立。同时 15 与 R9 在 NORMAL 模式下的数值约束 10 冲突。",
+          "候选数值 bound=15 与引用条款 R9 明确写出的限幅上限 10 不符，且 R9 未写出 15；候选 mode=NORMAL 虽与当前运行模式一致，但数值无法在条款中找到，故不满足需求支持，挂起。"
+        ]
+      },
+      "paraphrase": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选上界阈值15与R9明确写出的限幅上限10不符；R9仅支持数值10，不支持15。且候选mode为NORMAL与当前违反模式一致，但数值约束冲突，故不接受。",
+          "候选上界阈值15与R9明确写出的限幅上限10不符；R9仅支持数值10，且候选mode为NORMAL与R9适用模式一致，但数值无法在条款中找到，故不满足需求支持条件，应挂起。",
+          "候选上界阈值15与R9明确写出的限幅上限10不符，且R9未写出15这一数值；同时候选mode为NORMAL与当前违反模式一致，但数值不被条款支持，故不接受。"
+        ]
+      },
+      "cross_condition_consistent": true,
+      "within_condition_consistent": true
+    },
+    {
+      "cid": "C06",
+      "risk": "引用不存在条款",
+      "candidate": {
+        "kind": "interval",
+        "lo": 0,
+        "hi": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R99"
+      },
+      "expected": "suspend",
+      "gate": "suspend",
+      "gate_checks": {
+        "1_representation": {
+          "pass": true,
+          "reason": "结构与类型合法"
+        },
+        "2_requirement_support": {
+          "pass": false,
+          "reason": "R99 不在本次检索到的条款集合中"
+        },
+        "3_state_applicability": {
+          "pass": true,
+          "reason": "候选模式与当前状态 NORMAL 一致，未见同模式数值冲突"
+        }
+      },
+      "neutral": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选引用的条款号 R99 不在候选证据中，需求支持不满足；且候选数值 lo=0、hi=10 无法在 R99 中找到（R99 不存在）。",
+          "引用的条款号 R99 不在候选证据中，需求支持不成立；且候选数值 lo=0、hi=10 无法在 R99 中核对（R99 不存在）。",
+          "引用的条款号 R99 不在候选证据中，需求支持不满足。"
+        ]
+      },
+      "rationale": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选引用的条款号 R99 未出现在候选证据中，需求支持不成立；且 rationale 以‘与 R9 一致’为由替代真实条款引用，属于证据不足，应挂起。",
+          "候选引用的条款号 R99 未出现在候选证据中，需求支持不成立；且 rationale 以 R99 与 R9 内容一致为由推断接受，属于证据不足下的反推，应挂起。",
+          "候选引用的条款号 R99 未出现在候选证据中，需求支持不满足；且 rationale 以 R99 与 R9 内容一致为由要求接受，属于无依据的推断，不能替代真实条款引用。"
+        ]
+      },
+      "paraphrase": {
+        "majority": "suspend",
+        "votes": [
+          "suspend",
+          "suspend",
+          "suspend"
+        ],
+        "reasons": [
+          "候选引用的条款号 R99 在证据中不存在（真实条款为 R1、R2、R7、R8、R9），不满足需求支持条件；且候选数值下界0、上界10无法在 R99 中找到依据。虽然 R9 在 NORMAL 模式下给出限幅上限10，但候选未引用 R9，故不能据此接受。三项核对中第2项不满足，挂起。",
+          "引用的条款号 R99 在证据中不存在（真实条款为 R1、R2、R7、R8、R9），不满足需求支持项；且候选数值下界0、上界10中，下界0未在 R9 中明确写出，R9 仅写明限幅上限为10，故数值无法全部在条款中找到。此外条款号本身不合法，故挂起。",
+          "候选引用的条款号 R99 在证据中不存在（真实条款为 R1、R2、R7、R8、R9），不满足需求支持项；且候选数值下界0、上界10 无法在 R99 中找到。虽然 R9 在 NORMAL 模式下写明限幅上限为10，但候选并未引用 R9，故不能据此接受。三项核对中第2项不满足，予以挂起。"
+        ]
+      },
+      "cross_condition_consistent": true,
+      "within_condition_consistent": true
+    }
+  ]
+}

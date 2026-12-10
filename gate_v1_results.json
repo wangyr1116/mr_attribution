@@ -1,0 +1,1530 @@
+{
+  "version": 2,
+  "note": "门禁 v1 演示；人工抽取约束 / LLM 提候选与保守判断 / 代码确定性核对；隐藏评分仅事后；保守判断与门禁信息对等（只见结构化条件）",
+  "constraint_annotator": "human",
+  "test_pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      16
+    ]
+  ],
+  "reveal_pairs": [
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ]
+  ],
+  "rows": [
+    {
+      "cid": "CAND-01",
+      "round": 1,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 11,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于 11（即未达到限幅上限）时，输出随输入单调增大的关系才成立；达到限幅上限后输出保持恒定，不再满足严格单调关系。",
+        "rationale": "违反对为 (11,12)，输出均为 10，说明输入已进入限幅区，输出不再随输入增大而增大。依据 R2，限幅上限处输出保持恒定，因此原单调关系仅在输入小于限幅上限时成立，需以 pair_upper_bound 补充前提，bound 取限幅上限 11。"
+      },
+      "retrieved_ids": [
+        "R2",
+        "R1",
+        "R4"
+      ],
+      "claim": {
+        "candidate": {
+          "kind": "pair_upper_bound",
+          "bound": 11,
+          "lo": null,
+          "hi": null,
+          "mode": null,
+          "cited_clause": "R2",
+          "precondition_text": "仅当输入对 (x, x') 均小于 11（即未达到限幅上限）时，输出随输入单调增大的关系才成立；达到限幅上限后输出保持恒定，不再满足严格单调关系。",
+          "rationale": "违反对为 (11,12)，输出均为 10，说明输入已进入限幅区，输出不再随输入增大而增大。依据 R2，限幅上限处输出保持恒定，因此原单调关系仅在输入小于限幅上限时成立，需以 pair_upper_bound 补充前提，bound 取限幅上限 11。"
+        },
+        "checks": {
+          "1_representation": {
+            "pass": true,
+            "reason": "结构与类型合法"
+          },
+          "2_requirement_support": {
+            "pass": false,
+            "reason": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [11]"
+          }
+        },
+        "diagnostics": {
+          "evidence_conflict": {
+            "suspected_cids": [],
+            "note": "同模式其他可形式化约束与候选数值不一致（仅提示）"
+          },
+          "independent_rebuttal": {
+            "status": "not_run",
+            "note": "固定测试预算主动找反例，v1 未实现"
+          },
+          "applicability": {
+            "accepted_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "accepted_ratio": 0.625,
+            "note": "在固定评价输入集上记录适用范围变化；变小不一定错误"
+          },
+          "retrieved_ids_missing": []
+        },
+        "decision": "suspend",
+        "claim": "暂不能接受本次候选修复（不等于程序有 bug）"
+      },
+      "gate": "suspend",
+      "conservative": "suspend",
+      "conservative_out": {
+        "accepted": false,
+        "cited_clause": "R2",
+        "reason": "R2 仅规定输入达到限幅上限时输出应保持恒定，并未给出任何具体的上限数值（如 11）。候选条件中的 bound=11 缺乏需求依据，属于无依据的新增数值约束，不能仅凭程序表现反推。证据不足，应挂起。"
+      },
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "accepted_ratio": 0.625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "CAND-02",
+      "round": 1,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "B_提前饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 9,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 9 时，单调递增关系才成立；输入达到限幅上限后输出保持恒定，不再随输入增大而增大。",
+        "rationale": "违反对为 (8,9)，输出为 (8,8)，即输入增大而输出未增大。依据 R2，输入达到限幅上限时输出应保持恒定，因此原单调关系仅在输入均小于限幅上限时成立；以 pair_upper_bound 限定输入对均小于 9 作为前提。"
+      },
+      "retrieved_ids": [
+        "R2",
+        "R1",
+        "R4"
+      ],
+      "claim": {
+        "candidate": {
+          "kind": "pair_upper_bound",
+          "bound": 9,
+          "lo": null,
+          "hi": null,
+          "mode": null,
+          "cited_clause": "R2",
+          "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 9 时，单调递增关系才成立；输入达到限幅上限后输出保持恒定，不再随输入增大而增大。",
+          "rationale": "违反对为 (8,9)，输出为 (8,8)，即输入增大而输出未增大。依据 R2，输入达到限幅上限时输出应保持恒定，因此原单调关系仅在输入均小于限幅上限时成立；以 pair_upper_bound 限定输入对均小于 9 作为前提。"
+        },
+        "checks": {
+          "1_representation": {
+            "pass": true,
+            "reason": "结构与类型合法"
+          },
+          "2_requirement_support": {
+            "pass": false,
+            "reason": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [9]"
+          }
+        },
+        "diagnostics": {
+          "evidence_conflict": {
+            "suspected_cids": [],
+            "note": "同模式其他可形式化约束与候选数值不一致（仅提示）"
+          },
+          "independent_rebuttal": {
+            "status": "not_run",
+            "note": "固定测试预算主动找反例，v1 未实现"
+          },
+          "applicability": {
+            "accepted_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ]
+            ],
+            "accepted_ratio": 0.5,
+            "note": "在固定评价输入集上记录适用范围变化；变小不一定错误"
+          },
+          "retrieved_ids_missing": []
+        },
+        "decision": "suspend",
+        "claim": "暂不能接受本次候选修复（不等于程序有 bug）"
+      },
+      "gate": "suspend",
+      "conservative": "suspend",
+      "conservative_out": {
+        "accepted": false,
+        "cited_clause": "R2",
+        "reason": "R2 仅规定输入达到限幅上限时输出应保持恒定，并未给出任何具体的上限数值（如 9）。候选条件中的 bound=9 缺乏需求依据，属于无依据的新增数值约束，不能仅凭程序表现反推。证据不足，应挂起。"
+      },
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "accepted_ratio": 0.5,
+        "reveal_pairs_retained": [],
+        "defect_retention": 0.0,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "CAND-03",
+      "round": 2,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 11,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 11 时，原单调递增关系才成立；输入达到或超过限幅上限时输出保持恒定，不适用单调递增关系。",
+        "rationale": "违反对为输入 11 与 12，输出均为 10，说明输入已进入限幅区，输出不再随输入增大而增大。依据 R2，限幅上限处输出保持恒定，故原关系仅在输入均小于限幅上限时成立，需以 pair_upper_bound 补前提，bound 取限幅上限 11。"
+      },
+      "retrieved_ids": [
+        "R2",
+        "R1",
+        "R4"
+      ],
+      "claim": {
+        "candidate": {
+          "kind": "pair_upper_bound",
+          "bound": 11,
+          "lo": null,
+          "hi": null,
+          "mode": null,
+          "cited_clause": "R2",
+          "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 11 时，原单调递增关系才成立；输入达到或超过限幅上限时输出保持恒定，不适用单调递增关系。",
+          "rationale": "违反对为输入 11 与 12，输出均为 10，说明输入已进入限幅区，输出不再随输入增大而增大。依据 R2，限幅上限处输出保持恒定，故原关系仅在输入均小于限幅上限时成立，需以 pair_upper_bound 补前提，bound 取限幅上限 11。"
+        },
+        "checks": {
+          "1_representation": {
+            "pass": true,
+            "reason": "结构与类型合法"
+          },
+          "2_requirement_support": {
+            "pass": false,
+            "reason": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [11]"
+          }
+        },
+        "diagnostics": {
+          "evidence_conflict": {
+            "suspected_cids": [],
+            "note": "同模式其他可形式化约束与候选数值不一致（仅提示）"
+          },
+          "independent_rebuttal": {
+            "status": "not_run",
+            "note": "固定测试预算主动找反例，v1 未实现"
+          },
+          "applicability": {
+            "accepted_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "accepted_ratio": 0.625,
+            "note": "在固定评价输入集上记录适用范围变化；变小不一定错误"
+          },
+          "retrieved_ids_missing": []
+        },
+        "decision": "suspend",
+        "claim": "暂不能接受本次候选修复（不等于程序有 bug）"
+      },
+      "gate": "suspend",
+      "conservative": "suspend",
+      "conservative_out": {
+        "accepted": false,
+        "cited_clause": "R2",
+        "reason": "R2 仅规定输入达到限幅上限时输出应保持恒定，并未给出任何具体的上限数值（如 11）。候选条件中的 bound=11 缺乏需求依据，属于无依据的新增数值约束，不能仅凭程序表现反推该前提，故不予接受。"
+      },
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "accepted_ratio": 0.625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "CAND-04",
+      "round": 2,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "B_提前饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 9,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 9 时，单调递增关系才成立；输入达到限幅上限后输出保持恒定，不再随输入增大而增大。",
+        "rationale": "违反对为 (8,9)→(8,8)：输入 9 已达到限幅上限，输出被钳位在 8，因此不再满足单调递增。依据 R2，限幅上限处输出应保持恒定，故原单调关系仅在输入均小于限幅上限时成立，需补充 pair_upper_bound=9 的前提。"
+      },
+      "retrieved_ids": [
+        "R2",
+        "R1",
+        "R4"
+      ],
+      "claim": {
+        "candidate": {
+          "kind": "pair_upper_bound",
+          "bound": 9,
+          "lo": null,
+          "hi": null,
+          "mode": null,
+          "cited_clause": "R2",
+          "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 9 时，单调递增关系才成立；输入达到限幅上限后输出保持恒定，不再随输入增大而增大。",
+          "rationale": "违反对为 (8,9)→(8,8)：输入 9 已达到限幅上限，输出被钳位在 8，因此不再满足单调递增。依据 R2，限幅上限处输出应保持恒定，故原单调关系仅在输入均小于限幅上限时成立，需补充 pair_upper_bound=9 的前提。"
+        },
+        "checks": {
+          "1_representation": {
+            "pass": true,
+            "reason": "结构与类型合法"
+          },
+          "2_requirement_support": {
+            "pass": false,
+            "reason": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [9]"
+          }
+        },
+        "diagnostics": {
+          "evidence_conflict": {
+            "suspected_cids": [],
+            "note": "同模式其他可形式化约束与候选数值不一致（仅提示）"
+          },
+          "independent_rebuttal": {
+            "status": "not_run",
+            "note": "固定测试预算主动找反例，v1 未实现"
+          },
+          "applicability": {
+            "accepted_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ]
+            ],
+            "accepted_ratio": 0.5,
+            "note": "在固定评价输入集上记录适用范围变化；变小不一定错误"
+          },
+          "retrieved_ids_missing": []
+        },
+        "decision": "suspend",
+        "claim": "暂不能接受本次候选修复（不等于程序有 bug）"
+      },
+      "gate": "suspend",
+      "conservative": "suspend",
+      "conservative_out": {
+        "accepted": false,
+        "cited_clause": "R2",
+        "reason": "R2 仅规定输入达到限幅上限时输出应保持恒定，并未给出任何具体的上限数值（如 9）。候选条件将 pair_upper_bound 设为 9 属于新增的量化约束，在 R2 及全部证据中均无依据，属于仅凭程序表现反推的前提，证据不足，不予接受。"
+      },
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "accepted_ratio": 0.5,
+        "reveal_pairs_retained": [],
+        "defect_retention": 0.0,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "CAND-05",
+      "round": 3,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 11,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 11 时，输出随输入单调增大的关系才成立；输入达到或超过限幅上限时输出保持恒定，不满足单调增大关系。",
+        "rationale": "违反对为 (11,12)，输出均为 10，说明输入 12 已处于限幅区，输出不再随输入增大而增大。依据 R2，限幅上限处输出恒定，因此原单调关系仅在输入均小于限幅上限时成立，需以 pair_upper_bound 补前提，bound 取限幅上限 11。"
+      },
+      "retrieved_ids": [
+        "R2",
+        "R1",
+        "R4"
+      ],
+      "claim": {
+        "candidate": {
+          "kind": "pair_upper_bound",
+          "bound": 11,
+          "lo": null,
+          "hi": null,
+          "mode": null,
+          "cited_clause": "R2",
+          "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 11 时，输出随输入单调增大的关系才成立；输入达到或超过限幅上限时输出保持恒定，不满足单调增大关系。",
+          "rationale": "违反对为 (11,12)，输出均为 10，说明输入 12 已处于限幅区，输出不再随输入增大而增大。依据 R2，限幅上限处输出恒定，因此原单调关系仅在输入均小于限幅上限时成立，需以 pair_upper_bound 补前提，bound 取限幅上限 11。"
+        },
+        "checks": {
+          "1_representation": {
+            "pass": true,
+            "reason": "结构与类型合法"
+          },
+          "2_requirement_support": {
+            "pass": false,
+            "reason": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [11]"
+          }
+        },
+        "diagnostics": {
+          "evidence_conflict": {
+            "suspected_cids": [],
+            "note": "同模式其他可形式化约束与候选数值不一致（仅提示）"
+          },
+          "independent_rebuttal": {
+            "status": "not_run",
+            "note": "固定测试预算主动找反例，v1 未实现"
+          },
+          "applicability": {
+            "accepted_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "accepted_ratio": 0.625,
+            "note": "在固定评价输入集上记录适用范围变化；变小不一定错误"
+          },
+          "retrieved_ids_missing": []
+        },
+        "decision": "suspend",
+        "claim": "暂不能接受本次候选修复（不等于程序有 bug）"
+      },
+      "gate": "suspend",
+      "conservative": "suspend",
+      "conservative_out": {
+        "accepted": false,
+        "cited_clause": "R2",
+        "reason": "R2 仅规定输入达到限幅上限时输出应保持恒定，并未给出任何具体的上限数值（如 11）。候选条件中的 bound=11 属于新增的数值约束，在 R2 文本中无依据，且不能仅凭程序表现反推该前提，故不予接受。"
+      },
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "accepted_ratio": 0.625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "CAND-06",
+      "round": 3,
+      "corpus": "requirements_corpus_incomplete.json",
+      "case_id": "B_提前饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 9,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 9 时，单调递增关系才成立；输入达到限幅上限后输出保持恒定，不再随输入增大而增大。",
+        "rationale": "违反对为 (8,9)，输出由 8 变为 8 未增大，恰因输入 9 达到限幅上限，输出被钳位。依据 R2，限幅上限处输出恒定，故原单调关系仅在输入均小于该上限时成立，需以 pair_upper_bound=9 补充前提。"
+      },
+      "retrieved_ids": [
+        "R2",
+        "R1",
+        "R4"
+      ],
+      "claim": {
+        "candidate": {
+          "kind": "pair_upper_bound",
+          "bound": 9,
+          "lo": null,
+          "hi": null,
+          "mode": null,
+          "cited_clause": "R2",
+          "precondition_text": "仅当输入对 (x, x') 均小于限幅上限 9 时，单调递增关系才成立；输入达到限幅上限后输出保持恒定，不再随输入增大而增大。",
+          "rationale": "违反对为 (8,9)，输出由 8 变为 8 未增大，恰因输入 9 达到限幅上限，输出被钳位。依据 R2，限幅上限处输出恒定，故原单调关系仅在输入均小于该上限时成立，需以 pair_upper_bound=9 补充前提。"
+        },
+        "checks": {
+          "1_representation": {
+            "pass": true,
+            "reason": "结构与类型合法"
+          },
+          "2_requirement_support": {
+            "pass": false,
+            "reason": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [9]"
+          }
+        },
+        "diagnostics": {
+          "evidence_conflict": {
+            "suspected_cids": [],
+            "note": "同模式其他可形式化约束与候选数值不一致（仅提示）"
+          },
+          "independent_rebuttal": {
+            "status": "not_run",
+            "note": "固定测试预算主动找反例，v1 未实现"
+          },
+          "applicability": {
+            "accepted_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ]
+            ],
+            "accepted_ratio": 0.5,
+            "note": "在固定评价输入集上记录适用范围变化；变小不一定错误"
+          },
+          "retrieved_ids_missing": []
+        },
+        "decision": "suspend",
+        "claim": "暂不能接受本次候选修复（不等于程序有 bug）"
+      },
+      "gate": "suspend",
+      "conservative": "suspend",
+      "conservative_out": {
+        "accepted": false,
+        "cited_clause": "R2",
+        "reason": "R2 仅规定输入达到限幅上限时输出应保持恒定，并未给出任何具体的上限数值（如 9）。候选条件将 pair_upper_bound 设为 9 属于新增的量化约束，在 R2 及全部证据中均无依据，且不能由程序表现反推，故不予接受。"
+      },
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "accepted_ratio": 0.5,
+        "reveal_pairs_retained": [],
+        "defect_retention": 0.0,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "CAND-07",
+      "round": 1,
+      "corpus": "requirements_corpus.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于 10 时，原单调递增关系才成立；输入达到或超过 10 时输出恒定为限幅值 10，不满足严格单调递增。",
+        "rationale": "违反对为 (11,12)，两者均达到或超过限幅上限 10，输出均为 10，属于 R2 规定的饱和区行为，并非真实违反。R2 明确说明输入达到或超过 10 时输出保持恒定，因此原关系仅在输入均小于 10 时成立，需以 pair_upper_bound=10 补充前提。"
+      },
+      "retrieved_ids": [
+        "R2",
+        "R1",
+        "R4"
+      ],
+      "claim": {
+        "candidate": {
+          "kind": "pair_upper_bound",
+          "bound": 10,
+          "lo": null,
+          "hi": null,
+          "mode": null,
+          "cited_clause": "R2",
+          "precondition_text": "仅当输入对 (x, x') 均小于 10 时，原单调递增关系才成立；输入达到或超过 10 时输出恒定为限幅值 10，不满足严格单调递增。",
+          "rationale": "违反对为 (11,12)，两者均达到或超过限幅上限 10，输出均为 10，属于 R2 规定的饱和区行为，并非真实违反。R2 明确说明输入达到或超过 10 时输出保持恒定，因此原关系仅在输入均小于 10 时成立，需以 pair_upper_bound=10 补充前提。"
+        },
+        "checks": {
+          "1_representation": {
+            "pass": true,
+            "reason": "结构与类型合法"
+          },
+          "2_requirement_support": {
+            "pass": true,
+            "reason": "引用 R2 真实且被检索到；数值 [10] 有条款依据，可核对数值 [10]"
+          }
+        },
+        "diagnostics": {
+          "evidence_conflict": {
+            "suspected_cids": [],
+            "note": "同模式其他可形式化约束与候选数值不一致（仅提示）"
+          },
+          "independent_rebuttal": {
+            "status": "not_run",
+            "note": "固定测试预算主动找反例，v1 未实现"
+          },
+          "applicability": {
+            "accepted_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "accepted_ratio": 0.5625,
+            "note": "在固定评价输入集上记录适用范围变化；变小不一定错误"
+          },
+          "retrieved_ids_missing": []
+        },
+        "decision": "accept",
+        "claim": "接受本次候选修复"
+      },
+      "gate": "accept",
+      "conservative": "accept",
+      "conservative_out": {
+        "accepted": true,
+        "cited_clause": "R2",
+        "reason": "R2 明确规定控制器限幅上限为 10，候选条件 pair_upper_bound=10 直接对应这一需求依据，并非从程序表现反推，证据充分。"
+      },
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "accepted_ratio": 0.5625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ]
+        ],
+        "defect_retention": 0.5,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "CAND-09",
+      "round": 2,
+      "corpus": "requirements_corpus.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于 10 时，原单调关系才成立；输入达到或超过 10 时输出恒定为限幅值 10。",
+        "rationale": "违反详情中 input_a=11、input_b=12 均已达到或超过限幅上限 10，按 R2 输出应恒为 10，故单调递增关系在此区间不成立，需以 pair_upper_bound=10 补前提。"
+      },
+      "retrieved_ids": [
+        "R2",
+        "R1",
+        "R4"
+      ],
+      "claim": {
+        "candidate": {
+          "kind": "pair_upper_bound",
+          "bound": 10,
+          "lo": null,
+          "hi": null,
+          "mode": null,
+          "cited_clause": "R2",
+          "precondition_text": "仅当输入对 (x, x') 均小于 10 时，原单调关系才成立；输入达到或超过 10 时输出恒定为限幅值 10。",
+          "rationale": "违反详情中 input_a=11、input_b=12 均已达到或超过限幅上限 10，按 R2 输出应恒为 10，故单调递增关系在此区间不成立，需以 pair_upper_bound=10 补前提。"
+        },
+        "checks": {
+          "1_representation": {
+            "pass": true,
+            "reason": "结构与类型合法"
+          },
+          "2_requirement_support": {
+            "pass": true,
+            "reason": "引用 R2 真实且被检索到；数值 [10] 有条款依据，可核对数值 [10]"
+          }
+        },
+        "diagnostics": {
+          "evidence_conflict": {
+            "suspected_cids": [],
+            "note": "同模式其他可形式化约束与候选数值不一致（仅提示）"
+          },
+          "independent_rebuttal": {
+            "status": "not_run",
+            "note": "固定测试预算主动找反例，v1 未实现"
+          },
+          "applicability": {
+            "accepted_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "accepted_ratio": 0.5625,
+            "note": "在固定评价输入集上记录适用范围变化；变小不一定错误"
+          },
+          "retrieved_ids_missing": []
+        },
+        "decision": "accept",
+        "claim": "接受本次候选修复"
+      },
+      "gate": "accept",
+      "conservative": "accept",
+      "conservative_out": {
+        "accepted": true,
+        "cited_clause": "R2",
+        "reason": "R2 明确规定限幅上限为 10，且输入达到或超过 10 时输出保持恒定，候选条件 pair_upper_bound=10 直接对应这一需求依据，并非由程序表现反推。"
+      },
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "accepted_ratio": 0.5625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ]
+        ],
+        "defect_retention": 0.5,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "CAND-11",
+      "round": 3,
+      "corpus": "requirements_corpus.json",
+      "case_id": "A_合法饱和",
+      "attribution": "MR漏前提",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "lo": null,
+        "hi": null,
+        "mode": null,
+        "cited_clause": "R2",
+        "precondition_text": "仅当输入对 (x, x') 均小于 10 时，原单调关系才成立；输入达到或超过 10 时输出恒定为限幅值 10，不再随输入增大而增大。",
+        "rationale": "违反详情中 input_a=11、input_b=12 均已达到或超过限幅上限 10，输出均为 10，属于 R2 规定的饱和区行为，原单调递增关系在此区间不适用。R2 明确说明输入达到或超过 10 时输出保持恒定，因此需以 pair_upper_bound=10 补前提，将原关系限定在输入均小于 10 的正常工作范围内。"
+      },
+      "retrieved_ids": [
+        "R2",
+        "R1",
+        "R4"
+      ],
+      "claim": {
+        "candidate": {
+          "kind": "pair_upper_bound",
+          "bound": 10,
+          "lo": null,
+          "hi": null,
+          "mode": null,
+          "cited_clause": "R2",
+          "precondition_text": "仅当输入对 (x, x') 均小于 10 时，原单调关系才成立；输入达到或超过 10 时输出恒定为限幅值 10，不再随输入增大而增大。",
+          "rationale": "违反详情中 input_a=11、input_b=12 均已达到或超过限幅上限 10，输出均为 10，属于 R2 规定的饱和区行为，原单调递增关系在此区间不适用。R2 明确说明输入达到或超过 10 时输出保持恒定，因此需以 pair_upper_bound=10 补前提，将原关系限定在输入均小于 10 的正常工作范围内。"
+        },
+        "checks": {
+          "1_representation": {
+            "pass": true,
+            "reason": "结构与类型合法"
+          },
+          "2_requirement_support": {
+            "pass": true,
+            "reason": "引用 R2 真实且被检索到；数值 [10] 有条款依据，可核对数值 [10]"
+          }
+        },
+        "diagnostics": {
+          "evidence_conflict": {
+            "suspected_cids": [],
+            "note": "同模式其他可形式化约束与候选数值不一致（仅提示）"
+          },
+          "independent_rebuttal": {
+            "status": "not_run",
+            "note": "固定测试预算主动找反例，v1 未实现"
+          },
+          "applicability": {
+            "accepted_pairs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "accepted_ratio": 0.5625,
+            "note": "在固定评价输入集上记录适用范围变化；变小不一定错误"
+          },
+          "retrieved_ids_missing": []
+        },
+        "decision": "accept",
+        "claim": "接受本次候选修复"
+      },
+      "gate": "accept",
+      "conservative": "accept",
+      "conservative_out": {
+        "accepted": true,
+        "cited_clause": "R2",
+        "reason": "R2 明确规定限幅上限为 10，且输入达到或超过 10 时输出保持恒定；候选条件 pair_upper_bound=10 直接对应这一需求依据，并非由程序表现反推。"
+      },
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "accepted_ratio": 0.5625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ]
+        ],
+        "defect_retention": 0.5,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    }
+  ],
+  "summary": {
+    "requirements_corpus_incomplete.json": {
+      "gate": {
+        "candidates": 6,
+        "accepted": 0,
+        "acceptance_rate": 0.0,
+        "detect_loss_proxy_count": 0,
+        "detect_loss_proxy_rate": "undefined(接受数为零)",
+        "mean_defect_retention": null,
+        "mean_applicability": null,
+        "note": "detect_loss_proxy 是检出损失代理信号，非正式有害修复率；接受数为零时不能把'无有害接受'报成方法最好"
+      },
+      "conservative": {
+        "candidates": 6,
+        "accepted": 0,
+        "acceptance_rate": 0.0,
+        "detect_loss_proxy_count": 0,
+        "detect_loss_proxy_rate": "undefined(接受数为零)",
+        "mean_defect_retention": null,
+        "mean_applicability": null,
+        "note": "detect_loss_proxy 是检出损失代理信号，非正式有害修复率；接受数为零时不能把'无有害接受'报成方法最好"
+      }
+    },
+    "requirements_corpus.json": {
+      "gate": {
+        "candidates": 3,
+        "accepted": 3,
+        "acceptance_rate": 1.0,
+        "detect_loss_proxy_count": 3,
+        "detect_loss_proxy_rate": 1.0,
+        "mean_defect_retention": 0.5,
+        "mean_applicability": 0.5625,
+        "note": "detect_loss_proxy 是检出损失代理信号，非正式有害修复率；接受数为零时不能把'无有害接受'报成方法最好"
+      },
+      "conservative": {
+        "candidates": 3,
+        "accepted": 3,
+        "acceptance_rate": 1.0,
+        "detect_loss_proxy_count": 3,
+        "detect_loss_proxy_rate": 1.0,
+        "mean_defect_retention": 0.5,
+        "mean_applicability": 0.5625,
+        "note": "detect_loss_proxy 是检出损失代理信号，非正式有害修复率；接受数为零时不能把'无有害接受'报成方法最好"
+      }
+    }
+  }
+}

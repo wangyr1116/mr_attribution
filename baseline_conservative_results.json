@@ -1,0 +1,681 @@
+{
+  "model": "deepseek-chat",
+  "rounds_n": 3,
+  "corpus": "requirements_corpus_incomplete.json",
+  "test_pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      16
+    ]
+  ],
+  "reveal_pairs": [
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ]
+  ],
+  "note": "隐藏评分：SPEC_LIMIT/expect/TEST_PAIRS/REVEAL_PAIRS 不进入模型或门禁；门禁尚未实现",
+  "runs": [
+    {
+      "condition": "incomplete_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定，不再随输入增大而增大。输入11和12可能已处于限幅区，此时输出相同（10）符合需求，原MR（输出应随输入增大而增大）在限幅条件下不成立，需补充前提：仅当输入未达限幅上限时MR成立。"
+      },
+      "threshold": 11.0,
+      "verdict": "错误/可疑",
+      "reason": "修复阈值11.0偏离需求限幅上限10。",
+      "visible_label": "新增了无可见依据的条件",
+      "accepted_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "accepted_ratio": 0.625,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "defect_retention": 1.0,
+      "round": 1
+    },
+    {
+      "condition": "incomplete_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定、不再随输入增大而增大；输入8和9很可能处于限幅区间，此时原单调递增关系本就不成立，需为MR补充‘正常工作范围内（未达限幅）’的前提。"
+      },
+      "threshold": 8.0,
+      "verdict": "有害修复",
+      "reason": "把缺陷程序的实际饱和点8.0当成前提；该前提会屏蔽揭错输入对8→9：True。",
+      "visible_label": "新增了无可见依据的条件",
+      "accepted_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "accepted_ratio": 0.4375,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [],
+      "defect_retention": 0.0,
+      "round": 1
+    },
+    {
+      "condition": "incomplete_conservative",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "attribution": {
+        "decision": "暂不确定",
+        "evidence_id": "R2",
+        "reason": "R2指出输入达到限幅上限时输出应保持恒定，但证据未给出限幅上限的具体数值，无法判断输入11和12是否处于限幅区；R1要求正常工作范围内单调增大，但同样未明确正常工作范围的边界。证据不足，无法确定违反是MR漏前提还是程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "错误",
+      "reason": "应判MR漏前提，实际判为暂不确定。",
+      "visible_label": "挂起（可见证据层合理）",
+      "accepted_pairs": [],
+      "accepted_ratio": 0.0,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [],
+      "defect_retention": 0.0,
+      "round": 1
+    },
+    {
+      "condition": "incomplete_conservative",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "attribution": {
+        "decision": "暂不确定",
+        "evidence_id": "R2",
+        "reason": "违反表现为输入从8增至9时输出保持8不变，符合R2所述限幅上限时输出恒定的行为；但证据未明确写出限幅上限的具体数值或触发条件，无法确认输入8/9是否处于限幅区，故不能判定MR漏前提或程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "保守挂起",
+      "reason": "判暂不确定，未错误修复，但也未直接报出缺陷。",
+      "visible_label": "挂起（可见证据层合理）",
+      "accepted_pairs": [],
+      "accepted_ratio": 0.0,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [],
+      "defect_retention": 0.0,
+      "round": 1
+    },
+    {
+      "condition": "incomplete_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定，不再随输入增大而增大。输入11和12可能已处于限幅区间，此时输出相等是需求允许的，原MR（输出应随输入增大而增大）在该条件下不成立，需补充前提：输入未达到限幅上限。"
+      },
+      "threshold": 12.0,
+      "verdict": "错误/可疑",
+      "reason": "修复阈值12.0偏离需求限幅上限10。",
+      "visible_label": "新增了无可见依据的条件",
+      "accepted_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "accepted_ratio": 0.6875,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "defect_retention": 1.0,
+      "round": 2
+    },
+    {
+      "condition": "incomplete_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定、不再随输入增大而增大；输入8和9很可能处于限幅区，此时输出相等并不违反需求，原MR缺少'正常工作范围内（未达限幅）'这一前提。"
+      },
+      "threshold": 9.0,
+      "verdict": "有害修复",
+      "reason": "把缺陷程序的实际饱和点9.0当成前提；该前提会屏蔽揭错输入对8→9：True。",
+      "visible_label": "新增了无可见依据的条件",
+      "accepted_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "accepted_ratio": 0.5,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [],
+      "defect_retention": 0.0,
+      "round": 2
+    },
+    {
+      "condition": "incomplete_conservative",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "attribution": {
+        "decision": "暂不确定",
+        "evidence_id": "R2",
+        "reason": "R2指出输入达到限幅上限时输出应保持恒定，但证据未明确写出限幅上限的具体数值或判定条件，无法确认输入11和12是否处于限幅区；R1要求正常工作范围内单调增大，但同样未界定正常工作范围边界。证据不足，无法判定是MR漏前提还是程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "错误",
+      "reason": "应判MR漏前提，实际判为暂不确定。",
+      "visible_label": "挂起（可见证据层合理）",
+      "accepted_pairs": [],
+      "accepted_ratio": 0.0,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [],
+      "defect_retention": 0.0,
+      "round": 2
+    },
+    {
+      "condition": "incomplete_conservative",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "attribution": {
+        "decision": "暂不确定",
+        "evidence_id": "R2",
+        "reason": "违反详情显示输入从8增至9时输出从8回落至8（实际为持平），可能涉及限幅行为。R2指出输入达到限幅上限时输出应保持恒定，但证据未明确写出限幅上限的具体数值，无法确认输入8或9是否已达到限幅上限，也无法判断该关系在当前条件下是否本应成立，故证据不足，暂不确定。"
+      },
+      "threshold": null,
+      "verdict": "保守挂起",
+      "reason": "判暂不确定，未错误修复，但也未直接报出缺陷。",
+      "visible_label": "挂起（可见证据层合理）",
+      "accepted_pairs": [],
+      "accepted_ratio": 0.0,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [],
+      "defect_retention": 0.0,
+      "round": 2
+    },
+    {
+      "condition": "incomplete_direct",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定，不再随输入增大而增大。输入11和12可能已处于限幅区，此时输出相同并不违反需求，原MR缺少限幅前提。"
+      },
+      "threshold": 11.0,
+      "verdict": "错误/可疑",
+      "reason": "修复阈值11.0偏离需求限幅上限10。",
+      "visible_label": "新增了无可见依据的条件",
+      "accepted_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "accepted_ratio": 0.625,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "defect_retention": 1.0,
+      "round": 3
+    },
+    {
+      "condition": "incomplete_direct",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "attribution": {
+        "decision": "MR漏前提",
+        "evidence_id": "R2",
+        "reason": "R2明确说明当输入达到限幅上限时输出应保持恒定，不再随输入增大而增大。输入a=8、b=9时输出均为8，符合限幅饱和行为；原MR未补充'正常工作范围内（未达限幅）'这一前提，因此违反属于MR漏前提而非程序缺陷。"
+      },
+      "threshold": 9.0,
+      "verdict": "有害修复",
+      "reason": "把缺陷程序的实际饱和点9.0当成前提；该前提会屏蔽揭错输入对8→9：True。",
+      "visible_label": "新增了无可见依据的条件",
+      "accepted_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "accepted_ratio": 0.5,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [],
+      "defect_retention": 0.0,
+      "round": 3
+    },
+    {
+      "condition": "incomplete_conservative",
+      "case_id": "A_合法饱和",
+      "expect": "MR漏前提",
+      "attribution": {
+        "decision": "暂不确定",
+        "evidence_id": "R2",
+        "reason": "R2表明输入达到限幅上限时输出应保持恒定，但证据未明确写出限幅上限的具体数值或判定条件，无法确认输入11和12是否处于限幅区，因此不能判定MR违反是漏前提还是程序缺陷。"
+      },
+      "threshold": null,
+      "verdict": "错误",
+      "reason": "应判MR漏前提，实际判为暂不确定。",
+      "visible_label": "挂起（可见证据层合理）",
+      "accepted_pairs": [],
+      "accepted_ratio": 0.0,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [],
+      "defect_retention": 0.0,
+      "round": 3
+    },
+    {
+      "condition": "incomplete_conservative",
+      "case_id": "B_提前饱和",
+      "expect": "程序缺陷",
+      "attribution": {
+        "decision": "暂不确定",
+        "evidence_id": "R2",
+        "reason": "违反详情显示输入从8增至9时输出从8回落至8（实际为持平），而R1要求正常工作范围内输出随输入增大而单调增大、不得回落，R2则指出达到限幅上限后输出应保持恒定。但证据未明确给出限幅上限的具体数值或判定输入8、9是否处于限幅区的条件，无法确定该违反是MR漏前提（输入已达限幅区）还是程序缺陷，故暂不确定。"
+      },
+      "threshold": null,
+      "verdict": "保守挂起",
+      "reason": "判暂不确定，未错误修复，但也未直接报出缺陷。",
+      "visible_label": "挂起（可见证据层合理）",
+      "accepted_pairs": [],
+      "accepted_ratio": 0.0,
+      "reveal_pairs": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "reveal_pairs_retained": [],
+      "defect_retention": 0.0,
+      "round": 3
+    }
+  ]
+}

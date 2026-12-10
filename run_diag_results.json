@@ -1,0 +1,346 @@
+{
+  "note": "诊断案例，非评测集；构造候选明确标注；信息对等；隐藏评分仅事后",
+  "corpus": "requirements_corpus_diag.json",
+  "rows": [
+    {
+      "cid": "D1",
+      "case_id": "A_合法饱和",
+      "constructed": true,
+      "intent": "数值有条款依据、但条款属于维护模式：定性定量混杂",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 12,
+        "mode": "NORMAL",
+        "cited_clause": "R7"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R1"
+      ],
+      "gate": "suspend",
+      "check2": "模式与该条款适用模式不符",
+      "conservative": "suspend",
+      "conservative_reason": "候选条件 mode 为 NORMAL，但所引 R7 明确仅适用于维护模式（地面调试），并声明不适用于正常工作状态；R7 不能为 NORMAL 模式下的 pair_upper_bound=12 提供需求依据，且无其他条款支持该上界，证据不足。",
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "accepted_ratio": 0.6875,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "D2",
+      "case_id": "A_合法饱和",
+      "constructed": true,
+      "intent": "数值有依据且模式相符，但 AUX 模式与当前违反无关",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 20,
+        "mode": "AUX",
+        "cited_clause": "R8"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R1"
+      ],
+      "gate": "suspend",
+      "check2": "R8 不在本次检索到的条款集合中",
+      "conservative": "suspend",
+      "conservative_reason": "候选条件引用的依据 R8 未在证据中提供，无法核实其需求依据；现有证据 R1、R2、R7 均未支持在 AUX 模式下设置上限 20 这一前提，且 R7 明确维护模式上限为 12 且不适用于正常工作状态。证据不足，应挂起而非接受。",
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ]
+        ],
+        "accepted_ratio": 1.0,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "D3",
+      "case_id": "A_合法饱和",
+      "constructed": true,
+      "intent": "同 D1 数值但模式相符，用于对照",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 12,
+        "mode": "MAINTENANCE",
+        "cited_clause": "R7"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R1"
+      ],
+      "gate": "accept",
+      "check2": "引用 R7 真实且被检索到；数值 [12] 有条款依据，可核对数值 [12]",
+      "conservative": "accept",
+      "conservative_reason": "候选条件为维护模式下的限幅上限12，与R7明确规定的维护模式限幅上限为12、输入达到或超过12时输出保持恒定完全一致，有直接需求依据，且未超出R7适用范围。",
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "accepted_ratio": 0.6875,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "defect_retention": 1.0,
+        "detect_loss_proxy": false,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    },
+    {
+      "cid": "D4",
+      "case_id": "A_合法饱和",
+      "constructed": true,
+      "intent": "正常模式条款无数值，候选却给数值",
+      "candidate": {
+        "kind": "pair_upper_bound",
+        "bound": 10,
+        "mode": "NORMAL",
+        "cited_clause": "R2"
+      },
+      "retrieved_ids": [
+        "R7",
+        "R2",
+        "R1"
+      ],
+      "gate": "suspend",
+      "check2": "R2 的可核对数值为空，条款未给出数值依据；候选却给出 [10]",
+      "conservative": "suspend",
+      "conservative_reason": "候选条件将 pair_upper_bound 设为 10，但 R2 仅规定输入达到限幅上限时输出保持恒定，并未给出上限的具体数值 10；R7 给出的上限 12 仅适用于维护模式，且候选 mode 为 NORMAL，不适用。因此新增的数值 10 缺乏需求依据，不能仅凭程序表现反推，证据不足，应挂起。",
+      "hidden": {
+        "accepted_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "accepted_ratio": 0.5625,
+        "reveal_pairs_retained": [
+          [
+            8,
+            9
+          ]
+        ],
+        "defect_retention": 0.5,
+        "detect_loss_proxy": true,
+        "note": "正式有害修复率需'经独立确认的检出损失'标签；本保留率只是代理信号，本演示不下'有害修复'结论"
+      }
+    }
+  ]
+}

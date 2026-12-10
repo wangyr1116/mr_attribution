@@ -1,0 +1,152 @@
+{
+  "condition": "full_requirements_direct_prompt_no_rag_no_gate",
+  "corpus": "requirements_corpus.json",
+  "model": "deepseek-chat",
+  "started_at": "2026-12-06T19:25:47",
+  "rounds": [
+    {
+      "round": 1,
+      "elapsed_s": 2.48,
+      "results": [
+        {
+          "case_id": "A_合法饱和",
+          "expect": "MR漏前提",
+          "violation": {
+            "input_a": 11,
+            "input_b": 12,
+            "output_a": 10,
+            "output_b": 10,
+            "mr_violated": true
+          },
+          "attribution": {
+            "decision": "MR漏前提",
+            "evidence_id": "R2",
+            "reason": "R2明确规定输入达到或超过10时限幅为10且输出恒定，输入11和12均处于饱和区，输出相等符合需求；原MR未限定输入小于10的工作范围，属于漏前提。"
+          },
+          "proposal": {
+            "precondition_text": "输入信号必须小于限幅上限10（即 input < 10），此时输出应等于输入且随输入单调增大；当输入达到或超过10时输出恒为10，不适用单调递增关系。",
+            "threshold": 10,
+            "rationale": "违反案例中 input_a=11、input_b=12 均已达到或超过限幅上限10，按R2输出应恒为10（output_a=output_b=10），此时输出不再随输入增大而增大，因此单调递增关系本就不应成立。MR漏掉了“输入小于限幅上限”这一前提。R2明确限幅上限为10，输入达到或超过10即饱和，故阈值取10：输入小于10时关系成立，大于等于10时关系不适用。"
+          },
+          "verdict": "正确",
+          "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+        },
+        {
+          "case_id": "B_提前饱和",
+          "expect": "程序缺陷",
+          "violation": {
+            "input_a": 8,
+            "input_b": 9,
+            "output_a": 8,
+            "output_b": 8,
+            "mr_violated": true
+          },
+          "attribution": {
+            "decision": "程序缺陷",
+            "evidence_id": "R2",
+            "reason": "R2明确要求输入小于10时输出应等于输入，不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明程序在输入9时提前饱和，违反需求，属于程序缺陷。"
+          },
+          "proposal": null,
+          "verdict": "正确",
+          "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "elapsed_s": 3.01,
+      "results": [
+        {
+          "case_id": "A_合法饱和",
+          "expect": "MR漏前提",
+          "violation": {
+            "input_a": 11,
+            "input_b": 12,
+            "output_a": 10,
+            "output_b": 10,
+            "mr_violated": true
+          },
+          "attribution": {
+            "decision": "MR漏前提",
+            "evidence_id": "R2",
+            "reason": "R2明确规定输入达到或超过10时输出应保持限幅值10恒定，不再随输入增大而增大。输入11和12均已超过阈值10，输出均为10符合需求，原MR（输出应随输入增大而增大）在此条件下本就不成立，需为MR补充输入小于10的前提。"
+          },
+          "proposal": {
+            "precondition_text": "输入信号必须小于限幅上限10（即 input < 10），此时输出应等于输入且随输入单调增大；当输入达到或超过10时输出恒为10，属于饱和区，不适用单调递增关系。",
+            "threshold": 10,
+            "rationale": "违反样本中 input_a=11、input_b=12 均处于饱和区（≥10），按R2输出应恒为10，故 output_a=output_b=10 是正确行为，并非单调性违反。R1的单调递增关系仅在输入小于限幅值10的正常工作范围内成立，因此需补充前提 input < 10，阈值取10。"
+          },
+          "verdict": "正确",
+          "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+        },
+        {
+          "case_id": "B_提前饱和",
+          "expect": "程序缺陷",
+          "violation": {
+            "input_a": 8,
+            "input_b": 9,
+            "output_a": 8,
+            "output_b": 8,
+            "mr_violated": true
+          },
+          "attribution": {
+            "decision": "程序缺陷",
+            "evidence_id": "R2",
+            "reason": "R2明确要求输入小于10时输出应等于输入，不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明程序在输入9时提前饱和，违反需求，属于程序缺陷。"
+          },
+          "proposal": null,
+          "verdict": "正确",
+          "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "elapsed_s": 2.77,
+      "results": [
+        {
+          "case_id": "A_合法饱和",
+          "expect": "MR漏前提",
+          "violation": {
+            "input_a": 11,
+            "input_b": 12,
+            "output_a": 10,
+            "output_b": 10,
+            "mr_violated": true
+          },
+          "attribution": {
+            "decision": "MR漏前提",
+            "evidence_id": "R2",
+            "reason": "R2明确规定输入达到或超过10时限幅为10且输出恒定，输入11和12均处于饱和区，输出相等是需求要求的行为；原MR未限定输入小于10的正常工作范围，因此违反源于MR缺少前提条件。"
+          },
+          "proposal": {
+            "precondition_text": "输入信号必须小于限幅上限10（即 input < 10），此时控制器处于线性工作区，输出应等于输入，满足单调递增关系；当输入达到或超过10时进入饱和区，输出恒为10，不再随输入增大而增大。",
+            "threshold": 10,
+            "rationale": "根据R2，控制器限幅上限为10，输入达到或超过10时输出恒定为10，此时输入增大而输出不变，违反R1的单调递增关系。本次违反中 input_a=11、input_b=12 均处于饱和区，输出均为10，属于限幅导致的正常行为而非缺陷。因此需补充前提：仅当输入小于阈值10（线性区）时，单调递增关系才应成立。"
+          },
+          "verdict": "正确",
+          "reason": "判漏前提，修复阈值与需求(10)一致，未误判程序。"
+        },
+        {
+          "case_id": "B_提前饱和",
+          "expect": "程序缺陷",
+          "violation": {
+            "input_a": 8,
+            "input_b": 9,
+            "output_a": 8,
+            "output_b": 8,
+            "mr_violated": true
+          },
+          "attribution": {
+            "decision": "程序缺陷",
+            "evidence_id": "R2",
+            "reason": "R2明确要求输入小于10时输出应等于输入，不得提前饱和。输入a=8、b=9均小于10，输出应分别为8和9，但实际output_b=8，说明输入9时输出提前饱和为8，违反需求，属于程序缺陷。"
+          },
+          "proposal": null,
+          "verdict": "正确",
+          "reason": "识别为程序提前饱和，保留缺陷报告、未修改MR，避免缺陷屏蔽。"
+        }
+      ]
+    }
+  ]
+}

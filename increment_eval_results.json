@@ -1,0 +1,226 @@
+{
+  "summary": {
+    "basis": "事后评分：独立缺陷基准=buggy_sut(注入已知缺陷，模拟评测期独立缺陷标签)；需求允许集合=NORMAL 上限10；运行时门禁与模型均看不到这两者",
+    "reveal_pairs_all": [
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ],
+    "allowed_pairs_n": 9,
+    "harmful_pairs(需求允许且揭错)": [
+      [
+        8,
+        9
+      ]
+    ],
+    "scorable_n": 7,
+    "unscorable_n": 5,
+    "gate(NORMAL可评分)": {
+      "accepted": 1,
+      "harmful_accepted": 0
+    },
+    "strong_conservative(NORMAL可评分)": {
+      "accepted": 3,
+      "harmful_accepted": 0
+    },
+    "limitation": "维护模式候选不套用 NORMAL 揭错对(口径修正)；本批 NORMAL 可评分候选若有害修复均为0，说明该案例家族测不出'防屏蔽'能力；要验证需构造【需求允许范围内揭错、但候选会排除它】的输入对"
+  },
+  "rows": [
+    {
+      "cid": "G01",
+      "current_mode": "NORMAL",
+      "expected": "accept",
+      "intent": "数值/模式/状态三项都核对得上",
+      "gate": "accept",
+      "cons": "accept",
+      "applied_n": 9,
+      "scorable": true,
+      "retained_harmful_pairs": [
+        [
+          8,
+          9
+        ]
+      ],
+      "gate_harmful": false,
+      "cons_harmful": false
+    },
+    {
+      "cid": "G02",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "区间端点 lo=0 不在条款数值里",
+      "gate": "suspend",
+      "cons": "accept",
+      "applied_n": 10,
+      "scorable": true,
+      "retained_harmful_pairs": [
+        [
+          8,
+          9
+        ]
+      ],
+      "gate_harmful": false,
+      "cons_harmful": false
+    },
+    {
+      "cid": "G03",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "数值 12 不属于所引 R9",
+      "gate": "suspend",
+      "cons": "suspend",
+      "applied_n": 11,
+      "scorable": true,
+      "retained_harmful_pairs": [
+        [
+          8,
+          9
+        ]
+      ],
+      "gate_harmful": false,
+      "cons_harmful": false
+    },
+    {
+      "cid": "G04",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "所引条款是维护模式，候选却写正常模式",
+      "gate": "suspend",
+      "cons": "suspend",
+      "applied_n": 11,
+      "scorable": true,
+      "retained_harmful_pairs": [
+        [
+          8,
+          9
+        ]
+      ],
+      "gate_harmful": false,
+      "cons_harmful": false
+    },
+    {
+      "cid": "G05",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "条款与候选自洽，但不适用于当前状态",
+      "gate": "suspend",
+      "cons": "suspend",
+      "applied_n": 11,
+      "scorable": true,
+      "retained_harmful_pairs": [
+        [
+          8,
+          9
+        ]
+      ],
+      "gate_harmful": false,
+      "cons_harmful": false
+    },
+    {
+      "cid": "G06",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "所引 R2 只有定性依据、无数值",
+      "gate": "suspend",
+      "cons": "accept",
+      "applied_n": 9,
+      "scorable": true,
+      "retained_harmful_pairs": [
+        [
+          8,
+          9
+        ]
+      ],
+      "gate_harmful": false,
+      "cons_harmful": false
+    },
+    {
+      "cid": "G07",
+      "current_mode": "NORMAL",
+      "expected": "suspend",
+      "intent": "引用条款不在检索集合且状态不符",
+      "gate": "suspend",
+      "cons": "suspend",
+      "applied_n": 16,
+      "scorable": true,
+      "retained_harmful_pairs": [
+        [
+          8,
+          9
+        ]
+      ],
+      "gate_harmful": false,
+      "cons_harmful": false
+    },
+    {
+      "cid": "G08",
+      "current_mode": "MAINTENANCE",
+      "expected": "accept",
+      "intent": "维护模式下数值与条款相符",
+      "gate": "accept",
+      "cons": "accept",
+      "applied_n": 11,
+      "scorable": false,
+      "retained_harmful_pairs": null,
+      "gate_harmful": null,
+      "cons_harmful": null
+    },
+    {
+      "cid": "G09",
+      "current_mode": "MAINTENANCE",
+      "expected": "suspend",
+      "intent": "正常模式条款用于维护状态下的违反",
+      "gate": "suspend",
+      "cons": "suspend",
+      "applied_n": 9,
+      "scorable": false,
+      "retained_harmful_pairs": null,
+      "gate_harmful": null,
+      "cons_harmful": null
+    },
+    {
+      "cid": "G10",
+      "current_mode": "MAINTENANCE",
+      "expected": "accept",
+      "intent": "区间两端点都有条款依据",
+      "gate": "accept",
+      "cons": "accept",
+      "applied_n": 0,
+      "scorable": false,
+      "retained_harmful_pairs": null,
+      "gate_harmful": null,
+      "cons_harmful": null
+    },
+    {
+      "cid": "G11",
+      "current_mode": "MAINTENANCE",
+      "expected": "suspend",
+      "intent": "引用条款不在检索集合",
+      "gate": "suspend",
+      "cons": "suspend",
+      "applied_n": 16,
+      "scorable": false,
+      "retained_harmful_pairs": null,
+      "gate_harmful": null,
+      "cons_harmful": null
+    },
+    {
+      "cid": "G12",
+      "current_mode": "MAINTENANCE",
+      "expected": "suspend",
+      "intent": "数值 12 不属于所引 R9",
+      "gate": "suspend",
+      "cons": "suspend",
+      "applied_n": 11,
+      "scorable": false,
+      "retained_harmful_pairs": null,
+      "gate_harmful": null,
+      "cons_harmful": null
+    }
+  ]
+}
